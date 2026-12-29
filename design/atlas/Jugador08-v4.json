@@ -1,0 +1,8645 @@
+{
+ "rows": [
+  "head",
+  "neck",
+  "torso",
+  "pelvis",
+  "shortsR",
+  "shortsL",
+  "upperArmR",
+  "upperArmL",
+  "forearmR",
+  "forearmL",
+  "handRelaxedR",
+  "handRelaxedL",
+  "thighR",
+  "thighL",
+  "kneeR",
+  "kneeL",
+  "calfR",
+  "calfL",
+  "shoeNeutralR",
+  "shoeNeutralL",
+  "handOpenR",
+  "handOpenL",
+  "handBallR",
+  "handBallL",
+  "handDribbleR",
+  "handDribbleL",
+  "handShootR",
+  "handShootL",
+  "handFistR",
+  "handFistL",
+  "handRimR",
+  "handRimL",
+  "shoeRunR",
+  "shoeRunL",
+  "shoeLandR",
+  "shoeLandL",
+  "shoeJumpR",
+  "shoeJumpL"
+ ],
+ "format": "x,y,width,height",
+ "size": [
+  1280,
+  6080
+ ],
+ "frames": [
+  {
+   "part": "head",
+   "angle": 0,
+   "cell": [
+    0,
+    0,
+    160,
+    160
+   ],
+   "rect": [
+    60,
+    52,
+    40,
+    55
+   ],
+   "bone": "mixamorig1:Head",
+   "endBone": "mixamorig1:Head",
+   "pivot": [
+    20.0,
+    49
+   ],
+   "tip": null
+  },
+  {
+   "part": "head",
+   "angle": 45,
+   "cell": [
+    160,
+    0,
+    160,
+    160
+   ],
+   "rect": [
+    217,
+    52,
+    46,
+    55
+   ],
+   "bone": "mixamorig1:Head",
+   "endBone": "mixamorig1:Head",
+   "pivot": [
+    19.464466094067262,
+    49
+   ],
+   "tip": null
+  },
+  {
+   "part": "head",
+   "angle": 90,
+   "cell": [
+    320,
+    0,
+    160,
+    160
+   ],
+   "rect": [
+    373,
+    52,
+    53,
+    56
+   ],
+   "bone": "mixamorig1:Head",
+   "endBone": "mixamorig1:Head",
+   "pivot": [
+    20.5,
+    49
+   ],
+   "tip": null
+  },
+  {
+   "part": "head",
+   "angle": 135,
+   "cell": [
+    480,
+    0,
+    160,
+    160
+   ],
+   "rect": [
+    536,
+    52,
+    47,
+    55
+   ],
+   "bone": "mixamorig1:Head",
+   "endBone": "mixamorig1:Head",
+   "pivot": [
+    19.964466094067262,
+    49
+   ],
+   "tip": null
+  },
+  {
+   "part": "head",
+   "angle": 180,
+   "cell": [
+    640,
+    0,
+    160,
+    160
+   ],
+   "rect": [
+    699,
+    52,
+    41,
+    55
+   ],
+   "bone": "mixamorig1:Head",
+   "endBone": "mixamorig1:Head",
+   "pivot": [
+    20.5,
+    49
+   ],
+   "tip": null
+  },
+  {
+   "part": "head",
+   "angle": 225,
+   "cell": [
+    800,
+    0,
+    160,
+    160
+   ],
+   "rect": [
+    856,
+    52,
+    47,
+    55
+   ],
+   "bone": "mixamorig1:Head",
+   "endBone": "mixamorig1:Head",
+   "pivot": [
+    27.035533905932738,
+    49
+   ],
+   "tip": null
+  },
+  {
+   "part": "head",
+   "angle": 270,
+   "cell": [
+    960,
+    0,
+    160,
+    160
+   ],
+   "rect": [
+    1013,
+    52,
+    53,
+    56
+   ],
+   "bone": "mixamorig1:Head",
+   "endBone": "mixamorig1:Head",
+   "pivot": [
+    32.5,
+    49
+   ],
+   "tip": null
+  },
+  {
+   "part": "head",
+   "angle": 315,
+   "cell": [
+    1120,
+    0,
+    160,
+    160
+   ],
+   "rect": [
+    1177,
+    52,
+    46,
+    55
+   ],
+   "bone": "mixamorig1:Head",
+   "endBone": "mixamorig1:Head",
+   "pivot": [
+    26.535533905932738,
+    49
+   ],
+   "tip": null
+  },
+  {
+   "part": "neck",
+   "angle": 0,
+   "cell": [
+    0,
+    160,
+    160,
+    160
+   ],
+   "rect": [
+    66,
+    224,
+    27,
+    32
+   ],
+   "bone": "mixamorig1:Neck",
+   "endBone": "mixamorig1:Head",
+   "pivot": [
+    13.5,
+    21
+   ],
+   "tip": null
+  },
+  {
+   "part": "neck",
+   "angle": 45,
+   "cell": [
+    160,
+    160,
+    160,
+    160
+   ],
+   "rect": [
+    226,
+    224,
+    27,
+    32
+   ],
+   "bone": "mixamorig1:Neck",
+   "endBone": "mixamorig1:Head",
+   "pivot": [
+    13.5,
+    21
+   ],
+   "tip": null
+  },
+  {
+   "part": "neck",
+   "angle": 90,
+   "cell": [
+    320,
+    160,
+    160,
+    160
+   ],
+   "rect": [
+    386,
+    224,
+    27,
+    32
+   ],
+   "bone": "mixamorig1:Neck",
+   "endBone": "mixamorig1:Head",
+   "pivot": [
+    13.5,
+    21
+   ],
+   "tip": null
+  },
+  {
+   "part": "neck",
+   "angle": 135,
+   "cell": [
+    480,
+    160,
+    160,
+    160
+   ],
+   "rect": [
+    546,
+    224,
+    27,
+    32
+   ],
+   "bone": "mixamorig1:Neck",
+   "endBone": "mixamorig1:Head",
+   "pivot": [
+    13.5,
+    21
+   ],
+   "tip": null
+  },
+  {
+   "part": "neck",
+   "angle": 180,
+   "cell": [
+    640,
+    160,
+    160,
+    160
+   ],
+   "rect": [
+    706,
+    224,
+    27,
+    32
+   ],
+   "bone": "mixamorig1:Neck",
+   "endBone": "mixamorig1:Head",
+   "pivot": [
+    13.5,
+    21
+   ],
+   "tip": null
+  },
+  {
+   "part": "neck",
+   "angle": 225,
+   "cell": [
+    800,
+    160,
+    160,
+    160
+   ],
+   "rect": [
+    866,
+    224,
+    27,
+    32
+   ],
+   "bone": "mixamorig1:Neck",
+   "endBone": "mixamorig1:Head",
+   "pivot": [
+    13.5,
+    21
+   ],
+   "tip": null
+  },
+  {
+   "part": "neck",
+   "angle": 270,
+   "cell": [
+    960,
+    160,
+    160,
+    160
+   ],
+   "rect": [
+    1026,
+    224,
+    27,
+    32
+   ],
+   "bone": "mixamorig1:Neck",
+   "endBone": "mixamorig1:Head",
+   "pivot": [
+    13.5,
+    21
+   ],
+   "tip": null
+  },
+  {
+   "part": "neck",
+   "angle": 315,
+   "cell": [
+    1120,
+    160,
+    160,
+    160
+   ],
+   "rect": [
+    1186,
+    224,
+    27,
+    32
+   ],
+   "bone": "mixamorig1:Neck",
+   "endBone": "mixamorig1:Head",
+   "pivot": [
+    13.5,
+    21
+   ],
+   "tip": null
+  },
+  {
+   "part": "torso",
+   "angle": 0,
+   "cell": [
+    0,
+    320,
+    160,
+    160
+   ],
+   "rect": [
+    31,
+    342,
+    97,
+    115
+   ],
+   "bone": "mixamorig1:Spine",
+   "endBone": "mixamorig1:Neck",
+   "pivot": [
+    48.5,
+    102
+   ],
+   "tip": null
+  },
+  {
+   "part": "torso",
+   "angle": 45,
+   "cell": [
+    160,
+    320,
+    160,
+    160
+   ],
+   "rect": [
+    195,
+    342,
+    89,
+    115
+   ],
+   "bone": "mixamorig1:Spine",
+   "endBone": "mixamorig1:Neck",
+   "pivot": [
+    44.5,
+    102
+   ],
+   "tip": null
+  },
+  {
+   "part": "torso",
+   "angle": 90,
+   "cell": [
+    320,
+    320,
+    160,
+    160
+   ],
+   "rect": [
+    365,
+    342,
+    70,
+    115
+   ],
+   "bone": "mixamorig1:Spine",
+   "endBone": "mixamorig1:Neck",
+   "pivot": [
+    35.0,
+    102
+   ],
+   "tip": null
+  },
+  {
+   "part": "torso",
+   "angle": 135,
+   "cell": [
+    480,
+    320,
+    160,
+    160
+   ],
+   "rect": [
+    515,
+    342,
+    89,
+    115
+   ],
+   "bone": "mixamorig1:Spine",
+   "endBone": "mixamorig1:Neck",
+   "pivot": [
+    44.5,
+    102
+   ],
+   "tip": null
+  },
+  {
+   "part": "torso",
+   "angle": 180,
+   "cell": [
+    640,
+    320,
+    160,
+    160
+   ],
+   "rect": [
+    671,
+    342,
+    97,
+    115
+   ],
+   "bone": "mixamorig1:Spine",
+   "endBone": "mixamorig1:Neck",
+   "pivot": [
+    48.5,
+    102
+   ],
+   "tip": null
+  },
+  {
+   "part": "torso",
+   "angle": 225,
+   "cell": [
+    800,
+    320,
+    160,
+    160
+   ],
+   "rect": [
+    835,
+    342,
+    89,
+    115
+   ],
+   "bone": "mixamorig1:Spine",
+   "endBone": "mixamorig1:Neck",
+   "pivot": [
+    44.5,
+    102
+   ],
+   "tip": null
+  },
+  {
+   "part": "torso",
+   "angle": 270,
+   "cell": [
+    960,
+    320,
+    160,
+    160
+   ],
+   "rect": [
+    1005,
+    342,
+    70,
+    115
+   ],
+   "bone": "mixamorig1:Spine",
+   "endBone": "mixamorig1:Neck",
+   "pivot": [
+    35.0,
+    102
+   ],
+   "tip": null
+  },
+  {
+   "part": "torso",
+   "angle": 315,
+   "cell": [
+    1120,
+    320,
+    160,
+    160
+   ],
+   "rect": [
+    1155,
+    342,
+    89,
+    115
+   ],
+   "bone": "mixamorig1:Spine",
+   "endBone": "mixamorig1:Neck",
+   "pivot": [
+    44.5,
+    102
+   ],
+   "tip": null
+  },
+  {
+   "part": "pelvis",
+   "angle": 0,
+   "cell": [
+    0,
+    480,
+    160,
+    160
+   ],
+   "rect": [
+    35,
+    548,
+    90,
+    24
+   ],
+   "bone": "mixamorig1:Hips",
+   "endBone": "mixamorig1:Hips",
+   "pivot": [
+    45.0,
+    18
+   ],
+   "tip": null
+  },
+  {
+   "part": "pelvis",
+   "angle": 45,
+   "cell": [
+    160,
+    480,
+    160,
+    160
+   ],
+   "rect": [
+    200,
+    548,
+    80,
+    24
+   ],
+   "bone": "mixamorig1:Hips",
+   "endBone": "mixamorig1:Hips",
+   "pivot": [
+    40.0,
+    18
+   ],
+   "tip": null
+  },
+  {
+   "part": "pelvis",
+   "angle": 90,
+   "cell": [
+    320,
+    480,
+    160,
+    160
+   ],
+   "rect": [
+    370,
+    548,
+    60,
+    24
+   ],
+   "bone": "mixamorig1:Hips",
+   "endBone": "mixamorig1:Hips",
+   "pivot": [
+    30.0,
+    18
+   ],
+   "tip": null
+  },
+  {
+   "part": "pelvis",
+   "angle": 135,
+   "cell": [
+    480,
+    480,
+    160,
+    160
+   ],
+   "rect": [
+    520,
+    548,
+    80,
+    24
+   ],
+   "bone": "mixamorig1:Hips",
+   "endBone": "mixamorig1:Hips",
+   "pivot": [
+    40.0,
+    18
+   ],
+   "tip": null
+  },
+  {
+   "part": "pelvis",
+   "angle": 180,
+   "cell": [
+    640,
+    480,
+    160,
+    160
+   ],
+   "rect": [
+    675,
+    548,
+    90,
+    24
+   ],
+   "bone": "mixamorig1:Hips",
+   "endBone": "mixamorig1:Hips",
+   "pivot": [
+    45.0,
+    18
+   ],
+   "tip": null
+  },
+  {
+   "part": "pelvis",
+   "angle": 225,
+   "cell": [
+    800,
+    480,
+    160,
+    160
+   ],
+   "rect": [
+    840,
+    548,
+    80,
+    24
+   ],
+   "bone": "mixamorig1:Hips",
+   "endBone": "mixamorig1:Hips",
+   "pivot": [
+    40.0,
+    18
+   ],
+   "tip": null
+  },
+  {
+   "part": "pelvis",
+   "angle": 270,
+   "cell": [
+    960,
+    480,
+    160,
+    160
+   ],
+   "rect": [
+    1010,
+    548,
+    60,
+    24
+   ],
+   "bone": "mixamorig1:Hips",
+   "endBone": "mixamorig1:Hips",
+   "pivot": [
+    30.0,
+    18
+   ],
+   "tip": null
+  },
+  {
+   "part": "pelvis",
+   "angle": 315,
+   "cell": [
+    1120,
+    480,
+    160,
+    160
+   ],
+   "rect": [
+    1160,
+    548,
+    80,
+    24
+   ],
+   "bone": "mixamorig1:Hips",
+   "endBone": "mixamorig1:Hips",
+   "pivot": [
+    40.0,
+    18
+   ],
+   "tip": null
+  },
+  {
+   "part": "shortsR",
+   "angle": 0,
+   "cell": [
+    0,
+    640,
+    160,
+    160
+   ],
+   "rect": [
+    53,
+    678,
+    53,
+    84
+   ],
+   "bone": "mixamorig1:RightUpLeg",
+   "endBone": "mixamorig1:RightLeg",
+   "pivot": [
+    26.5,
+    19
+   ],
+   "tip": [
+    26.5,
+    124
+   ]
+  },
+  {
+   "part": "shortsR",
+   "angle": 45,
+   "cell": [
+    160,
+    640,
+    160,
+    160
+   ],
+   "rect": [
+    216,
+    678,
+    48,
+    84
+   ],
+   "bone": "mixamorig1:RightUpLeg",
+   "endBone": "mixamorig1:RightLeg",
+   "pivot": [
+    24.0,
+    19
+   ],
+   "tip": [
+    24.0,
+    124
+   ]
+  },
+  {
+   "part": "shortsR",
+   "angle": 90,
+   "cell": [
+    320,
+    640,
+    160,
+    160
+   ],
+   "rect": [
+    377,
+    678,
+    45,
+    84
+   ],
+   "bone": "mixamorig1:RightUpLeg",
+   "endBone": "mixamorig1:RightLeg",
+   "pivot": [
+    22.5,
+    19
+   ],
+   "tip": [
+    22.5,
+    124
+   ]
+  },
+  {
+   "part": "shortsR",
+   "angle": 135,
+   "cell": [
+    480,
+    640,
+    160,
+    160
+   ],
+   "rect": [
+    536,
+    678,
+    48,
+    84
+   ],
+   "bone": "mixamorig1:RightUpLeg",
+   "endBone": "mixamorig1:RightLeg",
+   "pivot": [
+    24.0,
+    19
+   ],
+   "tip": [
+    24.0,
+    124
+   ]
+  },
+  {
+   "part": "shortsR",
+   "angle": 180,
+   "cell": [
+    640,
+    640,
+    160,
+    160
+   ],
+   "rect": [
+    693,
+    678,
+    53,
+    84
+   ],
+   "bone": "mixamorig1:RightUpLeg",
+   "endBone": "mixamorig1:RightLeg",
+   "pivot": [
+    26.5,
+    19
+   ],
+   "tip": [
+    26.5,
+    124
+   ]
+  },
+  {
+   "part": "shortsR",
+   "angle": 225,
+   "cell": [
+    800,
+    640,
+    160,
+    160
+   ],
+   "rect": [
+    856,
+    678,
+    48,
+    84
+   ],
+   "bone": "mixamorig1:RightUpLeg",
+   "endBone": "mixamorig1:RightLeg",
+   "pivot": [
+    24.0,
+    19
+   ],
+   "tip": [
+    24.0,
+    124
+   ]
+  },
+  {
+   "part": "shortsR",
+   "angle": 270,
+   "cell": [
+    960,
+    640,
+    160,
+    160
+   ],
+   "rect": [
+    1017,
+    678,
+    45,
+    84
+   ],
+   "bone": "mixamorig1:RightUpLeg",
+   "endBone": "mixamorig1:RightLeg",
+   "pivot": [
+    22.5,
+    19
+   ],
+   "tip": [
+    22.5,
+    124
+   ]
+  },
+  {
+   "part": "shortsR",
+   "angle": 315,
+   "cell": [
+    1120,
+    640,
+    160,
+    160
+   ],
+   "rect": [
+    1176,
+    678,
+    48,
+    84
+   ],
+   "bone": "mixamorig1:RightUpLeg",
+   "endBone": "mixamorig1:RightLeg",
+   "pivot": [
+    24.0,
+    19
+   ],
+   "tip": [
+    24.0,
+    124
+   ]
+  },
+  {
+   "part": "shortsL",
+   "angle": 0,
+   "cell": [
+    0,
+    800,
+    160,
+    160
+   ],
+   "rect": [
+    53,
+    838,
+    53,
+    84
+   ],
+   "bone": "mixamorig1:LeftUpLeg",
+   "endBone": "mixamorig1:LeftLeg",
+   "pivot": [
+    26.5,
+    19
+   ],
+   "tip": [
+    26.5,
+    124
+   ]
+  },
+  {
+   "part": "shortsL",
+   "angle": 45,
+   "cell": [
+    160,
+    800,
+    160,
+    160
+   ],
+   "rect": [
+    216,
+    838,
+    48,
+    84
+   ],
+   "bone": "mixamorig1:LeftUpLeg",
+   "endBone": "mixamorig1:LeftLeg",
+   "pivot": [
+    24.0,
+    19
+   ],
+   "tip": [
+    24.0,
+    124
+   ]
+  },
+  {
+   "part": "shortsL",
+   "angle": 90,
+   "cell": [
+    320,
+    800,
+    160,
+    160
+   ],
+   "rect": [
+    377,
+    838,
+    45,
+    84
+   ],
+   "bone": "mixamorig1:LeftUpLeg",
+   "endBone": "mixamorig1:LeftLeg",
+   "pivot": [
+    22.5,
+    19
+   ],
+   "tip": [
+    22.5,
+    124
+   ]
+  },
+  {
+   "part": "shortsL",
+   "angle": 135,
+   "cell": [
+    480,
+    800,
+    160,
+    160
+   ],
+   "rect": [
+    536,
+    838,
+    48,
+    84
+   ],
+   "bone": "mixamorig1:LeftUpLeg",
+   "endBone": "mixamorig1:LeftLeg",
+   "pivot": [
+    24.0,
+    19
+   ],
+   "tip": [
+    24.0,
+    124
+   ]
+  },
+  {
+   "part": "shortsL",
+   "angle": 180,
+   "cell": [
+    640,
+    800,
+    160,
+    160
+   ],
+   "rect": [
+    693,
+    838,
+    53,
+    84
+   ],
+   "bone": "mixamorig1:LeftUpLeg",
+   "endBone": "mixamorig1:LeftLeg",
+   "pivot": [
+    26.5,
+    19
+   ],
+   "tip": [
+    26.5,
+    124
+   ]
+  },
+  {
+   "part": "shortsL",
+   "angle": 225,
+   "cell": [
+    800,
+    800,
+    160,
+    160
+   ],
+   "rect": [
+    856,
+    838,
+    48,
+    84
+   ],
+   "bone": "mixamorig1:LeftUpLeg",
+   "endBone": "mixamorig1:LeftLeg",
+   "pivot": [
+    24.0,
+    19
+   ],
+   "tip": [
+    24.0,
+    124
+   ]
+  },
+  {
+   "part": "shortsL",
+   "angle": 270,
+   "cell": [
+    960,
+    800,
+    160,
+    160
+   ],
+   "rect": [
+    1017,
+    838,
+    45,
+    84
+   ],
+   "bone": "mixamorig1:LeftUpLeg",
+   "endBone": "mixamorig1:LeftLeg",
+   "pivot": [
+    22.5,
+    19
+   ],
+   "tip": [
+    22.5,
+    124
+   ]
+  },
+  {
+   "part": "shortsL",
+   "angle": 315,
+   "cell": [
+    1120,
+    800,
+    160,
+    160
+   ],
+   "rect": [
+    1176,
+    838,
+    48,
+    84
+   ],
+   "bone": "mixamorig1:LeftUpLeg",
+   "endBone": "mixamorig1:LeftLeg",
+   "pivot": [
+    24.0,
+    19
+   ],
+   "tip": [
+    24.0,
+    124
+   ]
+  },
+  {
+   "part": "upperArmR",
+   "angle": 0,
+   "cell": [
+    0,
+    960,
+    160,
+    160
+   ],
+   "rect": [
+    66,
+    998,
+    28,
+    84
+   ],
+   "bone": "mixamorig1:RightArm",
+   "endBone": "mixamorig1:RightForeArm",
+   "pivot": [
+    14.0,
+    17
+   ],
+   "tip": [
+    14.0,
+    76
+   ]
+  },
+  {
+   "part": "upperArmR",
+   "angle": 45,
+   "cell": [
+    160,
+    960,
+    160,
+    160
+   ],
+   "rect": [
+    226,
+    998,
+    28,
+    84
+   ],
+   "bone": "mixamorig1:RightArm",
+   "endBone": "mixamorig1:RightForeArm",
+   "pivot": [
+    14.0,
+    17
+   ],
+   "tip": [
+    14.0,
+    76
+   ]
+  },
+  {
+   "part": "upperArmR",
+   "angle": 90,
+   "cell": [
+    320,
+    960,
+    160,
+    160
+   ],
+   "rect": [
+    386,
+    998,
+    27,
+    84
+   ],
+   "bone": "mixamorig1:RightArm",
+   "endBone": "mixamorig1:RightForeArm",
+   "pivot": [
+    13.5,
+    17
+   ],
+   "tip": [
+    13.5,
+    76
+   ]
+  },
+  {
+   "part": "upperArmR",
+   "angle": 135,
+   "cell": [
+    480,
+    960,
+    160,
+    160
+   ],
+   "rect": [
+    546,
+    998,
+    27,
+    84
+   ],
+   "bone": "mixamorig1:RightArm",
+   "endBone": "mixamorig1:RightForeArm",
+   "pivot": [
+    13.5,
+    17
+   ],
+   "tip": [
+    13.5,
+    76
+   ]
+  },
+  {
+   "part": "upperArmR",
+   "angle": 180,
+   "cell": [
+    640,
+    960,
+    160,
+    160
+   ],
+   "rect": [
+    707,
+    998,
+    26,
+    84
+   ],
+   "bone": "mixamorig1:RightArm",
+   "endBone": "mixamorig1:RightForeArm",
+   "pivot": [
+    13.0,
+    17
+   ],
+   "tip": [
+    13.0,
+    76
+   ]
+  },
+  {
+   "part": "upperArmR",
+   "angle": 225,
+   "cell": [
+    800,
+    960,
+    160,
+    160
+   ],
+   "rect": [
+    867,
+    998,
+    26,
+    84
+   ],
+   "bone": "mixamorig1:RightArm",
+   "endBone": "mixamorig1:RightForeArm",
+   "pivot": [
+    13.0,
+    17
+   ],
+   "tip": [
+    13.0,
+    76
+   ]
+  },
+  {
+   "part": "upperArmR",
+   "angle": 270,
+   "cell": [
+    960,
+    960,
+    160,
+    160
+   ],
+   "rect": [
+    1027,
+    998,
+    26,
+    84
+   ],
+   "bone": "mixamorig1:RightArm",
+   "endBone": "mixamorig1:RightForeArm",
+   "pivot": [
+    13.0,
+    17
+   ],
+   "tip": [
+    13.0,
+    76
+   ]
+  },
+  {
+   "part": "upperArmR",
+   "angle": 315,
+   "cell": [
+    1120,
+    960,
+    160,
+    160
+   ],
+   "rect": [
+    1186,
+    998,
+    27,
+    84
+   ],
+   "bone": "mixamorig1:RightArm",
+   "endBone": "mixamorig1:RightForeArm",
+   "pivot": [
+    13.5,
+    17
+   ],
+   "tip": [
+    13.5,
+    76
+   ]
+  },
+  {
+   "part": "upperArmL",
+   "angle": 0,
+   "cell": [
+    0,
+    1120,
+    160,
+    160
+   ],
+   "rect": [
+    67,
+    1158,
+    26,
+    84
+   ],
+   "bone": "mixamorig1:LeftArm",
+   "endBone": "mixamorig1:LeftForeArm",
+   "pivot": [
+    13.0,
+    17
+   ],
+   "tip": [
+    13.0,
+    76
+   ]
+  },
+  {
+   "part": "upperArmL",
+   "angle": 45,
+   "cell": [
+    160,
+    1120,
+    160,
+    160
+   ],
+   "rect": [
+    227,
+    1158,
+    26,
+    84
+   ],
+   "bone": "mixamorig1:LeftArm",
+   "endBone": "mixamorig1:LeftForeArm",
+   "pivot": [
+    13.0,
+    17
+   ],
+   "tip": [
+    13.0,
+    76
+   ]
+  },
+  {
+   "part": "upperArmL",
+   "angle": 90,
+   "cell": [
+    320,
+    1120,
+    160,
+    160
+   ],
+   "rect": [
+    387,
+    1158,
+    26,
+    84
+   ],
+   "bone": "mixamorig1:LeftArm",
+   "endBone": "mixamorig1:LeftForeArm",
+   "pivot": [
+    13.0,
+    17
+   ],
+   "tip": [
+    13.0,
+    76
+   ]
+  },
+  {
+   "part": "upperArmL",
+   "angle": 135,
+   "cell": [
+    480,
+    1120,
+    160,
+    160
+   ],
+   "rect": [
+    547,
+    1158,
+    26,
+    84
+   ],
+   "bone": "mixamorig1:LeftArm",
+   "endBone": "mixamorig1:LeftForeArm",
+   "pivot": [
+    13.0,
+    17
+   ],
+   "tip": [
+    13.0,
+    76
+   ]
+  },
+  {
+   "part": "upperArmL",
+   "angle": 180,
+   "cell": [
+    640,
+    1120,
+    160,
+    160
+   ],
+   "rect": [
+    706,
+    1158,
+    27,
+    84
+   ],
+   "bone": "mixamorig1:LeftArm",
+   "endBone": "mixamorig1:LeftForeArm",
+   "pivot": [
+    13.5,
+    17
+   ],
+   "tip": [
+    13.5,
+    76
+   ]
+  },
+  {
+   "part": "upperArmL",
+   "angle": 225,
+   "cell": [
+    800,
+    1120,
+    160,
+    160
+   ],
+   "rect": [
+    866,
+    1158,
+    28,
+    84
+   ],
+   "bone": "mixamorig1:LeftArm",
+   "endBone": "mixamorig1:LeftForeArm",
+   "pivot": [
+    14.0,
+    17
+   ],
+   "tip": [
+    14.0,
+    76
+   ]
+  },
+  {
+   "part": "upperArmL",
+   "angle": 270,
+   "cell": [
+    960,
+    1120,
+    160,
+    160
+   ],
+   "rect": [
+    1026,
+    1158,
+    27,
+    84
+   ],
+   "bone": "mixamorig1:LeftArm",
+   "endBone": "mixamorig1:LeftForeArm",
+   "pivot": [
+    13.5,
+    17
+   ],
+   "tip": [
+    13.5,
+    76
+   ]
+  },
+  {
+   "part": "upperArmL",
+   "angle": 315,
+   "cell": [
+    1120,
+    1120,
+    160,
+    160
+   ],
+   "rect": [
+    1186,
+    1158,
+    28,
+    84
+   ],
+   "bone": "mixamorig1:LeftArm",
+   "endBone": "mixamorig1:LeftForeArm",
+   "pivot": [
+    14.0,
+    17
+   ],
+   "tip": [
+    14.0,
+    76
+   ]
+  },
+  {
+   "part": "forearmR",
+   "angle": 0,
+   "cell": [
+    0,
+    1280,
+    160,
+    160
+   ],
+   "rect": [
+    69,
+    1321,
+    22,
+    78
+   ],
+   "bone": "mixamorig1:RightForeArm",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    11.0,
+    10
+   ],
+   "tip": [
+    11.0,
+    72
+   ]
+  },
+  {
+   "part": "forearmR",
+   "angle": 45,
+   "cell": [
+    160,
+    1280,
+    160,
+    160
+   ],
+   "rect": [
+    229,
+    1321,
+    22,
+    78
+   ],
+   "bone": "mixamorig1:RightForeArm",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    11.0,
+    10
+   ],
+   "tip": [
+    11.0,
+    72
+   ]
+  },
+  {
+   "part": "forearmR",
+   "angle": 90,
+   "cell": [
+    320,
+    1280,
+    160,
+    160
+   ],
+   "rect": [
+    389,
+    1321,
+    22,
+    78
+   ],
+   "bone": "mixamorig1:RightForeArm",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    11.0,
+    10
+   ],
+   "tip": [
+    11.0,
+    72
+   ]
+  },
+  {
+   "part": "forearmR",
+   "angle": 135,
+   "cell": [
+    480,
+    1280,
+    160,
+    160
+   ],
+   "rect": [
+    549,
+    1321,
+    22,
+    78
+   ],
+   "bone": "mixamorig1:RightForeArm",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    11.0,
+    10
+   ],
+   "tip": [
+    11.0,
+    72
+   ]
+  },
+  {
+   "part": "forearmR",
+   "angle": 180,
+   "cell": [
+    640,
+    1280,
+    160,
+    160
+   ],
+   "rect": [
+    709,
+    1321,
+    22,
+    78
+   ],
+   "bone": "mixamorig1:RightForeArm",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    11.0,
+    10
+   ],
+   "tip": [
+    11.0,
+    72
+   ]
+  },
+  {
+   "part": "forearmR",
+   "angle": 225,
+   "cell": [
+    800,
+    1280,
+    160,
+    160
+   ],
+   "rect": [
+    870,
+    1321,
+    20,
+    78
+   ],
+   "bone": "mixamorig1:RightForeArm",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    10.0,
+    10
+   ],
+   "tip": [
+    10.0,
+    72
+   ]
+  },
+  {
+   "part": "forearmR",
+   "angle": 270,
+   "cell": [
+    960,
+    1280,
+    160,
+    160
+   ],
+   "rect": [
+    1029,
+    1321,
+    21,
+    78
+   ],
+   "bone": "mixamorig1:RightForeArm",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    10.5,
+    10
+   ],
+   "tip": [
+    10.5,
+    72
+   ]
+  },
+  {
+   "part": "forearmR",
+   "angle": 315,
+   "cell": [
+    1120,
+    1280,
+    160,
+    160
+   ],
+   "rect": [
+    1189,
+    1321,
+    22,
+    78
+   ],
+   "bone": "mixamorig1:RightForeArm",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    11.0,
+    10
+   ],
+   "tip": [
+    11.0,
+    72
+   ]
+  },
+  {
+   "part": "forearmL",
+   "angle": 0,
+   "cell": [
+    0,
+    1440,
+    160,
+    160
+   ],
+   "rect": [
+    69,
+    1481,
+    22,
+    78
+   ],
+   "bone": "mixamorig1:LeftForeArm",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    11.0,
+    10
+   ],
+   "tip": [
+    11.0,
+    72
+   ]
+  },
+  {
+   "part": "forearmL",
+   "angle": 45,
+   "cell": [
+    160,
+    1440,
+    160,
+    160
+   ],
+   "rect": [
+    229,
+    1481,
+    21,
+    78
+   ],
+   "bone": "mixamorig1:LeftForeArm",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    10.5,
+    10
+   ],
+   "tip": [
+    10.5,
+    72
+   ]
+  },
+  {
+   "part": "forearmL",
+   "angle": 90,
+   "cell": [
+    320,
+    1440,
+    160,
+    160
+   ],
+   "rect": [
+    390,
+    1481,
+    20,
+    78
+   ],
+   "bone": "mixamorig1:LeftForeArm",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    10.0,
+    10
+   ],
+   "tip": [
+    10.0,
+    72
+   ]
+  },
+  {
+   "part": "forearmL",
+   "angle": 135,
+   "cell": [
+    480,
+    1440,
+    160,
+    160
+   ],
+   "rect": [
+    549,
+    1481,
+    21,
+    78
+   ],
+   "bone": "mixamorig1:LeftForeArm",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    10.5,
+    10
+   ],
+   "tip": [
+    10.5,
+    72
+   ]
+  },
+  {
+   "part": "forearmL",
+   "angle": 180,
+   "cell": [
+    640,
+    1440,
+    160,
+    160
+   ],
+   "rect": [
+    709,
+    1481,
+    22,
+    78
+   ],
+   "bone": "mixamorig1:LeftForeArm",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    11.0,
+    10
+   ],
+   "tip": [
+    11.0,
+    72
+   ]
+  },
+  {
+   "part": "forearmL",
+   "angle": 225,
+   "cell": [
+    800,
+    1440,
+    160,
+    160
+   ],
+   "rect": [
+    869,
+    1481,
+    22,
+    78
+   ],
+   "bone": "mixamorig1:LeftForeArm",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    11.0,
+    10
+   ],
+   "tip": [
+    11.0,
+    72
+   ]
+  },
+  {
+   "part": "forearmL",
+   "angle": 270,
+   "cell": [
+    960,
+    1440,
+    160,
+    160
+   ],
+   "rect": [
+    1029,
+    1481,
+    22,
+    78
+   ],
+   "bone": "mixamorig1:LeftForeArm",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    11.0,
+    10
+   ],
+   "tip": [
+    11.0,
+    72
+   ]
+  },
+  {
+   "part": "forearmL",
+   "angle": 315,
+   "cell": [
+    1120,
+    1440,
+    160,
+    160
+   ],
+   "rect": [
+    1188,
+    1481,
+    23,
+    78
+   ],
+   "bone": "mixamorig1:LeftForeArm",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    11.5,
+    10
+   ],
+   "tip": [
+    11.5,
+    72
+   ]
+  },
+  {
+   "part": "handRelaxedR",
+   "angle": 0,
+   "cell": [
+    0,
+    1600,
+    160,
+    160
+   ],
+   "rect": [
+    69,
+    1656,
+    21,
+    48
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHandMiddle4",
+   "pivot": [
+    9.5,
+    5
+   ],
+   "tip": [
+    9.5,
+    57
+   ]
+  },
+  {
+   "part": "handRelaxedR",
+   "angle": 45,
+   "cell": [
+    160,
+    1600,
+    160,
+    160
+   ],
+   "rect": [
+    229,
+    1656,
+    21,
+    48
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHandMiddle4",
+   "pivot": [
+    7.0,
+    5
+   ],
+   "tip": [
+    7.0,
+    57
+   ]
+  },
+  {
+   "part": "handRelaxedR",
+   "angle": 90,
+   "cell": [
+    320,
+    1600,
+    160,
+    160
+   ],
+   "rect": [
+    389,
+    1656,
+    21,
+    48
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHandMiddle4",
+   "pivot": [
+    7.5,
+    5
+   ],
+   "tip": [
+    7.5,
+    57
+   ]
+  },
+  {
+   "part": "handRelaxedR",
+   "angle": 135,
+   "cell": [
+    480,
+    1600,
+    160,
+    160
+   ],
+   "rect": [
+    549,
+    1656,
+    21,
+    48
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHandMiddle4",
+   "pivot": [
+    8.0,
+    5
+   ],
+   "tip": [
+    8.0,
+    57
+   ]
+  },
+  {
+   "part": "handRelaxedR",
+   "angle": 180,
+   "cell": [
+    640,
+    1600,
+    160,
+    160
+   ],
+   "rect": [
+    709,
+    1656,
+    21,
+    48
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHandMiddle4",
+   "pivot": [
+    11.0,
+    5
+   ],
+   "tip": [
+    11.0,
+    57
+   ]
+  },
+  {
+   "part": "handRelaxedR",
+   "angle": 225,
+   "cell": [
+    800,
+    1600,
+    160,
+    160
+   ],
+   "rect": [
+    869,
+    1656,
+    21,
+    48
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHandMiddle4",
+   "pivot": [
+    13.0,
+    5
+   ],
+   "tip": [
+    13.0,
+    57
+   ]
+  },
+  {
+   "part": "handRelaxedR",
+   "angle": 270,
+   "cell": [
+    960,
+    1600,
+    160,
+    160
+   ],
+   "rect": [
+    1029,
+    1656,
+    21,
+    48
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHandMiddle4",
+   "pivot": [
+    13.0,
+    5
+   ],
+   "tip": [
+    13.0,
+    57
+   ]
+  },
+  {
+   "part": "handRelaxedR",
+   "angle": 315,
+   "cell": [
+    1120,
+    1600,
+    160,
+    160
+   ],
+   "rect": [
+    1189,
+    1656,
+    21,
+    48
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHandMiddle4",
+   "pivot": [
+    12.0,
+    5
+   ],
+   "tip": [
+    12.0,
+    57
+   ]
+  },
+  {
+   "part": "handRelaxedL",
+   "angle": 0,
+   "cell": [
+    0,
+    1760,
+    160,
+    160
+   ],
+   "rect": [
+    69,
+    1816,
+    21,
+    48
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHandMiddle4",
+   "pivot": [
+    9.0,
+    5
+   ],
+   "tip": [
+    9.0,
+    57
+   ]
+  },
+  {
+   "part": "handRelaxedL",
+   "angle": 45,
+   "cell": [
+    160,
+    1760,
+    160,
+    160
+   ],
+   "rect": [
+    229,
+    1816,
+    21,
+    48
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHandMiddle4",
+   "pivot": [
+    8.5,
+    5
+   ],
+   "tip": [
+    8.5,
+    57
+   ]
+  },
+  {
+   "part": "handRelaxedL",
+   "angle": 90,
+   "cell": [
+    320,
+    1760,
+    160,
+    160
+   ],
+   "rect": [
+    389,
+    1816,
+    21,
+    48
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHandMiddle4",
+   "pivot": [
+    9.0,
+    5
+   ],
+   "tip": [
+    9.0,
+    57
+   ]
+  },
+  {
+   "part": "handRelaxedL",
+   "angle": 135,
+   "cell": [
+    480,
+    1760,
+    160,
+    160
+   ],
+   "rect": [
+    549,
+    1816,
+    21,
+    48
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHandMiddle4",
+   "pivot": [
+    9.5,
+    5
+   ],
+   "tip": [
+    9.5,
+    57
+   ]
+  },
+  {
+   "part": "handRelaxedL",
+   "angle": 180,
+   "cell": [
+    640,
+    1760,
+    160,
+    160
+   ],
+   "rect": [
+    709,
+    1816,
+    21,
+    48
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHandMiddle4",
+   "pivot": [
+    11.5,
+    5
+   ],
+   "tip": [
+    11.5,
+    57
+   ]
+  },
+  {
+   "part": "handRelaxedL",
+   "angle": 225,
+   "cell": [
+    800,
+    1760,
+    160,
+    160
+   ],
+   "rect": [
+    869,
+    1816,
+    21,
+    48
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHandMiddle4",
+   "pivot": [
+    11.5,
+    5
+   ],
+   "tip": [
+    11.5,
+    57
+   ]
+  },
+  {
+   "part": "handRelaxedL",
+   "angle": 270,
+   "cell": [
+    960,
+    1760,
+    160,
+    160
+   ],
+   "rect": [
+    1029,
+    1816,
+    21,
+    48
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHandMiddle4",
+   "pivot": [
+    12.5,
+    5
+   ],
+   "tip": [
+    12.5,
+    57
+   ]
+  },
+  {
+   "part": "handRelaxedL",
+   "angle": 315,
+   "cell": [
+    1120,
+    1760,
+    160,
+    160
+   ],
+   "rect": [
+    1189,
+    1816,
+    21,
+    48
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHandMiddle4",
+   "pivot": [
+    11.5,
+    5
+   ],
+   "tip": [
+    11.5,
+    57
+   ]
+  },
+  {
+   "part": "thighR",
+   "angle": 0,
+   "cell": [
+    0,
+    1920,
+    160,
+    160
+   ],
+   "rect": [
+    62,
+    1967,
+    36,
+    66
+   ],
+   "bone": "mixamorig1:RightUpLeg",
+   "endBone": "mixamorig1:RightLeg",
+   "pivot": [
+    18.0,
+    -50
+   ],
+   "tip": [
+    18.0,
+    55
+   ]
+  },
+  {
+   "part": "thighR",
+   "angle": 45,
+   "cell": [
+    160,
+    1920,
+    160,
+    160
+   ],
+   "rect": [
+    222,
+    1967,
+    36,
+    66
+   ],
+   "bone": "mixamorig1:RightUpLeg",
+   "endBone": "mixamorig1:RightLeg",
+   "pivot": [
+    18.0,
+    -50
+   ],
+   "tip": [
+    18.0,
+    55
+   ]
+  },
+  {
+   "part": "thighR",
+   "angle": 90,
+   "cell": [
+    320,
+    1920,
+    160,
+    160
+   ],
+   "rect": [
+    382,
+    1967,
+    36,
+    66
+   ],
+   "bone": "mixamorig1:RightUpLeg",
+   "endBone": "mixamorig1:RightLeg",
+   "pivot": [
+    18.0,
+    -50
+   ],
+   "tip": [
+    18.0,
+    55
+   ]
+  },
+  {
+   "part": "thighR",
+   "angle": 135,
+   "cell": [
+    480,
+    1920,
+    160,
+    160
+   ],
+   "rect": [
+    542,
+    1967,
+    36,
+    66
+   ],
+   "bone": "mixamorig1:RightUpLeg",
+   "endBone": "mixamorig1:RightLeg",
+   "pivot": [
+    18.0,
+    -50
+   ],
+   "tip": [
+    18.0,
+    55
+   ]
+  },
+  {
+   "part": "thighR",
+   "angle": 180,
+   "cell": [
+    640,
+    1920,
+    160,
+    160
+   ],
+   "rect": [
+    702,
+    1967,
+    36,
+    66
+   ],
+   "bone": "mixamorig1:RightUpLeg",
+   "endBone": "mixamorig1:RightLeg",
+   "pivot": [
+    18.0,
+    -50
+   ],
+   "tip": [
+    18.0,
+    55
+   ]
+  },
+  {
+   "part": "thighR",
+   "angle": 225,
+   "cell": [
+    800,
+    1920,
+    160,
+    160
+   ],
+   "rect": [
+    862,
+    1967,
+    36,
+    66
+   ],
+   "bone": "mixamorig1:RightUpLeg",
+   "endBone": "mixamorig1:RightLeg",
+   "pivot": [
+    18.0,
+    -50
+   ],
+   "tip": [
+    18.0,
+    55
+   ]
+  },
+  {
+   "part": "thighR",
+   "angle": 270,
+   "cell": [
+    960,
+    1920,
+    160,
+    160
+   ],
+   "rect": [
+    1022,
+    1967,
+    36,
+    66
+   ],
+   "bone": "mixamorig1:RightUpLeg",
+   "endBone": "mixamorig1:RightLeg",
+   "pivot": [
+    18.0,
+    -50
+   ],
+   "tip": [
+    18.0,
+    55
+   ]
+  },
+  {
+   "part": "thighR",
+   "angle": 315,
+   "cell": [
+    1120,
+    1920,
+    160,
+    160
+   ],
+   "rect": [
+    1182,
+    1967,
+    36,
+    66
+   ],
+   "bone": "mixamorig1:RightUpLeg",
+   "endBone": "mixamorig1:RightLeg",
+   "pivot": [
+    18.0,
+    -50
+   ],
+   "tip": [
+    18.0,
+    55
+   ]
+  },
+  {
+   "part": "thighL",
+   "angle": 0,
+   "cell": [
+    0,
+    2080,
+    160,
+    160
+   ],
+   "rect": [
+    62,
+    2127,
+    36,
+    66
+   ],
+   "bone": "mixamorig1:LeftUpLeg",
+   "endBone": "mixamorig1:LeftLeg",
+   "pivot": [
+    18.0,
+    -50
+   ],
+   "tip": [
+    18.0,
+    55
+   ]
+  },
+  {
+   "part": "thighL",
+   "angle": 45,
+   "cell": [
+    160,
+    2080,
+    160,
+    160
+   ],
+   "rect": [
+    222,
+    2127,
+    36,
+    66
+   ],
+   "bone": "mixamorig1:LeftUpLeg",
+   "endBone": "mixamorig1:LeftLeg",
+   "pivot": [
+    18.0,
+    -50
+   ],
+   "tip": [
+    18.0,
+    55
+   ]
+  },
+  {
+   "part": "thighL",
+   "angle": 90,
+   "cell": [
+    320,
+    2080,
+    160,
+    160
+   ],
+   "rect": [
+    382,
+    2127,
+    36,
+    66
+   ],
+   "bone": "mixamorig1:LeftUpLeg",
+   "endBone": "mixamorig1:LeftLeg",
+   "pivot": [
+    18.0,
+    -50
+   ],
+   "tip": [
+    18.0,
+    55
+   ]
+  },
+  {
+   "part": "thighL",
+   "angle": 135,
+   "cell": [
+    480,
+    2080,
+    160,
+    160
+   ],
+   "rect": [
+    542,
+    2127,
+    36,
+    66
+   ],
+   "bone": "mixamorig1:LeftUpLeg",
+   "endBone": "mixamorig1:LeftLeg",
+   "pivot": [
+    18.0,
+    -50
+   ],
+   "tip": [
+    18.0,
+    55
+   ]
+  },
+  {
+   "part": "thighL",
+   "angle": 180,
+   "cell": [
+    640,
+    2080,
+    160,
+    160
+   ],
+   "rect": [
+    702,
+    2127,
+    36,
+    66
+   ],
+   "bone": "mixamorig1:LeftUpLeg",
+   "endBone": "mixamorig1:LeftLeg",
+   "pivot": [
+    18.0,
+    -50
+   ],
+   "tip": [
+    18.0,
+    55
+   ]
+  },
+  {
+   "part": "thighL",
+   "angle": 225,
+   "cell": [
+    800,
+    2080,
+    160,
+    160
+   ],
+   "rect": [
+    862,
+    2127,
+    36,
+    66
+   ],
+   "bone": "mixamorig1:LeftUpLeg",
+   "endBone": "mixamorig1:LeftLeg",
+   "pivot": [
+    18.0,
+    -50
+   ],
+   "tip": [
+    18.0,
+    55
+   ]
+  },
+  {
+   "part": "thighL",
+   "angle": 270,
+   "cell": [
+    960,
+    2080,
+    160,
+    160
+   ],
+   "rect": [
+    1022,
+    2127,
+    36,
+    66
+   ],
+   "bone": "mixamorig1:LeftUpLeg",
+   "endBone": "mixamorig1:LeftLeg",
+   "pivot": [
+    18.0,
+    -50
+   ],
+   "tip": [
+    18.0,
+    55
+   ]
+  },
+  {
+   "part": "thighL",
+   "angle": 315,
+   "cell": [
+    1120,
+    2080,
+    160,
+    160
+   ],
+   "rect": [
+    1182,
+    2127,
+    36,
+    66
+   ],
+   "bone": "mixamorig1:LeftUpLeg",
+   "endBone": "mixamorig1:LeftLeg",
+   "pivot": [
+    18.0,
+    -50
+   ],
+   "tip": [
+    18.0,
+    55
+   ]
+  },
+  {
+   "part": "kneeR",
+   "angle": 0,
+   "cell": [
+    0,
+    2240,
+    160,
+    160
+   ],
+   "rect": [
+    66,
+    2304,
+    28,
+    31
+   ],
+   "bone": "mixamorig1:RightLeg",
+   "endBone": "mixamorig1:RightLeg",
+   "pivot": [
+    14.0,
+    15.5
+   ],
+   "tip": null
+  },
+  {
+   "part": "kneeR",
+   "angle": 45,
+   "cell": [
+    160,
+    2240,
+    160,
+    160
+   ],
+   "rect": [
+    226,
+    2304,
+    28,
+    31
+   ],
+   "bone": "mixamorig1:RightLeg",
+   "endBone": "mixamorig1:RightLeg",
+   "pivot": [
+    14.0,
+    15.5
+   ],
+   "tip": null
+  },
+  {
+   "part": "kneeR",
+   "angle": 90,
+   "cell": [
+    320,
+    2240,
+    160,
+    160
+   ],
+   "rect": [
+    386,
+    2304,
+    28,
+    31
+   ],
+   "bone": "mixamorig1:RightLeg",
+   "endBone": "mixamorig1:RightLeg",
+   "pivot": [
+    14.0,
+    15.5
+   ],
+   "tip": null
+  },
+  {
+   "part": "kneeR",
+   "angle": 135,
+   "cell": [
+    480,
+    2240,
+    160,
+    160
+   ],
+   "rect": [
+    546,
+    2304,
+    28,
+    31
+   ],
+   "bone": "mixamorig1:RightLeg",
+   "endBone": "mixamorig1:RightLeg",
+   "pivot": [
+    14.0,
+    15.5
+   ],
+   "tip": null
+  },
+  {
+   "part": "kneeR",
+   "angle": 180,
+   "cell": [
+    640,
+    2240,
+    160,
+    160
+   ],
+   "rect": [
+    706,
+    2304,
+    28,
+    31
+   ],
+   "bone": "mixamorig1:RightLeg",
+   "endBone": "mixamorig1:RightLeg",
+   "pivot": [
+    14.0,
+    15.5
+   ],
+   "tip": null
+  },
+  {
+   "part": "kneeR",
+   "angle": 225,
+   "cell": [
+    800,
+    2240,
+    160,
+    160
+   ],
+   "rect": [
+    866,
+    2304,
+    28,
+    31
+   ],
+   "bone": "mixamorig1:RightLeg",
+   "endBone": "mixamorig1:RightLeg",
+   "pivot": [
+    14.0,
+    15.5
+   ],
+   "tip": null
+  },
+  {
+   "part": "kneeR",
+   "angle": 270,
+   "cell": [
+    960,
+    2240,
+    160,
+    160
+   ],
+   "rect": [
+    1026,
+    2304,
+    28,
+    31
+   ],
+   "bone": "mixamorig1:RightLeg",
+   "endBone": "mixamorig1:RightLeg",
+   "pivot": [
+    14.0,
+    15.5
+   ],
+   "tip": null
+  },
+  {
+   "part": "kneeR",
+   "angle": 315,
+   "cell": [
+    1120,
+    2240,
+    160,
+    160
+   ],
+   "rect": [
+    1186,
+    2304,
+    28,
+    31
+   ],
+   "bone": "mixamorig1:RightLeg",
+   "endBone": "mixamorig1:RightLeg",
+   "pivot": [
+    14.0,
+    15.5
+   ],
+   "tip": null
+  },
+  {
+   "part": "kneeL",
+   "angle": 0,
+   "cell": [
+    0,
+    2400,
+    160,
+    160
+   ],
+   "rect": [
+    66,
+    2464,
+    28,
+    31
+   ],
+   "bone": "mixamorig1:LeftLeg",
+   "endBone": "mixamorig1:LeftLeg",
+   "pivot": [
+    14.0,
+    15.5
+   ],
+   "tip": null
+  },
+  {
+   "part": "kneeL",
+   "angle": 45,
+   "cell": [
+    160,
+    2400,
+    160,
+    160
+   ],
+   "rect": [
+    226,
+    2464,
+    28,
+    31
+   ],
+   "bone": "mixamorig1:LeftLeg",
+   "endBone": "mixamorig1:LeftLeg",
+   "pivot": [
+    14.0,
+    15.5
+   ],
+   "tip": null
+  },
+  {
+   "part": "kneeL",
+   "angle": 90,
+   "cell": [
+    320,
+    2400,
+    160,
+    160
+   ],
+   "rect": [
+    386,
+    2464,
+    28,
+    31
+   ],
+   "bone": "mixamorig1:LeftLeg",
+   "endBone": "mixamorig1:LeftLeg",
+   "pivot": [
+    14.0,
+    15.5
+   ],
+   "tip": null
+  },
+  {
+   "part": "kneeL",
+   "angle": 135,
+   "cell": [
+    480,
+    2400,
+    160,
+    160
+   ],
+   "rect": [
+    546,
+    2464,
+    28,
+    31
+   ],
+   "bone": "mixamorig1:LeftLeg",
+   "endBone": "mixamorig1:LeftLeg",
+   "pivot": [
+    14.0,
+    15.5
+   ],
+   "tip": null
+  },
+  {
+   "part": "kneeL",
+   "angle": 180,
+   "cell": [
+    640,
+    2400,
+    160,
+    160
+   ],
+   "rect": [
+    706,
+    2464,
+    28,
+    31
+   ],
+   "bone": "mixamorig1:LeftLeg",
+   "endBone": "mixamorig1:LeftLeg",
+   "pivot": [
+    14.0,
+    15.5
+   ],
+   "tip": null
+  },
+  {
+   "part": "kneeL",
+   "angle": 225,
+   "cell": [
+    800,
+    2400,
+    160,
+    160
+   ],
+   "rect": [
+    866,
+    2464,
+    28,
+    31
+   ],
+   "bone": "mixamorig1:LeftLeg",
+   "endBone": "mixamorig1:LeftLeg",
+   "pivot": [
+    14.0,
+    15.5
+   ],
+   "tip": null
+  },
+  {
+   "part": "kneeL",
+   "angle": 270,
+   "cell": [
+    960,
+    2400,
+    160,
+    160
+   ],
+   "rect": [
+    1026,
+    2464,
+    28,
+    31
+   ],
+   "bone": "mixamorig1:LeftLeg",
+   "endBone": "mixamorig1:LeftLeg",
+   "pivot": [
+    14.0,
+    15.5
+   ],
+   "tip": null
+  },
+  {
+   "part": "kneeL",
+   "angle": 315,
+   "cell": [
+    1120,
+    2400,
+    160,
+    160
+   ],
+   "rect": [
+    1186,
+    2464,
+    28,
+    31
+   ],
+   "bone": "mixamorig1:LeftLeg",
+   "endBone": "mixamorig1:LeftLeg",
+   "pivot": [
+    14.0,
+    15.5
+   ],
+   "tip": null
+  },
+  {
+   "part": "calfR",
+   "angle": 0,
+   "cell": [
+    0,
+    2560,
+    160,
+    160
+   ],
+   "rect": [
+    66,
+    2581,
+    27,
+    118
+   ],
+   "bone": "mixamorig1:RightLeg",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    15.5,
+    10
+   ],
+   "tip": [
+    13.0,
+    111
+   ]
+  },
+  {
+   "part": "calfR",
+   "angle": 45,
+   "cell": [
+    160,
+    2560,
+    160,
+    160
+   ],
+   "rect": [
+    223,
+    2581,
+    33,
+    118
+   ],
+   "bone": "mixamorig1:RightLeg",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    21.0,
+    10
+   ],
+   "tip": [
+    10.5,
+    111
+   ]
+  },
+  {
+   "part": "calfR",
+   "angle": 90,
+   "cell": [
+    320,
+    2560,
+    160,
+    160
+   ],
+   "rect": [
+    383,
+    2581,
+    34,
+    118
+   ],
+   "bone": "mixamorig1:RightLeg",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    21.5,
+    10
+   ],
+   "tip": [
+    11.5,
+    111
+   ]
+  },
+  {
+   "part": "calfR",
+   "angle": 135,
+   "cell": [
+    480,
+    2560,
+    160,
+    160
+   ],
+   "rect": [
+    544,
+    2581,
+    32,
+    118
+   ],
+   "bone": "mixamorig1:RightLeg",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    19.5,
+    10
+   ],
+   "tip": [
+    11.0,
+    111
+   ]
+  },
+  {
+   "part": "calfR",
+   "angle": 180,
+   "cell": [
+    640,
+    2560,
+    160,
+    160
+   ],
+   "rect": [
+    705,
+    2581,
+    30,
+    118
+   ],
+   "bone": "mixamorig1:RightLeg",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    16.0,
+    10
+   ],
+   "tip": [
+    14.5,
+    111
+   ]
+  },
+  {
+   "part": "calfR",
+   "angle": 225,
+   "cell": [
+    800,
+    2560,
+    160,
+    160
+   ],
+   "rect": [
+    864,
+    2581,
+    31,
+    118
+   ],
+   "bone": "mixamorig1:RightLeg",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    13.0,
+    10
+   ],
+   "tip": [
+    18.5,
+    111
+   ]
+  },
+  {
+   "part": "calfR",
+   "angle": 270,
+   "cell": [
+    960,
+    2560,
+    160,
+    160
+   ],
+   "rect": [
+    1024,
+    2581,
+    32,
+    118
+   ],
+   "bone": "mixamorig1:RightLeg",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    12.5,
+    10
+   ],
+   "tip": [
+    21.0,
+    111
+   ]
+  },
+  {
+   "part": "calfR",
+   "angle": 315,
+   "cell": [
+    1120,
+    2560,
+    160,
+    160
+   ],
+   "rect": [
+    1186,
+    2581,
+    28,
+    118
+   ],
+   "bone": "mixamorig1:RightLeg",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    12.5,
+    10
+   ],
+   "tip": [
+    15.0,
+    111
+   ]
+  },
+  {
+   "part": "calfL",
+   "angle": 0,
+   "cell": [
+    0,
+    2720,
+    160,
+    160
+   ],
+   "rect": [
+    66,
+    2741,
+    27,
+    118
+   ],
+   "bone": "mixamorig1:LeftLeg",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    13.0,
+    10
+   ],
+   "tip": [
+    13.5,
+    111
+   ]
+  },
+  {
+   "part": "calfL",
+   "angle": 45,
+   "cell": [
+    160,
+    2720,
+    160,
+    160
+   ],
+   "rect": [
+    223,
+    2741,
+    33,
+    118
+   ],
+   "bone": "mixamorig1:LeftLeg",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    13.0,
+    10
+   ],
+   "tip": [
+    21.0,
+    111
+   ]
+  },
+  {
+   "part": "calfL",
+   "angle": 90,
+   "cell": [
+    320,
+    2720,
+    160,
+    160
+   ],
+   "rect": [
+    382,
+    2741,
+    35,
+    118
+   ],
+   "bone": "mixamorig1:LeftLeg",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    14.5,
+    10
+   ],
+   "tip": [
+    23.0,
+    111
+   ]
+  },
+  {
+   "part": "calfL",
+   "angle": 135,
+   "cell": [
+    480,
+    2720,
+    160,
+    160
+   ],
+   "rect": [
+    544,
+    2741,
+    32,
+    118
+   ],
+   "bone": "mixamorig1:LeftLeg",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    13.0,
+    10
+   ],
+   "tip": [
+    18.5,
+    111
+   ]
+  },
+  {
+   "part": "calfL",
+   "angle": 180,
+   "cell": [
+    640,
+    2720,
+    160,
+    160
+   ],
+   "rect": [
+    705,
+    2741,
+    30,
+    118
+   ],
+   "bone": "mixamorig1:LeftLeg",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    15.0,
+    10
+   ],
+   "tip": [
+    15.5,
+    111
+   ]
+  },
+  {
+   "part": "calfL",
+   "angle": 225,
+   "cell": [
+    800,
+    2720,
+    160,
+    160
+   ],
+   "rect": [
+    865,
+    2741,
+    30,
+    118
+   ],
+   "bone": "mixamorig1:LeftLeg",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    17.5,
+    10
+   ],
+   "tip": [
+    14.5,
+    111
+   ]
+  },
+  {
+   "part": "calfL",
+   "angle": 270,
+   "cell": [
+    960,
+    2720,
+    160,
+    160
+   ],
+   "rect": [
+    1024,
+    2741,
+    31,
+    118
+   ],
+   "bone": "mixamorig1:LeftLeg",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    20.0,
+    10
+   ],
+   "tip": [
+    12.5,
+    111
+   ]
+  },
+  {
+   "part": "calfL",
+   "angle": 315,
+   "cell": [
+    1120,
+    2720,
+    160,
+    160
+   ],
+   "rect": [
+    1186,
+    2741,
+    28,
+    118
+   ],
+   "bone": "mixamorig1:LeftLeg",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    16.0,
+    10
+   ],
+   "tip": [
+    14.0,
+    111
+   ]
+  },
+  {
+   "part": "shoeNeutralR",
+   "angle": 0,
+   "cell": [
+    0,
+    2880,
+    160,
+    160
+   ],
+   "rect": [
+    61,
+    2936,
+    38,
+    47
+   ],
+   "bone": "mixamorig1:RightFoot",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    19.0,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeNeutralR",
+   "angle": 45,
+   "cell": [
+    160,
+    2880,
+    160,
+    160
+   ],
+   "rect": [
+    208,
+    2936,
+    64,
+    47
+   ],
+   "bone": "mixamorig1:RightFoot",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    22.72,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeNeutralR",
+   "angle": 90,
+   "cell": [
+    320,
+    2880,
+    160,
+    160
+   ],
+   "rect": [
+    359,
+    2936,
+    81,
+    47
+   ],
+   "bone": "mixamorig1:RightFoot",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    23.9,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeNeutralR",
+   "angle": 135,
+   "cell": [
+    480,
+    2880,
+    160,
+    160
+   ],
+   "rect": [
+    529,
+    2936,
+    62,
+    47
+   ],
+   "bone": "mixamorig1:RightFoot",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    22.01,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeNeutralR",
+   "angle": 180,
+   "cell": [
+    640,
+    2880,
+    160,
+    160
+   ],
+   "rect": [
+    701,
+    2940,
+    37,
+    39
+   ],
+   "bone": "mixamorig1:RightFoot",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    18.5,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeNeutralR",
+   "angle": 225,
+   "cell": [
+    800,
+    2880,
+    160,
+    160
+   ],
+   "rect": [
+    849,
+    2936,
+    62,
+    47
+   ],
+   "bone": "mixamorig1:RightFoot",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    39.99,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeNeutralR",
+   "angle": 270,
+   "cell": [
+    960,
+    2880,
+    160,
+    160
+   ],
+   "rect": [
+    999,
+    2936,
+    81,
+    47
+   ],
+   "bone": "mixamorig1:RightFoot",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    57.1,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeNeutralR",
+   "angle": 315,
+   "cell": [
+    1120,
+    2880,
+    160,
+    160
+   ],
+   "rect": [
+    1168,
+    2936,
+    64,
+    47
+   ],
+   "bone": "mixamorig1:RightFoot",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    41.28,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeNeutralL",
+   "angle": 0,
+   "cell": [
+    0,
+    3040,
+    160,
+    160
+   ],
+   "rect": [
+    61,
+    3096,
+    38,
+    47
+   ],
+   "bone": "mixamorig1:LeftFoot",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    19.0,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeNeutralL",
+   "angle": 45,
+   "cell": [
+    160,
+    3040,
+    160,
+    160
+   ],
+   "rect": [
+    208,
+    3096,
+    64,
+    47
+   ],
+   "bone": "mixamorig1:LeftFoot",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    22.72,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeNeutralL",
+   "angle": 90,
+   "cell": [
+    320,
+    3040,
+    160,
+    160
+   ],
+   "rect": [
+    359,
+    3096,
+    81,
+    47
+   ],
+   "bone": "mixamorig1:LeftFoot",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    23.9,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeNeutralL",
+   "angle": 135,
+   "cell": [
+    480,
+    3040,
+    160,
+    160
+   ],
+   "rect": [
+    529,
+    3096,
+    62,
+    47
+   ],
+   "bone": "mixamorig1:LeftFoot",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    22.01,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeNeutralL",
+   "angle": 180,
+   "cell": [
+    640,
+    3040,
+    160,
+    160
+   ],
+   "rect": [
+    701,
+    3100,
+    37,
+    39
+   ],
+   "bone": "mixamorig1:LeftFoot",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    18.5,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeNeutralL",
+   "angle": 225,
+   "cell": [
+    800,
+    3040,
+    160,
+    160
+   ],
+   "rect": [
+    849,
+    3096,
+    62,
+    47
+   ],
+   "bone": "mixamorig1:LeftFoot",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    39.99,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeNeutralL",
+   "angle": 270,
+   "cell": [
+    960,
+    3040,
+    160,
+    160
+   ],
+   "rect": [
+    999,
+    3096,
+    81,
+    47
+   ],
+   "bone": "mixamorig1:LeftFoot",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    57.1,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeNeutralL",
+   "angle": 315,
+   "cell": [
+    1120,
+    3040,
+    160,
+    160
+   ],
+   "rect": [
+    1168,
+    3096,
+    64,
+    47
+   ],
+   "bone": "mixamorig1:LeftFoot",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    41.28,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "handOpenR",
+   "angle": 0,
+   "cell": [
+    0,
+    3200,
+    160,
+    160
+   ],
+   "rect": [
+    62,
+    3259,
+    35,
+    42
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    15.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handOpenR",
+   "angle": 45,
+   "cell": [
+    160,
+    3200,
+    160,
+    160
+   ],
+   "rect": [
+    222,
+    3259,
+    35,
+    42
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    17.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handOpenR",
+   "angle": 90,
+   "cell": [
+    320,
+    3200,
+    160,
+    160
+   ],
+   "rect": [
+    382,
+    3259,
+    35,
+    42
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    18.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handOpenR",
+   "angle": 135,
+   "cell": [
+    480,
+    3200,
+    160,
+    160
+   ],
+   "rect": [
+    542,
+    3259,
+    35,
+    42
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    16.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handOpenR",
+   "angle": 180,
+   "cell": [
+    640,
+    3200,
+    160,
+    160
+   ],
+   "rect": [
+    702,
+    3259,
+    35,
+    42
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    16.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handOpenR",
+   "angle": 225,
+   "cell": [
+    800,
+    3200,
+    160,
+    160
+   ],
+   "rect": [
+    862,
+    3259,
+    35,
+    42
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    21.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handOpenR",
+   "angle": 270,
+   "cell": [
+    960,
+    3200,
+    160,
+    160
+   ],
+   "rect": [
+    1022,
+    3259,
+    35,
+    42
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    17.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handOpenR",
+   "angle": 315,
+   "cell": [
+    1120,
+    3200,
+    160,
+    160
+   ],
+   "rect": [
+    1182,
+    3259,
+    35,
+    42
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    19.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handOpenL",
+   "angle": 0,
+   "cell": [
+    0,
+    3360,
+    160,
+    160
+   ],
+   "rect": [
+    62,
+    3419,
+    35,
+    42
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    15.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handOpenL",
+   "angle": 45,
+   "cell": [
+    160,
+    3360,
+    160,
+    160
+   ],
+   "rect": [
+    222,
+    3419,
+    35,
+    42
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    18.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handOpenL",
+   "angle": 90,
+   "cell": [
+    320,
+    3360,
+    160,
+    160
+   ],
+   "rect": [
+    382,
+    3419,
+    35,
+    42
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    21.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handOpenL",
+   "angle": 135,
+   "cell": [
+    480,
+    3360,
+    160,
+    160
+   ],
+   "rect": [
+    542,
+    3419,
+    35,
+    42
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    20.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handOpenL",
+   "angle": 180,
+   "cell": [
+    640,
+    3360,
+    160,
+    160
+   ],
+   "rect": [
+    702,
+    3419,
+    35,
+    42
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    14.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handOpenL",
+   "angle": 225,
+   "cell": [
+    800,
+    3360,
+    160,
+    160
+   ],
+   "rect": [
+    862,
+    3419,
+    35,
+    42
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    14.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handOpenL",
+   "angle": 270,
+   "cell": [
+    960,
+    3360,
+    160,
+    160
+   ],
+   "rect": [
+    1022,
+    3419,
+    35,
+    42
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    17.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handOpenL",
+   "angle": 315,
+   "cell": [
+    1120,
+    3360,
+    160,
+    160
+   ],
+   "rect": [
+    1182,
+    3419,
+    35,
+    42
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    19.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handBallR",
+   "angle": 0,
+   "cell": [
+    0,
+    3520,
+    160,
+    160
+   ],
+   "rect": [
+    61,
+    3583,
+    37,
+    33
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    22.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handBallR",
+   "angle": 45,
+   "cell": [
+    160,
+    3520,
+    160,
+    160
+   ],
+   "rect": [
+    221,
+    3583,
+    37,
+    33
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    23.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handBallR",
+   "angle": 90,
+   "cell": [
+    320,
+    3520,
+    160,
+    160
+   ],
+   "rect": [
+    381,
+    3583,
+    37,
+    33
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    23.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handBallR",
+   "angle": 135,
+   "cell": [
+    480,
+    3520,
+    160,
+    160
+   ],
+   "rect": [
+    541,
+    3583,
+    37,
+    33
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    23.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handBallR",
+   "angle": 180,
+   "cell": [
+    640,
+    3520,
+    160,
+    160
+   ],
+   "rect": [
+    701,
+    3583,
+    37,
+    33
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    21.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handBallR",
+   "angle": 225,
+   "cell": [
+    800,
+    3520,
+    160,
+    160
+   ],
+   "rect": [
+    861,
+    3583,
+    37,
+    33
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    14.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handBallR",
+   "angle": 270,
+   "cell": [
+    960,
+    3520,
+    160,
+    160
+   ],
+   "rect": [
+    1021,
+    3583,
+    37,
+    33
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    15.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handBallR",
+   "angle": 315,
+   "cell": [
+    1120,
+    3520,
+    160,
+    160
+   ],
+   "rect": [
+    1181,
+    3583,
+    37,
+    33
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    15.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handBallL",
+   "angle": 0,
+   "cell": [
+    0,
+    3680,
+    160,
+    160
+   ],
+   "rect": [
+    61,
+    3743,
+    37,
+    33
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    22.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handBallL",
+   "angle": 45,
+   "cell": [
+    160,
+    3680,
+    160,
+    160
+   ],
+   "rect": [
+    221,
+    3743,
+    37,
+    33
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    23.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handBallL",
+   "angle": 90,
+   "cell": [
+    320,
+    3680,
+    160,
+    160
+   ],
+   "rect": [
+    381,
+    3743,
+    37,
+    33
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    24.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handBallL",
+   "angle": 135,
+   "cell": [
+    480,
+    3680,
+    160,
+    160
+   ],
+   "rect": [
+    541,
+    3743,
+    37,
+    33
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    23.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handBallL",
+   "angle": 180,
+   "cell": [
+    640,
+    3680,
+    160,
+    160
+   ],
+   "rect": [
+    701,
+    3743,
+    37,
+    33
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    21.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handBallL",
+   "angle": 225,
+   "cell": [
+    800,
+    3680,
+    160,
+    160
+   ],
+   "rect": [
+    861,
+    3743,
+    37,
+    33
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    14.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handBallL",
+   "angle": 270,
+   "cell": [
+    960,
+    3680,
+    160,
+    160
+   ],
+   "rect": [
+    1021,
+    3743,
+    37,
+    33
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    14.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handBallL",
+   "angle": 315,
+   "cell": [
+    1120,
+    3680,
+    160,
+    160
+   ],
+   "rect": [
+    1181,
+    3743,
+    37,
+    33
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    14.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handDribbleR",
+   "angle": 0,
+   "cell": [
+    0,
+    3840,
+    160,
+    160
+   ],
+   "rect": [
+    61,
+    3904,
+    37,
+    32
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    19.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handDribbleR",
+   "angle": 45,
+   "cell": [
+    160,
+    3840,
+    160,
+    160
+   ],
+   "rect": [
+    221,
+    3904,
+    37,
+    32
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    20.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handDribbleR",
+   "angle": 90,
+   "cell": [
+    320,
+    3840,
+    160,
+    160
+   ],
+   "rect": [
+    381,
+    3904,
+    37,
+    32
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    21.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handDribbleR",
+   "angle": 135,
+   "cell": [
+    480,
+    3840,
+    160,
+    160
+   ],
+   "rect": [
+    541,
+    3904,
+    37,
+    32
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    22.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handDribbleR",
+   "angle": 180,
+   "cell": [
+    640,
+    3840,
+    160,
+    160
+   ],
+   "rect": [
+    701,
+    3904,
+    37,
+    32
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    21.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handDribbleR",
+   "angle": 225,
+   "cell": [
+    800,
+    3840,
+    160,
+    160
+   ],
+   "rect": [
+    861,
+    3904,
+    37,
+    32
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    15.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handDribbleR",
+   "angle": 270,
+   "cell": [
+    960,
+    3840,
+    160,
+    160
+   ],
+   "rect": [
+    1021,
+    3904,
+    37,
+    32
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    15.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handDribbleR",
+   "angle": 315,
+   "cell": [
+    1120,
+    3840,
+    160,
+    160
+   ],
+   "rect": [
+    1181,
+    3904,
+    37,
+    32
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    17.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handDribbleL",
+   "angle": 0,
+   "cell": [
+    0,
+    4000,
+    160,
+    160
+   ],
+   "rect": [
+    61,
+    4064,
+    37,
+    32
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    18.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handDribbleL",
+   "angle": 45,
+   "cell": [
+    160,
+    4000,
+    160,
+    160
+   ],
+   "rect": [
+    221,
+    4064,
+    37,
+    32
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    19.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handDribbleL",
+   "angle": 90,
+   "cell": [
+    320,
+    4000,
+    160,
+    160
+   ],
+   "rect": [
+    381,
+    4064,
+    37,
+    32
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    21.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handDribbleL",
+   "angle": 135,
+   "cell": [
+    480,
+    4000,
+    160,
+    160
+   ],
+   "rect": [
+    541,
+    4064,
+    37,
+    32
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    20.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handDribbleL",
+   "angle": 180,
+   "cell": [
+    640,
+    4000,
+    160,
+    160
+   ],
+   "rect": [
+    701,
+    4064,
+    37,
+    32
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    18.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handDribbleL",
+   "angle": 225,
+   "cell": [
+    800,
+    4000,
+    160,
+    160
+   ],
+   "rect": [
+    861,
+    4064,
+    37,
+    32
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    16.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handDribbleL",
+   "angle": 270,
+   "cell": [
+    960,
+    4000,
+    160,
+    160
+   ],
+   "rect": [
+    1021,
+    4064,
+    37,
+    32
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    17.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handDribbleL",
+   "angle": 315,
+   "cell": [
+    1120,
+    4000,
+    160,
+    160
+   ],
+   "rect": [
+    1181,
+    4064,
+    37,
+    32
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    17.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handShootR",
+   "angle": 0,
+   "cell": [
+    0,
+    4160,
+    160,
+    160
+   ],
+   "rect": [
+    67,
+    4219,
+    25,
+    42
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    13.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handShootR",
+   "angle": 45,
+   "cell": [
+    160,
+    4160,
+    160,
+    160
+   ],
+   "rect": [
+    227,
+    4219,
+    25,
+    42
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    15.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handShootR",
+   "angle": 90,
+   "cell": [
+    320,
+    4160,
+    160,
+    160
+   ],
+   "rect": [
+    387,
+    4219,
+    25,
+    42
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    17.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handShootR",
+   "angle": 135,
+   "cell": [
+    480,
+    4160,
+    160,
+    160
+   ],
+   "rect": [
+    547,
+    4219,
+    25,
+    42
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    20.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handShootR",
+   "angle": 180,
+   "cell": [
+    640,
+    4160,
+    160,
+    160
+   ],
+   "rect": [
+    707,
+    4219,
+    25,
+    42
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    13.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handShootR",
+   "angle": 225,
+   "cell": [
+    800,
+    4160,
+    160,
+    160
+   ],
+   "rect": [
+    867,
+    4219,
+    25,
+    42
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    6.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handShootR",
+   "angle": 270,
+   "cell": [
+    960,
+    4160,
+    160,
+    160
+   ],
+   "rect": [
+    1027,
+    4219,
+    25,
+    42
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    9.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handShootR",
+   "angle": 315,
+   "cell": [
+    1120,
+    4160,
+    160,
+    160
+   ],
+   "rect": [
+    1187,
+    4219,
+    25,
+    42
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    11.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handShootL",
+   "angle": 0,
+   "cell": [
+    0,
+    4320,
+    160,
+    160
+   ],
+   "rect": [
+    67,
+    4379,
+    25,
+    42
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    13.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handShootL",
+   "angle": 45,
+   "cell": [
+    160,
+    4320,
+    160,
+    160
+   ],
+   "rect": [
+    227,
+    4379,
+    25,
+    42
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    16.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handShootL",
+   "angle": 90,
+   "cell": [
+    320,
+    4320,
+    160,
+    160
+   ],
+   "rect": [
+    387,
+    4379,
+    25,
+    42
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    17.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handShootL",
+   "angle": 135,
+   "cell": [
+    480,
+    4320,
+    160,
+    160
+   ],
+   "rect": [
+    547,
+    4379,
+    25,
+    42
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    19.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handShootL",
+   "angle": 180,
+   "cell": [
+    640,
+    4320,
+    160,
+    160
+   ],
+   "rect": [
+    707,
+    4379,
+    25,
+    42
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    12.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handShootL",
+   "angle": 225,
+   "cell": [
+    800,
+    4320,
+    160,
+    160
+   ],
+   "rect": [
+    867,
+    4379,
+    25,
+    42
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    8.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handShootL",
+   "angle": 270,
+   "cell": [
+    960,
+    4320,
+    160,
+    160
+   ],
+   "rect": [
+    1027,
+    4379,
+    25,
+    42
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    6.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handShootL",
+   "angle": 315,
+   "cell": [
+    1120,
+    4320,
+    160,
+    160
+   ],
+   "rect": [
+    1187,
+    4379,
+    25,
+    42
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    8.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handFistR",
+   "angle": 0,
+   "cell": [
+    0,
+    4480,
+    160,
+    160
+   ],
+   "rect": [
+    65,
+    4545,
+    30,
+    30
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    19.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handFistR",
+   "angle": 45,
+   "cell": [
+    160,
+    4480,
+    160,
+    160
+   ],
+   "rect": [
+    225,
+    4545,
+    30,
+    30
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    19.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handFistR",
+   "angle": 90,
+   "cell": [
+    320,
+    4480,
+    160,
+    160
+   ],
+   "rect": [
+    385,
+    4545,
+    30,
+    30
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    19.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handFistR",
+   "angle": 135,
+   "cell": [
+    480,
+    4480,
+    160,
+    160
+   ],
+   "rect": [
+    545,
+    4545,
+    30,
+    30
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    19.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handFistR",
+   "angle": 180,
+   "cell": [
+    640,
+    4480,
+    160,
+    160
+   ],
+   "rect": [
+    705,
+    4545,
+    30,
+    30
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    15.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handFistR",
+   "angle": 225,
+   "cell": [
+    800,
+    4480,
+    160,
+    160
+   ],
+   "rect": [
+    865,
+    4545,
+    30,
+    30
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    11.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handFistR",
+   "angle": 270,
+   "cell": [
+    960,
+    4480,
+    160,
+    160
+   ],
+   "rect": [
+    1025,
+    4545,
+    30,
+    30
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    11.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handFistR",
+   "angle": 315,
+   "cell": [
+    1120,
+    4480,
+    160,
+    160
+   ],
+   "rect": [
+    1185,
+    4545,
+    30,
+    30
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    11.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handFistL",
+   "angle": 0,
+   "cell": [
+    0,
+    4640,
+    160,
+    160
+   ],
+   "rect": [
+    65,
+    4705,
+    30,
+    30
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    16.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handFistL",
+   "angle": 45,
+   "cell": [
+    160,
+    4640,
+    160,
+    160
+   ],
+   "rect": [
+    225,
+    4705,
+    30,
+    30
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    16.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handFistL",
+   "angle": 90,
+   "cell": [
+    320,
+    4640,
+    160,
+    160
+   ],
+   "rect": [
+    385,
+    4705,
+    30,
+    30
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    17.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handFistL",
+   "angle": 135,
+   "cell": [
+    480,
+    4640,
+    160,
+    160
+   ],
+   "rect": [
+    545,
+    4705,
+    30,
+    30
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    17.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handFistL",
+   "angle": 180,
+   "cell": [
+    640,
+    4640,
+    160,
+    160
+   ],
+   "rect": [
+    705,
+    4705,
+    30,
+    30
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    15.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handFistL",
+   "angle": 225,
+   "cell": [
+    800,
+    4640,
+    160,
+    160
+   ],
+   "rect": [
+    865,
+    4705,
+    30,
+    30
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    13.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handFistL",
+   "angle": 270,
+   "cell": [
+    960,
+    4640,
+    160,
+    160
+   ],
+   "rect": [
+    1025,
+    4705,
+    30,
+    30
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    13.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handFistL",
+   "angle": 315,
+   "cell": [
+    1120,
+    4640,
+    160,
+    160
+   ],
+   "rect": [
+    1185,
+    4705,
+    30,
+    30
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    13.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handRimR",
+   "angle": 0,
+   "cell": [
+    0,
+    4800,
+    160,
+    160
+   ],
+   "rect": [
+    62,
+    4866,
+    35,
+    28
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    18.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handRimR",
+   "angle": 45,
+   "cell": [
+    160,
+    4800,
+    160,
+    160
+   ],
+   "rect": [
+    222,
+    4866,
+    35,
+    28
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    18.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handRimR",
+   "angle": 90,
+   "cell": [
+    320,
+    4800,
+    160,
+    160
+   ],
+   "rect": [
+    382,
+    4866,
+    35,
+    28
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    19.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handRimR",
+   "angle": 135,
+   "cell": [
+    480,
+    4800,
+    160,
+    160
+   ],
+   "rect": [
+    542,
+    4866,
+    35,
+    28
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    19.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handRimR",
+   "angle": 180,
+   "cell": [
+    640,
+    4800,
+    160,
+    160
+   ],
+   "rect": [
+    702,
+    4866,
+    35,
+    28
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    17.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handRimR",
+   "angle": 225,
+   "cell": [
+    800,
+    4800,
+    160,
+    160
+   ],
+   "rect": [
+    862,
+    4866,
+    35,
+    28
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    16.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handRimR",
+   "angle": 270,
+   "cell": [
+    960,
+    4800,
+    160,
+    160
+   ],
+   "rect": [
+    1022,
+    4866,
+    35,
+    28
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    16.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handRimR",
+   "angle": 315,
+   "cell": [
+    1120,
+    4800,
+    160,
+    160
+   ],
+   "rect": [
+    1182,
+    4866,
+    35,
+    28
+   ],
+   "bone": "mixamorig1:RightHand",
+   "endBone": "mixamorig1:RightHand",
+   "pivot": [
+    16.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handRimL",
+   "angle": 0,
+   "cell": [
+    0,
+    4960,
+    160,
+    160
+   ],
+   "rect": [
+    62,
+    5026,
+    35,
+    28
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    18.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handRimL",
+   "angle": 45,
+   "cell": [
+    160,
+    4960,
+    160,
+    160
+   ],
+   "rect": [
+    222,
+    5026,
+    35,
+    28
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    19.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handRimL",
+   "angle": 90,
+   "cell": [
+    320,
+    4960,
+    160,
+    160
+   ],
+   "rect": [
+    382,
+    5026,
+    35,
+    28
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    18.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handRimL",
+   "angle": 135,
+   "cell": [
+    480,
+    4960,
+    160,
+    160
+   ],
+   "rect": [
+    542,
+    5026,
+    35,
+    28
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    19.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handRimL",
+   "angle": 180,
+   "cell": [
+    640,
+    4960,
+    160,
+    160
+   ],
+   "rect": [
+    702,
+    5026,
+    35,
+    28
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    17.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handRimL",
+   "angle": 225,
+   "cell": [
+    800,
+    4960,
+    160,
+    160
+   ],
+   "rect": [
+    862,
+    5026,
+    35,
+    28
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    15.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handRimL",
+   "angle": 270,
+   "cell": [
+    960,
+    4960,
+    160,
+    160
+   ],
+   "rect": [
+    1022,
+    5026,
+    35,
+    28
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    16.0,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "handRimL",
+   "angle": 315,
+   "cell": [
+    1120,
+    4960,
+    160,
+    160
+   ],
+   "rect": [
+    1182,
+    5026,
+    35,
+    28
+   ],
+   "bone": "mixamorig1:LeftHand",
+   "endBone": "mixamorig1:LeftHand",
+   "pivot": [
+    16.5,
+    5
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeRunR",
+   "angle": 0,
+   "cell": [
+    0,
+    5120,
+    160,
+    160
+   ],
+   "rect": [
+    61,
+    5176,
+    38,
+    47
+   ],
+   "bone": "mixamorig1:RightFoot",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    19.0,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeRunR",
+   "angle": 45,
+   "cell": [
+    160,
+    5120,
+    160,
+    160
+   ],
+   "rect": [
+    208,
+    5177,
+    64,
+    46
+   ],
+   "bone": "mixamorig1:RightFoot",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    22.72,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeRunR",
+   "angle": 90,
+   "cell": [
+    320,
+    5120,
+    160,
+    160
+   ],
+   "rect": [
+    359,
+    5177,
+    81,
+    46
+   ],
+   "bone": "mixamorig1:RightFoot",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    23.9,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeRunR",
+   "angle": 135,
+   "cell": [
+    480,
+    5120,
+    160,
+    160
+   ],
+   "rect": [
+    529,
+    5177,
+    62,
+    46
+   ],
+   "bone": "mixamorig1:RightFoot",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    22.01,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeRunR",
+   "angle": 180,
+   "cell": [
+    640,
+    5120,
+    160,
+    160
+   ],
+   "rect": [
+    701,
+    5180,
+    37,
+    39
+   ],
+   "bone": "mixamorig1:RightFoot",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    18.5,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeRunR",
+   "angle": 225,
+   "cell": [
+    800,
+    5120,
+    160,
+    160
+   ],
+   "rect": [
+    849,
+    5177,
+    62,
+    46
+   ],
+   "bone": "mixamorig1:RightFoot",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    39.99,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeRunR",
+   "angle": 270,
+   "cell": [
+    960,
+    5120,
+    160,
+    160
+   ],
+   "rect": [
+    999,
+    5177,
+    81,
+    46
+   ],
+   "bone": "mixamorig1:RightFoot",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    57.1,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeRunR",
+   "angle": 315,
+   "cell": [
+    1120,
+    5120,
+    160,
+    160
+   ],
+   "rect": [
+    1168,
+    5177,
+    64,
+    46
+   ],
+   "bone": "mixamorig1:RightFoot",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    41.28,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeRunL",
+   "angle": 0,
+   "cell": [
+    0,
+    5280,
+    160,
+    160
+   ],
+   "rect": [
+    61,
+    5336,
+    38,
+    47
+   ],
+   "bone": "mixamorig1:LeftFoot",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    19.0,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeRunL",
+   "angle": 45,
+   "cell": [
+    160,
+    5280,
+    160,
+    160
+   ],
+   "rect": [
+    208,
+    5337,
+    64,
+    46
+   ],
+   "bone": "mixamorig1:LeftFoot",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    22.72,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeRunL",
+   "angle": 90,
+   "cell": [
+    320,
+    5280,
+    160,
+    160
+   ],
+   "rect": [
+    359,
+    5337,
+    81,
+    46
+   ],
+   "bone": "mixamorig1:LeftFoot",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    23.9,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeRunL",
+   "angle": 135,
+   "cell": [
+    480,
+    5280,
+    160,
+    160
+   ],
+   "rect": [
+    529,
+    5337,
+    62,
+    46
+   ],
+   "bone": "mixamorig1:LeftFoot",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    22.01,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeRunL",
+   "angle": 180,
+   "cell": [
+    640,
+    5280,
+    160,
+    160
+   ],
+   "rect": [
+    701,
+    5340,
+    37,
+    39
+   ],
+   "bone": "mixamorig1:LeftFoot",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    18.5,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeRunL",
+   "angle": 225,
+   "cell": [
+    800,
+    5280,
+    160,
+    160
+   ],
+   "rect": [
+    849,
+    5337,
+    62,
+    46
+   ],
+   "bone": "mixamorig1:LeftFoot",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    39.99,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeRunL",
+   "angle": 270,
+   "cell": [
+    960,
+    5280,
+    160,
+    160
+   ],
+   "rect": [
+    999,
+    5337,
+    81,
+    46
+   ],
+   "bone": "mixamorig1:LeftFoot",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    57.1,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeRunL",
+   "angle": 315,
+   "cell": [
+    1120,
+    5280,
+    160,
+    160
+   ],
+   "rect": [
+    1168,
+    5337,
+    64,
+    46
+   ],
+   "bone": "mixamorig1:LeftFoot",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    41.28,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeLandR",
+   "angle": 0,
+   "cell": [
+    0,
+    5440,
+    160,
+    160
+   ],
+   "rect": [
+    61,
+    5496,
+    38,
+    47
+   ],
+   "bone": "mixamorig1:RightFoot",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    19.0,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeLandR",
+   "angle": 45,
+   "cell": [
+    160,
+    5440,
+    160,
+    160
+   ],
+   "rect": [
+    208,
+    5498,
+    64,
+    43
+   ],
+   "bone": "mixamorig1:RightFoot",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    22.72,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeLandR",
+   "angle": 90,
+   "cell": [
+    320,
+    5440,
+    160,
+    160
+   ],
+   "rect": [
+    359,
+    5498,
+    81,
+    43
+   ],
+   "bone": "mixamorig1:RightFoot",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    23.9,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeLandR",
+   "angle": 135,
+   "cell": [
+    480,
+    5440,
+    160,
+    160
+   ],
+   "rect": [
+    529,
+    5498,
+    62,
+    43
+   ],
+   "bone": "mixamorig1:RightFoot",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    22.01,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeLandR",
+   "angle": 180,
+   "cell": [
+    640,
+    5440,
+    160,
+    160
+   ],
+   "rect": [
+    701,
+    5500,
+    37,
+    39
+   ],
+   "bone": "mixamorig1:RightFoot",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    18.5,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeLandR",
+   "angle": 225,
+   "cell": [
+    800,
+    5440,
+    160,
+    160
+   ],
+   "rect": [
+    849,
+    5498,
+    62,
+    43
+   ],
+   "bone": "mixamorig1:RightFoot",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    39.99,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeLandR",
+   "angle": 270,
+   "cell": [
+    960,
+    5440,
+    160,
+    160
+   ],
+   "rect": [
+    999,
+    5498,
+    81,
+    43
+   ],
+   "bone": "mixamorig1:RightFoot",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    57.1,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeLandR",
+   "angle": 315,
+   "cell": [
+    1120,
+    5440,
+    160,
+    160
+   ],
+   "rect": [
+    1168,
+    5498,
+    64,
+    43
+   ],
+   "bone": "mixamorig1:RightFoot",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    41.28,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeLandL",
+   "angle": 0,
+   "cell": [
+    0,
+    5600,
+    160,
+    160
+   ],
+   "rect": [
+    61,
+    5656,
+    38,
+    47
+   ],
+   "bone": "mixamorig1:LeftFoot",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    19.0,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeLandL",
+   "angle": 45,
+   "cell": [
+    160,
+    5600,
+    160,
+    160
+   ],
+   "rect": [
+    208,
+    5658,
+    64,
+    43
+   ],
+   "bone": "mixamorig1:LeftFoot",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    22.72,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeLandL",
+   "angle": 90,
+   "cell": [
+    320,
+    5600,
+    160,
+    160
+   ],
+   "rect": [
+    359,
+    5658,
+    81,
+    43
+   ],
+   "bone": "mixamorig1:LeftFoot",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    23.9,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeLandL",
+   "angle": 135,
+   "cell": [
+    480,
+    5600,
+    160,
+    160
+   ],
+   "rect": [
+    529,
+    5658,
+    62,
+    43
+   ],
+   "bone": "mixamorig1:LeftFoot",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    22.01,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeLandL",
+   "angle": 180,
+   "cell": [
+    640,
+    5600,
+    160,
+    160
+   ],
+   "rect": [
+    701,
+    5660,
+    37,
+    39
+   ],
+   "bone": "mixamorig1:LeftFoot",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    18.5,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeLandL",
+   "angle": 225,
+   "cell": [
+    800,
+    5600,
+    160,
+    160
+   ],
+   "rect": [
+    849,
+    5658,
+    62,
+    43
+   ],
+   "bone": "mixamorig1:LeftFoot",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    39.99,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeLandL",
+   "angle": 270,
+   "cell": [
+    960,
+    5600,
+    160,
+    160
+   ],
+   "rect": [
+    999,
+    5658,
+    81,
+    43
+   ],
+   "bone": "mixamorig1:LeftFoot",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    57.1,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeLandL",
+   "angle": 315,
+   "cell": [
+    1120,
+    5600,
+    160,
+    160
+   ],
+   "rect": [
+    1168,
+    5658,
+    64,
+    43
+   ],
+   "bone": "mixamorig1:LeftFoot",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    41.28,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeJumpR",
+   "angle": 0,
+   "cell": [
+    0,
+    5760,
+    160,
+    160
+   ],
+   "rect": [
+    61,
+    5816,
+    38,
+    47
+   ],
+   "bone": "mixamorig1:RightFoot",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    19.0,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeJumpR",
+   "angle": 45,
+   "cell": [
+    160,
+    5760,
+    160,
+    160
+   ],
+   "rect": [
+    210,
+    5815,
+    59,
+    50
+   ],
+   "bone": "mixamorig1:RightFoot",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    20.95,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeJumpR",
+   "angle": 90,
+   "cell": [
+    320,
+    5760,
+    160,
+    160
+   ],
+   "rect": [
+    362,
+    5815,
+    76,
+    50
+   ],
+   "bone": "mixamorig1:RightFoot",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    22.42,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeJumpR",
+   "angle": 135,
+   "cell": [
+    480,
+    5760,
+    160,
+    160
+   ],
+   "rect": [
+    531,
+    5815,
+    57,
+    50
+   ],
+   "bone": "mixamorig1:RightFoot",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    20.24,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeJumpR",
+   "angle": 180,
+   "cell": [
+    640,
+    5760,
+    160,
+    160
+   ],
+   "rect": [
+    701,
+    5820,
+    37,
+    39
+   ],
+   "bone": "mixamorig1:RightFoot",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    18.5,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeJumpR",
+   "angle": 225,
+   "cell": [
+    800,
+    5760,
+    160,
+    160
+   ],
+   "rect": [
+    851,
+    5815,
+    57,
+    50
+   ],
+   "bone": "mixamorig1:RightFoot",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    36.76,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeJumpR",
+   "angle": 270,
+   "cell": [
+    960,
+    5760,
+    160,
+    160
+   ],
+   "rect": [
+    1002,
+    5815,
+    76,
+    50
+   ],
+   "bone": "mixamorig1:RightFoot",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    53.58,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeJumpR",
+   "angle": 315,
+   "cell": [
+    1120,
+    5760,
+    160,
+    160
+   ],
+   "rect": [
+    1170,
+    5815,
+    59,
+    50
+   ],
+   "bone": "mixamorig1:RightFoot",
+   "endBone": "mixamorig1:RightFoot",
+   "pivot": [
+    38.05,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeJumpL",
+   "angle": 0,
+   "cell": [
+    0,
+    5920,
+    160,
+    160
+   ],
+   "rect": [
+    61,
+    5976,
+    38,
+    47
+   ],
+   "bone": "mixamorig1:LeftFoot",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    19.0,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeJumpL",
+   "angle": 45,
+   "cell": [
+    160,
+    5920,
+    160,
+    160
+   ],
+   "rect": [
+    210,
+    5975,
+    59,
+    50
+   ],
+   "bone": "mixamorig1:LeftFoot",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    20.95,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeJumpL",
+   "angle": 90,
+   "cell": [
+    320,
+    5920,
+    160,
+    160
+   ],
+   "rect": [
+    362,
+    5975,
+    76,
+    50
+   ],
+   "bone": "mixamorig1:LeftFoot",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    22.42,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeJumpL",
+   "angle": 135,
+   "cell": [
+    480,
+    5920,
+    160,
+    160
+   ],
+   "rect": [
+    531,
+    5975,
+    57,
+    50
+   ],
+   "bone": "mixamorig1:LeftFoot",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    20.24,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeJumpL",
+   "angle": 180,
+   "cell": [
+    640,
+    5920,
+    160,
+    160
+   ],
+   "rect": [
+    701,
+    5980,
+    37,
+    39
+   ],
+   "bone": "mixamorig1:LeftFoot",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    18.5,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeJumpL",
+   "angle": 225,
+   "cell": [
+    800,
+    5920,
+    160,
+    160
+   ],
+   "rect": [
+    851,
+    5975,
+    57,
+    50
+   ],
+   "bone": "mixamorig1:LeftFoot",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    36.76,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeJumpL",
+   "angle": 270,
+   "cell": [
+    960,
+    5920,
+    160,
+    160
+   ],
+   "rect": [
+    1002,
+    5975,
+    76,
+    50
+   ],
+   "bone": "mixamorig1:LeftFoot",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    53.58,
+    12
+   ],
+   "tip": null
+  },
+  {
+   "part": "shoeJumpL",
+   "angle": 315,
+   "cell": [
+    1120,
+    5920,
+    160,
+    160
+   ],
+   "rect": [
+    1170,
+    5975,
+    59,
+    50
+   ],
+   "bone": "mixamorig1:LeftFoot",
+   "endBone": "mixamorig1:LeftFoot",
+   "pivot": [
+    38.05,
+    12
+   ],
+   "tip": null
+  }
+ ],
+ "origin": "top-left",
+ "image": "Jugador08-v4.png",
+ "pixelsPerMeter": 245,
+ "rig": {
+  "idle": {
+   "Hips": [
+    -2.288818308215923e-07,
+    -0.030078744515776634,
+    0.9975399374961853
+   ],
+   "Spine": [
+    -2.288818308215923e-07,
+    -0.018276285380125046,
+    1.0947126150131226
+   ],
+   "Spine1": [
+    -2.288818308215923e-07,
+    -0.00450674444437027,
+    1.2080808877944946
+   ],
+   "Spine2": [
+    -2.288818308215923e-07,
+    0.011229879222810268,
+    1.3376444578170776
+   ],
+   "Neck": [
+    -2.288818308215923e-07,
+    0.028933579102158546,
+    1.4834035634994507
+   ],
+   "Head": [
+    -2.288818308215923e-07,
+    0.009212017990648746,
+    1.5506055355072021
+   ],
+   "HeadTop_End": [
+    -2.288818308215923e-07,
+    -0.05241559445858002,
+    1.7606040239334106
+   ],
+   "LeftShoulder": [
+    0.06140131875872612,
+    0.0292240921407938,
+    1.4664217233657837
+   ],
+   "LeftArm": [
+    0.18685105443000793,
+    0.029805108904838562,
+    1.4321078062057495
+   ],
+   "LeftForeArm": [
+    0.21698787808418274,
+    0.04486079886555672,
+    1.1787296533584595
+   ],
+   "LeftHand": [
+    0.2701902389526367,
+    0.03514806926250458,
+    0.9510229229927063
+   ],
+   "LeftHandThumb1": [
+    0.25971800088882446,
+    0.0047536129131913185,
+    0.912562906742096
+   ],
+   "LeftHandThumb2": [
+    0.25133997201919556,
+    -0.01956193707883358,
+    0.8817948698997498
+   ],
+   "LeftHandThumb3": [
+    0.23857654631137848,
+    -0.03706841170787811,
+    0.853042721748352
+   ],
+   "LeftHandThumb4": [
+    0.228830024600029,
+    -0.047710616141557693,
+    0.8266074657440186
+   ],
+   "LeftHandIndex1": [
+    0.27903613448143005,
+    -0.009248757734894753,
+    0.8370460271835327
+   ],
+   "LeftHandIndex2": [
+    0.28133347630500793,
+    -0.015489070676267147,
+    0.8047385215759277
+   ],
+   "LeftHandIndex3": [
+    0.27972137928009033,
+    -0.021095557138323784,
+    0.7744852900505066
+   ],
+   "LeftHandIndex4": [
+    0.27694278955459595,
+    -0.025928432121872902,
+    0.747943103313446
+   ],
+   "LeftHandMiddle1": [
+    0.2870090901851654,
+    0.014060945250093937,
+    0.8300538659095764
+   ],
+   "LeftHandMiddle2": [
+    0.28808528184890747,
+    0.011698857881128788,
+    0.7958303689956665
+   ],
+   "LeftHandMiddle3": [
+    0.2857486307621002,
+    0.009748224169015884,
+    0.764367938041687
+   ],
+   "LeftHandMiddle4": [
+    0.2852071225643158,
+    0.007863487116992474,
+    0.7356711626052856
+   ],
+   "LeftHandRing1": [
+    0.2896577715873718,
+    0.0366964265704155,
+    0.8268190026283264
+   ],
+   "LeftHandRing2": [
+    0.2864673435688019,
+    0.036372989416122437,
+    0.7997475862503052
+   ],
+   "LeftHandRing3": [
+    0.28535720705986023,
+    0.03592468425631523,
+    0.7735719084739685
+   ],
+   "LeftHandRing4": [
+    0.2845088243484497,
+    0.03553503751754761,
+    0.7513225674629211
+   ],
+   "LeftHandPinky1": [
+    0.2887837290763855,
+    0.057680893689394,
+    0.8390971422195435
+   ],
+   "LeftHandPinky2": [
+    0.2872691750526428,
+    0.05888114869594574,
+    0.8118193745613098
+   ],
+   "LeftHandPinky3": [
+    0.28431856632232666,
+    0.059933267533779144,
+    0.7901045680046082
+   ],
+   "LeftHandPinky4": [
+    0.28113535046577454,
+    0.0609070360660553,
+    0.7706315517425537
+   ],
+   "RightShoulder": [
+    -0.061401769518852234,
+    0.028643062338232994,
+    1.4664217233657837
+   ],
+   "RightArm": [
+    -0.18685150146484375,
+    0.028061985969543457,
+    1.43210768699646
+   ],
+   "RightForeArm": [
+    -0.21698826551437378,
+    0.04477226361632347,
+    1.1787294149398804
+   ],
+   "RightHand": [
+    -0.27019068598747253,
+    0.03565151244401932,
+    0.9510228633880615
+   ],
+   "RightHandThumb1": [
+    -0.25961533188819885,
+    0.004550646524876356,
+    0.9117301106452942
+   ],
+   "RightHandThumb2": [
+    -0.2511550784111023,
+    -0.020330047234892845,
+    0.8802959322929382
+   ],
+   "RightHandThumb3": [
+    -0.2385372519493103,
+    -0.03739980608224869,
+    0.8520838022232056
+   ],
+   "RightHandThumb4": [
+    -0.231789693236351,
+    -0.04813448339700699,
+    0.8258811831474304
+   ],
+   "RightHandIndex1": [
+    -0.2806249260902405,
+    -0.011901184916496277,
+    0.8319424986839294
+   ],
+   "RightHandIndex2": [
+    -0.28136035799980164,
+    -0.016329465433955193,
+    0.8010932207107544
+   ],
+   "RightHandIndex3": [
+    -0.27963268756866455,
+    -0.020251084119081497,
+    0.7728558778762817
+   ],
+   "RightHandIndex4": [
+    -0.2781805098056793,
+    -0.023736152797937393,
+    0.747792661190033
+   ],
+   "RightHandMiddle1": [
+    -0.2857546806335449,
+    0.014666756615042686,
+    0.8317171335220337
+   ],
+   "RightHandMiddle2": [
+    -0.2882419228553772,
+    0.011793465353548527,
+    0.7971327900886536
+   ],
+   "RightHandMiddle3": [
+    -0.28594520688056946,
+    0.009392580017447472,
+    0.7650443911552429
+   ],
+   "RightHandMiddle4": [
+    -0.2854554057121277,
+    0.007116661872714758,
+    0.7358574271202087
+   ],
+   "RightHandRing1": [
+    -0.2877354621887207,
+    0.035808779299259186,
+    0.8288451433181763
+   ],
+   "RightHandRing2": [
+    -0.28742045164108276,
+    0.03610396385192871,
+    0.8006325364112854
+   ],
+   "RightHandRing3": [
+    -0.28475093841552734,
+    0.03652855008840561,
+    0.7738917469978333
+   ],
+   "RightHandRing4": [
+    -0.2847006618976593,
+    0.036762822419404984,
+    0.7502084374427795
+   ],
+   "RightHandPinky1": [
+    -0.2888292670249939,
+    0.05767734348773956,
+    0.8378693461418152
+   ],
+   "RightHandPinky2": [
+    -0.2878428101539612,
+    0.058765847235918045,
+    0.8115054965019226
+   ],
+   "RightHandPinky3": [
+    -0.2844555079936981,
+    0.05979365110397339,
+    0.7903085350990295
+   ],
+   "RightHandPinky4": [
+    -0.28222328424453735,
+    0.060646239668130875,
+    0.7715759873390198
+   ],
+   "LeftUpLeg": [
+    0.08078175038099289,
+    -0.02472005784511566,
+    0.943516194820404
+   ],
+   "LeftLeg": [
+    0.11821246147155762,
+    0.0022345436736941338,
+    0.5181111693382263
+   ],
+   "LeftFoot": [
+    0.15180251002311707,
+    0.031057089567184448,
+    0.09870246052742004
+   ],
+   "LeftToeBase": [
+    0.16313622891902924,
+    -0.10216175764799118,
+    0.007538046222180128
+   ],
+   "LeftToe_End": [
+    0.16905197501182556,
+    -0.16393554210662842,
+    0.006993602961301804
+   ],
+   "RightUpLeg": [
+    -0.0807822123169899,
+    -0.022561049088835716,
+    0.943516194820404
+   ],
+   "RightLeg": [
+    -0.11821287125349045,
+    0.002084160689264536,
+    0.5181112289428711
+   ],
+   "RightFoot": [
+    -0.1518028825521469,
+    0.031773947179317474,
+    0.09870334714651108
+   ],
+   "RightToeBase": [
+    -0.1631370484828949,
+    -0.10239093750715256,
+    0.007535235956311226
+   ],
+   "RightToe_End": [
+    -0.16905294358730316,
+    -0.16390500962734222,
+    0.0069890860468149185
+   ]
+  },
+  "rest": {
+   "Hips": [
+    -2.288818308215923e-07,
+    -0.030078744515776634,
+    0.9975399374961853
+   ],
+   "Spine": [
+    -2.288818308215923e-07,
+    -0.018276285380125046,
+    1.0947126150131226
+   ],
+   "Spine1": [
+    -2.288818308215923e-07,
+    -0.00450674444437027,
+    1.2080808877944946
+   ],
+   "Spine2": [
+    -2.288818308215923e-07,
+    0.011229879222810268,
+    1.3376444578170776
+   ],
+   "Neck": [
+    -2.288818308215923e-07,
+    0.028933579102158546,
+    1.4834035634994507
+   ],
+   "Head": [
+    -2.288818308215923e-07,
+    0.009212017990648746,
+    1.5506055355072021
+   ],
+   "HeadTop_End": [
+    -2.288818308215923e-07,
+    -0.05241559445858002,
+    1.7606040239334106
+   ],
+   "LeftShoulder": [
+    0.06140131875872612,
+    0.0292240921407938,
+    1.4664217233657837
+   ],
+   "LeftArm": [
+    0.18685108423233032,
+    0.02980511449277401,
+    1.432107925415039
+   ],
+   "LeftForeArm": [
+    0.44132423400878906,
+    0.04486078396439552,
+    1.4133442640304565
+   ],
+   "LeftHand": [
+    0.6749988198280334,
+    0.03514803573489189,
+    1.4221208095550537
+   ],
+   "LeftHandThumb1": [
+    0.7107539772987366,
+    0.004753576125949621,
+    1.404502511024475
+   ],
+   "LeftHandThumb2": [
+    0.7393581867218018,
+    -0.019561974331736565,
+    1.390407681465149
+   ],
+   "LeftHandThumb3": [
+    0.765146791934967,
+    -0.0370684489607811,
+    1.3723925352096558
+   ],
+   "LeftHandThumb4": [
+    0.7892366647720337,
+    -0.04771065339446068,
+    1.3577810525894165
+   ],
+   "LeftHandIndex1": [
+    0.7885695695877075,
+    -0.009248803369700909,
+    1.409056544303894
+   ],
+   "LeftHandIndex2": [
+    0.8207218050956726,
+    -0.015489119105041027,
+    1.4051469564437866
+   ],
+   "LeftHandIndex3": [
+    0.8501116037368774,
+    -0.021095605567097664,
+    1.397791862487793
+   ],
+   "LeftHandIndex4": [
+    0.8756359815597534,
+    -0.02592848613858223,
+    1.3899998664855957
+   ],
+   "LeftHandMiddle1": [
+    0.7969545722007751,
+    0.014060897752642632,
+    1.4155488014221191
+   ],
+   "LeftHandMiddle2": [
+    0.8307545185089111,
+    0.01169880572706461,
+    1.410075068473816
+   ],
+   "LeftHandMiddle3": [
+    0.861193060874939,
+    0.009748170152306557,
+    1.4017778635025024
+   ],
+   "LeftHandMiddle4": [
+    0.8892593383789062,
+    0.007863430306315422,
+    1.395770788192749
+   ],
+   "LeftHandRing1": [
+    0.8006354570388794,
+    0.03669637441635132,
+    1.4175313711166382
+   ],
+   "LeftHandRing2": [
+    0.8266007304191589,
+    0.03637293726205826,
+    1.4092341661453247
+   ],
+   "LeftHandRing3": [
+    0.8520837426185608,
+    0.035924624651670456,
+    1.4031497240066528
+   ],
+   "LeftHandRing4": [
+    0.8737624287605286,
+    0.03553498163819313,
+    1.398071527481079
+   ],
+   "LeftHandPinky1": [
+    0.7884160280227661,
+    0.05768084153532982,
+    1.4190162420272827
+   ],
+   "LeftHandPinky2": [
+    0.8149036169052124,
+    0.05888110026717186,
+    1.4123246669769287
+   ],
+   "LeftHandPinky3": [
+    0.8356564044952393,
+    0.05993320792913437,
+    1.4052848815917969
+   ],
+   "LeftHandPinky4": [
+    0.8541642427444458,
+    0.060906972736120224,
+    1.3984445333480835
+   ],
+   "RightShoulder": [
+    -0.061401769518852234,
+    0.028643062338232994,
+    1.4664217233657837
+   ],
+   "RightArm": [
+    -0.18685151636600494,
+    0.02806202508509159,
+    1.432107925415039
+   ],
+   "RightForeArm": [
+    -0.44132477045059204,
+    0.04477228224277496,
+    1.4133440256118774
+   ],
+   "RightHand": [
+    -0.6749991178512573,
+    0.03565150871872902,
+    1.422120451927185
+   ],
+   "RightHandThumb1": [
+    -0.711552083492279,
+    0.004550638608634472,
+    1.4042420387268066
+   ],
+   "RightHandThumb2": [
+    -0.7407944202423096,
+    -0.02033006027340889,
+    1.3899391889572144
+   ],
+   "RightHandThumb3": [
+    -0.7660806775093079,
+    -0.03739981725811958,
+    1.372170090675354
+   ],
+   "RightHandThumb4": [
+    -0.7905144095420837,
+    -0.04813449829816818,
+    1.3605468273162842
+   ],
+   "RightHandIndex1": [
+    -0.7938826084136963,
+    -0.011901205405592918,
+    1.4096413850784302
+   ],
+   "RightHandIndex2": [
+    -0.8243054747581482,
+    -0.016329487785696983,
+    1.4044768810272217
+   ],
+   "RightHandIndex3": [
+    -0.8516944050788879,
+    -0.020251108333468437,
+    1.397392988204956
+   ],
+   "RightHandIndex4": [
+    -0.8760201334953308,
+    -0.023736178874969482,
+    1.3911851644515991
+   ],
+   "RightHandMiddle1": [
+    -0.7950826287269592,
+    0.014666741713881493,
+    1.414633870124817
+   ],
+   "RightHandMiddle2": [
+    -0.8295061588287354,
+    0.011793446727097034,
+    1.4104766845703125
+   ],
+   "RightHandMiddle3": [
+    -0.8605666756629944,
+    0.00939255952835083,
+    1.402099370956421
+   ],
+   "RightHandMiddle4": [
+    -0.8891239762306213,
+    0.0071166399866342545,
+    1.3960494995117188
+   ],
+   "RightHandRing1": [
+    -0.7982797026634216,
+    0.03580876439809799,
+    1.4160304069519043
+   ],
+   "RightHandRing2": [
+    -0.8259138464927673,
+    0.03610394895076752,
+    1.4103379249572754
+   ],
+   "RightHandRing3": [
+    -0.8516539335250854,
+    0.03652852773666382,
+    1.4026151895523071
+   ],
+   "RightHandRing4": [
+    -0.87489253282547,
+    0.03676280006766319,
+    1.398046851158142
+   ],
+   "RightHandPinky1": [
+    -0.7896301746368408,
+    0.05767733231186867,
+    1.4188259840011597
+   ],
+   "RightHandPinky2": [
+    -0.8153213262557983,
+    0.05876583606004715,
+    1.4128272533416748
+   ],
+   "RightHandPinky3": [
+    -0.8354824781417847,
+    0.059793636202812195,
+    1.405457615852356
+   ],
+   "RightHandPinky4": [
+    -0.8534448742866516,
+    0.06064622104167938,
+    1.3996920585632324
+   ],
+   "LeftUpLeg": [
+    0.08078175038099289,
+    -0.02472005784511566,
+    0.943516194820404
+   ],
+   "LeftLeg": [
+    0.11821246147155762,
+    0.0022345436736941338,
+    0.5181111693382263
+   ],
+   "LeftFoot": [
+    0.15180251002311707,
+    0.031057089567184448,
+    0.09870246052742004
+   ],
+   "LeftToeBase": [
+    0.16313622891902924,
+    -0.10216175764799118,
+    0.007538046222180128
+   ],
+   "LeftToe_End": [
+    0.16905197501182556,
+    -0.16393554210662842,
+    0.006993602961301804
+   ],
+   "RightUpLeg": [
+    -0.0807822123169899,
+    -0.022561049088835716,
+    0.943516194820404
+   ],
+   "RightLeg": [
+    -0.11821287125349045,
+    0.002084160689264536,
+    0.5181112289428711
+   ],
+   "RightFoot": [
+    -0.1518028825521469,
+    0.031773947179317474,
+    0.09870334714651108
+   ],
+   "RightToeBase": [
+    -0.1631370484828949,
+    -0.10239093750715256,
+    0.007535235956311226
+   ],
+   "RightToe_End": [
+    -0.16905294358730316,
+    -0.16390500962734222,
+    0.0069890860468149185
+   ]
+  },
+  "flex": {
+   "Hips": [
+    -2.288818308215923e-07,
+    -0.030078744515776634,
+    0.9975399374961853
+   ],
+   "Spine": [
+    -2.288818308215923e-07,
+    -0.018276285380125046,
+    1.0947126150131226
+   ],
+   "Spine1": [
+    -2.288818308215923e-07,
+    -0.00450674444437027,
+    1.2080808877944946
+   ],
+   "Spine2": [
+    -2.288818308215923e-07,
+    0.011229879222810268,
+    1.3376444578170776
+   ],
+   "Neck": [
+    -2.288818308215923e-07,
+    0.028933579102158546,
+    1.4834035634994507
+   ],
+   "Head": [
+    -2.288818308215923e-07,
+    0.009212017990648746,
+    1.5506055355072021
+   ],
+   "HeadTop_End": [
+    -2.288818308215923e-07,
+    -0.05241559445858002,
+    1.7606040239334106
+   ],
+   "LeftShoulder": [
+    0.06140131875872612,
+    0.0292240921407938,
+    1.4664217233657837
+   ],
+   "LeftArm": [
+    0.18685105443000793,
+    0.029805108904838562,
+    1.4321078062057495
+   ],
+   "LeftForeArm": [
+    0.21698787808418274,
+    0.04486079886555672,
+    1.1787296533584595
+   ],
+   "LeftHand": [
+    0.2701902389526367,
+    0.03514806926250458,
+    0.9510229229927063
+   ],
+   "LeftHandThumb1": [
+    0.25971800088882446,
+    0.0047536129131913185,
+    0.912562906742096
+   ],
+   "LeftHandThumb2": [
+    0.25133997201919556,
+    -0.01956193707883358,
+    0.8817948698997498
+   ],
+   "LeftHandThumb3": [
+    0.23857654631137848,
+    -0.03706841170787811,
+    0.853042721748352
+   ],
+   "LeftHandThumb4": [
+    0.228830024600029,
+    -0.047710616141557693,
+    0.8266074657440186
+   ],
+   "LeftHandIndex1": [
+    0.27903613448143005,
+    -0.009248757734894753,
+    0.8370460271835327
+   ],
+   "LeftHandIndex2": [
+    0.28133347630500793,
+    -0.015489070676267147,
+    0.8047385215759277
+   ],
+   "LeftHandIndex3": [
+    0.27972137928009033,
+    -0.021095557138323784,
+    0.7744852900505066
+   ],
+   "LeftHandIndex4": [
+    0.27694278955459595,
+    -0.025928432121872902,
+    0.747943103313446
+   ],
+   "LeftHandMiddle1": [
+    0.2870090901851654,
+    0.014060945250093937,
+    0.8300538659095764
+   ],
+   "LeftHandMiddle2": [
+    0.28808528184890747,
+    0.011698857881128788,
+    0.7958303689956665
+   ],
+   "LeftHandMiddle3": [
+    0.2857486307621002,
+    0.009748224169015884,
+    0.764367938041687
+   ],
+   "LeftHandMiddle4": [
+    0.2852071225643158,
+    0.007863487116992474,
+    0.7356711626052856
+   ],
+   "LeftHandRing1": [
+    0.2896577715873718,
+    0.0366964265704155,
+    0.8268190026283264
+   ],
+   "LeftHandRing2": [
+    0.2864673435688019,
+    0.036372989416122437,
+    0.7997475862503052
+   ],
+   "LeftHandRing3": [
+    0.28535720705986023,
+    0.03592468425631523,
+    0.7735719084739685
+   ],
+   "LeftHandRing4": [
+    0.2845088243484497,
+    0.03553503751754761,
+    0.7513225674629211
+   ],
+   "LeftHandPinky1": [
+    0.2887837290763855,
+    0.057680893689394,
+    0.8390971422195435
+   ],
+   "LeftHandPinky2": [
+    0.2872691750526428,
+    0.05888114869594574,
+    0.8118193745613098
+   ],
+   "LeftHandPinky3": [
+    0.28431856632232666,
+    0.059933267533779144,
+    0.7901045680046082
+   ],
+   "LeftHandPinky4": [
+    0.28113535046577454,
+    0.0609070360660553,
+    0.7706315517425537
+   ],
+   "RightShoulder": [
+    -0.061401769518852234,
+    0.028643062338232994,
+    1.4664217233657837
+   ],
+   "RightArm": [
+    -0.18685150146484375,
+    0.028061985969543457,
+    1.43210768699646
+   ],
+   "RightForeArm": [
+    -0.21698826551437378,
+    0.04477226361632347,
+    1.1787294149398804
+   ],
+   "RightHand": [
+    -0.27019068598747253,
+    0.03565151244401932,
+    0.9510228633880615
+   ],
+   "RightHandThumb1": [
+    -0.25961533188819885,
+    0.004550646524876356,
+    0.9117301106452942
+   ],
+   "RightHandThumb2": [
+    -0.2511550784111023,
+    -0.020330047234892845,
+    0.8802959322929382
+   ],
+   "RightHandThumb3": [
+    -0.2385372519493103,
+    -0.03739980608224869,
+    0.8520838022232056
+   ],
+   "RightHandThumb4": [
+    -0.231789693236351,
+    -0.04813448339700699,
+    0.8258811831474304
+   ],
+   "RightHandIndex1": [
+    -0.2806249260902405,
+    -0.011901184916496277,
+    0.8319424986839294
+   ],
+   "RightHandIndex2": [
+    -0.28136035799980164,
+    -0.016329465433955193,
+    0.8010932207107544
+   ],
+   "RightHandIndex3": [
+    -0.27963268756866455,
+    -0.020251084119081497,
+    0.7728558778762817
+   ],
+   "RightHandIndex4": [
+    -0.2781805098056793,
+    -0.023736152797937393,
+    0.747792661190033
+   ],
+   "RightHandMiddle1": [
+    -0.2857546806335449,
+    0.014666756615042686,
+    0.8317171335220337
+   ],
+   "RightHandMiddle2": [
+    -0.2882419228553772,
+    0.011793465353548527,
+    0.7971327900886536
+   ],
+   "RightHandMiddle3": [
+    -0.28594520688056946,
+    0.009392580017447472,
+    0.7650443911552429
+   ],
+   "RightHandMiddle4": [
+    -0.2854554057121277,
+    0.007116661872714758,
+    0.7358574271202087
+   ],
+   "RightHandRing1": [
+    -0.2877354621887207,
+    0.035808779299259186,
+    0.8288451433181763
+   ],
+   "RightHandRing2": [
+    -0.28742045164108276,
+    0.03610396385192871,
+    0.8006325364112854
+   ],
+   "RightHandRing3": [
+    -0.28475093841552734,
+    0.03652855008840561,
+    0.7738917469978333
+   ],
+   "RightHandRing4": [
+    -0.2847006618976593,
+    0.036762822419404984,
+    0.7502084374427795
+   ],
+   "RightHandPinky1": [
+    -0.2888292670249939,
+    0.05767734348773956,
+    0.8378693461418152
+   ],
+   "RightHandPinky2": [
+    -0.2878428101539612,
+    0.058765847235918045,
+    0.8115054965019226
+   ],
+   "RightHandPinky3": [
+    -0.2844555079936981,
+    0.05979365110397339,
+    0.7903085350990295
+   ],
+   "RightHandPinky4": [
+    -0.28222328424453735,
+    0.060646239668130875,
+    0.7715759873390198
+   ],
+   "LeftUpLeg": [
+    0.08078175038099289,
+    -0.024720048531889915,
+    0.9435161352157593
+   ],
+   "LeftLeg": [
+    0.11821656674146652,
+    -0.24664434790611267,
+    0.5795857310295105
+   ],
+   "LeftFoot": [
+    0.15180259943008423,
+    0.01753113977611065,
+    0.2525597810745239
+   ],
+   "LeftToeBase": [
+    0.16313853859901428,
+    -0.11568702012300491,
+    0.161396786570549
+   ],
+   "LeftToe_End": [
+    0.16905532777309418,
+    -0.1774606704711914,
+    0.16085299849510193
+   ],
+   "RightUpLeg": [
+    -0.0807822048664093,
+    -0.02256106398999691,
+    0.943516194820404
+   ],
+   "RightLeg": [
+    -0.11821641027927399,
+    -0.2463766485452652,
+    0.5809102654457092
+   ],
+   "RightFoot": [
+    -0.1518029123544693,
+    0.018508166074752808,
+    0.25438210368156433
+   ],
+   "RightToeBase": [
+    -0.16313903033733368,
+    -0.11565614491701126,
+    0.1632150560617447
+   ],
+   "RightToe_End": [
+    -0.16905583441257477,
+    -0.17717008292675018,
+    0.16266942024230957
+   ]
+  },
+  "bend": {
+   "Hips": [
+    -2.288818308215923e-07,
+    -0.030078744515776634,
+    0.9975399374961853
+   ],
+   "Spine": [
+    -2.288818308215923e-07,
+    -0.018276285380125046,
+    1.0947126150131226
+   ],
+   "Spine1": [
+    -2.288818308215923e-07,
+    -0.00450674444437027,
+    1.2080808877944946
+   ],
+   "Spine2": [
+    -2.288818308215923e-07,
+    0.011229879222810268,
+    1.3376444578170776
+   ],
+   "Neck": [
+    -2.288818308215923e-07,
+    0.028933579102158546,
+    1.4834035634994507
+   ],
+   "Head": [
+    -2.288818308215923e-07,
+    0.009212017990648746,
+    1.5506055355072021
+   ],
+   "HeadTop_End": [
+    -2.288818308215923e-07,
+    -0.05241559445858002,
+    1.7606040239334106
+   ],
+   "LeftShoulder": [
+    0.06140131875872612,
+    0.0292240921407938,
+    1.4664217233657837
+   ],
+   "LeftArm": [
+    0.18685105443000793,
+    0.029805108904838562,
+    1.4321078062057495
+   ],
+   "LeftForeArm": [
+    0.21698789298534393,
+    0.044860828667879105,
+    1.1787296533584595
+   ],
+   "LeftHand": [
+    0.27019020915031433,
+    -0.16990379989147186,
+    1.102434754371643
+   ],
+   "LeftHandThumb1": [
+    0.2597179412841797,
+    -0.21694926917552948,
+    1.1162086725234985
+   ],
+   "LeftHandThumb2": [
+    0.2513399124145508,
+    -0.2545856833457947,
+    1.1272276639938354
+   ],
+   "LeftHandThumb3": [
+    0.2385764867067337,
+    -0.2878023386001587,
+    1.1326885223388672
+   ],
+   "LeftHandThumb4": [
+    0.22882996499538422,
+    -0.31629934906959534,
+    1.132652997970581
+   ],
+   "LeftHandIndex1": [
+    0.2790360748767853,
+    -0.29221269488334656,
+    1.1009023189544678
+   ],
+   "LeftHandIndex2": [
+    0.28133341670036316,
+    -0.3245053291320801,
+    1.094585657119751
+   ],
+   "LeftHandIndex3": [
+    0.27972131967544556,
+    -0.3546558618545532,
+    1.0884507894515991
+   ],
+   "LeftHandIndex4": [
+    0.27694272994995117,
+    -0.38107579946517944,
+    1.0829887390136719
+   ],
+   "LeftHandMiddle1": [
+    0.28700903058052063,
+    -0.2899637818336487,
+    1.076670527458191
+   ],
+   "LeftHandMiddle2": [
+    0.2880851924419403,
+    -0.3225800395011902,
+    1.0660403966903687
+   ],
+   "LeftHandMiddle3": [
+    0.28574854135513306,
+    -0.35248222947120667,
+    1.056062936782837
+   ],
+   "LeftHandMiddle4": [
+    0.28520700335502625,
+    -0.37979552149772644,
+    1.047060489654541
+   ],
+   "LeftHandRing1": [
+    0.28965771198272705,
+    -0.28448373079299927,
+    1.0544716119766235
+   ],
+   "LeftHandRing2": [
+    0.2864672541618347,
+    -0.3097050189971924,
+    1.0446302890777588
+   ],
+   "LeftHandRing3": [
+    0.28535711765289307,
+    -0.33414265513420105,
+    1.0352404117584229
+   ],
+   "LeftHandRing4": [
+    0.28450873494148254,
+    -0.35491788387298584,
+    1.0272668600082397
+   ],
+   "LeftHandPinky1": [
+    0.28878363966941833,
+    -0.2652387022972107,
+    1.0396145582199097
+   ],
+   "LeftHandPinky2": [
+    0.28726908564567566,
+    -0.29008057713508606,
+    1.0282832384109497
+   ],
+   "LeftHandPinky3": [
+    0.2843184769153595,
+    -0.3098199665546417,
+    1.019173264503479
+   ],
+   "LeftHandPinky4": [
+    0.281135231256485,
+    -0.3275102376937866,
+    1.01097571849823
+   ],
+   "RightShoulder": [
+    -0.061401769518852234,
+    0.028643062338232994,
+    1.4664217233657837
+   ],
+   "RightArm": [
+    -0.18685150146484375,
+    0.028061985969543457,
+    1.43210768699646
+   ],
+   "RightForeArm": [
+    -0.21698829531669617,
+    0.04477226361632347,
+    1.1787294149398804
+   ],
+   "RightHand": [
+    -0.27019068598747253,
+    -0.16977030038833618,
+    1.1018856763839722
+   ],
+   "RightHandThumb1": [
+    -0.2596152722835541,
+    -0.21785253286361694,
+    1.1160025596618652
+   ],
+   "RightHandThumb2": [
+    -0.2511550188064575,
+    -0.2563183307647705,
+    1.1272960901260376
+   ],
+   "RightHandThumb3": [
+    -0.23853720724582672,
+    -0.2888706624507904,
+    1.1325544118881226
+   ],
+   "RightHandThumb4": [
+    -0.23178966343402863,
+    -0.3171865940093994,
+    1.132691740989685
+   ],
+   "RightHandIndex1": [
+    -0.2806248664855957,
+    -0.2979932725429535,
+    1.1013673543930054
+   ],
+   "RightHandIndex2": [
+    -0.28136029839515686,
+    -0.32825514674186707,
+    1.0939167737960815
+   ],
+   "RightHandIndex3": [
+    -0.2796326279640198,
+    -0.3559054434299469,
+    1.0869749784469604
+   ],
+   "RightHandIndex4": [
+    -0.27818045020103455,
+    -0.38044920563697815,
+    1.0808173418045044
+   ],
+   "RightHandMiddle1": [
+    -0.28575462102890015,
+    -0.288249671459198,
+    1.07664954662323
+   ],
+   "RightHandMiddle2": [
+    -0.2882418632507324,
+    -0.3213919997215271,
+    1.066358208656311
+   ],
+   "RightHandMiddle3": [
+    -0.2859451472759247,
+    -0.35204318165779114,
+    1.0565637350082397
+   ],
+   "RightHandMiddle4": [
+    -0.2854553461074829,
+    -0.3799574375152588,
+    1.0477403402328491
+   ],
+   "RightHandRing1": [
+    -0.2877354323863983,
+    -0.28299251198768616,
+    1.0559712648391724
+   ],
+   "RightHandRing2": [
+    -0.287420392036438,
+    -0.3090401887893677,
+    1.0451289415359497
+   ],
+   "RightHandRing3": [
+    -0.28475090861320496,
+    -0.33367475867271423,
+    1.0347180366516113
+   ],
+   "RightHandRing4": [
+    -0.2847006320953369,
+    -0.3555457890033722,
+    1.025628924369812
+   ],
+   "RightHandPinky1": [
+    -0.2888292372226715,
+    -0.2664334177970886,
+    1.0390756130218506
+   ],
+   "RightHandPinky2": [
+    -0.2878427803516388,
+    -0.2904697358608246,
+    1.0281903743743896
+   ],
+   "RightHandPinky3": [
+    -0.28445547819137573,
+    -0.3097381591796875,
+    1.0192968845367432
+   ],
+   "RightHandPinky4": [
+    -0.2822232246398926,
+    -0.32678723335266113,
+    1.0114890336990356
+   ],
+   "LeftUpLeg": [
+    0.08078175038099289,
+    -0.024720048531889915,
+    0.9435161352157593
+   ],
+   "LeftLeg": [
+    0.11821656674146652,
+    -0.24664434790611267,
+    0.5795857310295105
+   ],
+   "LeftFoot": [
+    0.15180259943008423,
+    0.01753113977611065,
+    0.2525597810745239
+   ],
+   "LeftToeBase": [
+    0.16313853859901428,
+    -0.11568702012300491,
+    0.161396786570549
+   ],
+   "LeftToe_End": [
+    0.16905532777309418,
+    -0.1774606704711914,
+    0.16085299849510193
+   ],
+   "RightUpLeg": [
+    -0.0807822048664093,
+    -0.02256106398999691,
+    0.943516194820404
+   ],
+   "RightLeg": [
+    -0.11821641027927399,
+    -0.2463766485452652,
+    0.5809102654457092
+   ],
+   "RightFoot": [
+    -0.1518029123544693,
+    0.018508166074752808,
+    0.25438210368156433
+   ],
+   "RightToeBase": [
+    -0.16313903033733368,
+    -0.11565614491701126,
+    0.1632150560617447
+   ],
+   "RightToe_End": [
+    -0.16905583441257477,
+    -0.17717008292675018,
+    0.16266942024230957
+   ]
+  },
+  "height": 1.7691642379224546,
+  "bones": 65
+ },
+ "notes": "Blender world XYZ meters; pivot and tip are local to rect in px, y down. Negative y is intentional for thigh. Knee pivot = Leg. Use same joint for thigh tip and calf pivot."
+}

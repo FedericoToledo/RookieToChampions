@@ -1,0 +1,312 @@
+{
+  "coordinates": "pixels from top left; rect = x,y,width,height; pivot = local x,y estimate; R/L = player's anatomical side",
+  "views": {
+    "image": "vistas.png",
+    "frames": [
+      {
+        "name": "front",
+        "rect": [
+          0,
+          0,
+          384,
+          512
+        ],
+        "pivot": [
+          196,
+          488
+        ]
+      },
+      {
+        "name": "frontRight",
+        "rect": [
+          384,
+          0,
+          384,
+          512
+        ],
+        "pivot": [
+          195,
+          489
+        ]
+      },
+      {
+        "name": "right",
+        "rect": [
+          768,
+          0,
+          384,
+          512
+        ],
+        "pivot": [
+          188,
+          488
+        ]
+      },
+      {
+        "name": "backRight",
+        "rect": [
+          1152,
+          0,
+          384,
+          512
+        ],
+        "pivot": [
+          193,
+          489
+        ]
+      },
+      {
+        "name": "back",
+        "rect": [
+          0,
+          512,
+          384,
+          512
+        ],
+        "pivot": [
+          196,
+          490
+        ]
+      },
+      {
+        "name": "backLeft",
+        "rect": [
+          384,
+          512,
+          384,
+          512
+        ],
+        "pivot": [
+          196,
+          490
+        ]
+      },
+      {
+        "name": "left",
+        "rect": [
+          768,
+          512,
+          384,
+          512
+        ],
+        "pivot": [
+          192,
+          490
+        ]
+      },
+      {
+        "name": "frontLeft",
+        "rect": [
+          1152,
+          512,
+          384,
+          512
+        ],
+        "pivot": [
+          191,
+          490
+        ]
+      }
+    ]
+  },
+  "front": {
+    "image": "piezas.png",
+    "frames": [
+      {
+        "name": "head",
+        "rect": [
+          425,
+          8,
+          165,
+          241
+        ],
+        "pivot": [
+          86,
+          209
+        ]
+      },
+      {
+        "name": "torso",
+        "rect": [
+          370,
+          250,
+          281,
+          360
+        ],
+        "pivot": [
+          141,
+          330
+        ]
+      },
+      {
+        "name": "shorts",
+        "rect": [
+          332,
+          615,
+          354,
+          301
+        ],
+        "pivot": [
+          179,
+          38
+        ]
+      },
+      {
+        "name": "armR",
+        "rect": [
+          170,
+          258,
+          154,
+          267
+        ],
+        "pivot": [
+          97,
+          64
+        ]
+      },
+      {
+        "name": "armL",
+        "rect": [
+          695,
+          258,
+          154,
+          267
+        ],
+        "pivot": [
+          56,
+          64
+        ]
+      },
+      {
+        "name": "forearmR",
+        "rect": [
+          150,
+          528,
+          118,
+          226
+        ],
+        "pivot": [
+          66,
+          40
+        ]
+      },
+      {
+        "name": "forearmL",
+        "rect": [
+          755,
+          528,
+          118,
+          226
+        ],
+        "pivot": [
+          51,
+          40
+        ]
+      },
+      {
+        "name": "handR",
+        "rect": [
+          138,
+          755,
+          119,
+          170
+        ],
+        "pivot": [
+          55,
+          28
+        ]
+      },
+      {
+        "name": "handL",
+        "rect": [
+          766,
+          755,
+          119,
+          170
+        ],
+        "pivot": [
+          62,
+          28
+        ]
+      },
+      {
+        "name": "kneeR",
+        "rect": [
+          326,
+          918,
+          130,
+          150
+        ],
+        "pivot": [
+          66,
+          32
+        ]
+      },
+      {
+        "name": "kneeL",
+        "rect": [
+          563,
+          918,
+          130,
+          150
+        ],
+        "pivot": [
+          63,
+          32
+        ]
+      },
+      {
+        "name": "shinR",
+        "rect": [
+          304,
+          1070,
+          134,
+          271
+        ],
+        "pivot": [
+          70,
+          31
+        ]
+      },
+      {
+        "name": "shinL",
+        "rect": [
+          580,
+          1070,
+          134,
+          271
+        ],
+        "pivot": [
+          64,
+          31
+        ]
+      },
+      {
+        "name": "shoeR",
+        "rect": [
+          279,
+          1342,
+          151,
+          188
+        ],
+        "pivot": [
+          82,
+          37
+        ]
+      },
+      {
+        "name": "shoeL",
+        "rect": [
+          589,
+          1342,
+          151,
+          188
+        ],
+        "pivot": [
+          69,
+          37
+        ]
+      }
+    ]
+  }
+}

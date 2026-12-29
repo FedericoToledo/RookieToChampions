@@ -1,0 +1,22 @@
+﻿import {chromium} from 'playwright'
+const b=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+try{
+const p=await b.newPage({viewport:{width:1366,height:768}})
+p.on('pageerror',err=>console.log(err.message))
+p.on('console',m=>{if(m.type()==='error'||m.type()==='warning')console.log(m.text().slice(0,350))})
+await (await import('./site.mjs')).visit(p)
+await p.waitForTimeout(1300)
+const snap=async name=>p.screenshot({path:'checks/'+name+'.jpg',quality:85})
+await snap('home')
+await p.setViewportSize({width:390,height:844})
+await snap('mobile')
+console.log((await p.locator('body').innerText()).slice(0,300))
+const click=label=>p.getByRole('button',{name:label,exact:true}).click({timeout:4000})
+await click('Jugador')
+await p.setViewportSize({width:1366,height:820})
+await p.waitForTimeout(600)
+await snap('create')
+await click('Siguiente');await click('Base');await click('Siguiente');await click('Empezar carrera')
+await p.waitForTimeout(1500)
+await snap('cards')
+}finally{await b.close()}

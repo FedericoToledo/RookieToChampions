@@ -1,0 +1,76 @@
+.crest{display:inline-flex;flex-shrink:0;align-items:center;justify-content:center;width:60px;height:62px;filter:drop-shadow(0 3px 3px #0007)}
+.crest>svg{width:100%;height:100%}
+.kit{width:245px;max-width:100%;aspect-ratio:1122/1402;filter:drop-shadow(0 12px 9px #0009);margin:auto;animation:enter .4s}
+.fabric{width:100%;height:100%;position:relative;isolation:isolate;mask:url(/camiseta.png) center / 100% 100% no-repeat;transition:background-color .3s}
+.fabric>svg{display:block;width:100%;height:100%}
+.fabric:before,.fabric:after{content:"";position:absolute;inset:0;pointer-events:none;background:url(/camiseta.png) center/100% 100%;mix-blend-mode:multiply;filter:contrast(1.23) brightness(.92)}
+.fabric:after{mix-blend-mode:screen;filter:brightness(.98) contrast(4) brightness(.18);opacity:.44}
+.wardrobe{margin:8px auto 15px;text-align:center}
+.variants{display:inline-flex;background:#0006;padding:3px;border-radius:6px;margin-top:10px}
+.variants button,.clubHero .connect{font-size:12px;padding:7px 11px;border:0;background:none;color:#ddd}
+.variants [aria-pressed=true]{color:white;background:#414145}
+.clubHero .connect{border:1px solid #ffffff30}
+.clubPicker label,.clubPicker select,.fields label{min-width:0}
+.clubPicker select{max-width:100%;text-overflow:ellipsis}
+.searchCollege{grid-column:1/-1}
+.modal:has(.clubBook){width:min(1030px,96vw);padding:22px}
+.bookBody{display:grid;grid-template-columns:270px minmax(0,1fr);gap:25px;margin-top:20px}
+.clubHero{align-self:start;text-align:center;padding:19px 10px;border-radius:8px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--club) 38%,#15161d),#0c0d12 76%);border:1px solid #ffffff1c}
+.clubTitle{display:flex;align-items:center;justify-content:space-between;margin:0 8px 12px}
+.clubTitle button{font-size:27px;padding:0 11px 4px;background:#ffffff0c}
+.clubHero h2{font-size:29px;line-height:1.1;margin:8px 0 5px;overflow-wrap:anywhere}
+.clubHero small,.boxScore small{letter-spacing:1px;font-size:11px}
+.clubHero .kit{width:232px}
+.clubHero .source{font-size:11px;margin:6px auto}
+.boxScore{min-width:0}
+.boxScore h3{margin:6px 0;font-size:27px}
+.boxScore p{margin:6px 0 12px;font-size:13px}
+.lineScroll{overflow:auto;max-height:49svh;margin:10px 0 14px;scrollbar-width:thin;scrollbar-color:#ffffff42 transparent}
+.lineScroll table{width:100%;font-size:12px;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}
+.lineScroll th,.lineScroll td{padding:6px 5px;white-space:nowrap}
+.lineScroll tr{border-bottom:1px solid #ffffff13;cursor:pointer;background:#17171d}
+.lineScroll tr:hover,.lineScroll tr.chosen{background:#37261f}
+.lineScroll th{position:sticky;top:0;font-size:11px;letter-spacing:.35px;color:#ccc;background:#0b0c10;z-index:1}
+.lineScroll td:nth-child(2),.lineScroll th:nth-child(2){text-align:left;position:sticky;left:0;background:inherit}
+.lineScroll th:nth-child(2){background:#0b0c10;z-index:2}
+.lineScroll b,.lineScroll .chosen button{color:var(--orange)}
+.lineScroll button{display:block;padding:1px 0;border:0;background:none;text-align:left;font-size:13px}
+.lineScroll em{display:block;font-size:10px;font-weight:400;font-style:normal;margin-top:4px;color:#b2b3c1}
+.offer .kit{width:96px;margin:-2px auto}
+.row .crest{width:30px;height:30px}
+.teamChip{display:flex;align-items:center;gap:9px}
+.teamChip b{flex:1}
+.formation .crest{width:45px;height:45px}
+.formation{display:flex;align-items:center;gap:12px;margin-top:12px}
+.formation p,.lineHint{font-size:12px;margin:3px 0;color:#bbc0cd}
+.paper .kit{float:right;width:135px}
+.split .kit{width:290px}
+@media(max-width:950px){
+.split aside.showKit{display:block;grid-row:1}
+.showKit .kit{width:152px}
+.showKit h2,.showKit small{display:none}
+.bookBody{grid-template-columns:220px minmax(0,1fr);gap:14px}
+}
+@media(max-width:710px){
+.modal:has(.clubBook){padding:14px}
+.bookBody{display:block}
+.clubHero{display:grid;grid-template-columns:1fr 45%;align-items:center;gap:5px;margin-bottom:16px;padding:8px}
+.clubHero .wardrobe{grid-column:2;grid-row:1/7;width:100%;margin:0}
+.clubHero .kit{width:145px}
+.clubTitle{margin:0}
+.clubHero .crest{width:41px;height:41px}
+.clubTitle button{padding:0 8px;font-size:22px}
+.clubHero h2{font-size:21px;margin:0}
+.clubHero .connect,.clubHero .source,.clubHero small{font-size:10px;padding:4px;margin:0}
+.variants{margin-top:6px}
+.variants button{padding:5px;font-size:10px}
+.clubBook .clubPicker{grid-template-columns:1fr 1fr}
+.lineScroll{max-height:50svh}
+.top .saves{gap:5px;padding:0 8px;font-size:10px}
+.top .saves svg{display:none}
+.paper .kit{width:95px}
+}
+@media(max-width:380px){.top.floating .ballLogo{display:none}.top .saves{padding:0 5px}.clubBook .clubPicker{grid-template-columns:1fr}}
+.versus>div{max-width:42%;overflow-wrap:anywhere}.versus h2,.offer h3{overflow-wrap:anywhere}.offer .crest{width:45px;height:45px}
+
+.hub:before{content:"";position:absolute;width:1px;height:1px;pointer-events:none;background:url(/camiseta.png) center/contain no-repeat;opacity:0}

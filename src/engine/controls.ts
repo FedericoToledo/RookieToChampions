@@ -1,0 +1,37 @@
+export class Controls {
+    down = new Set<string>();
+    tap = new Set<string>();
+    released = false;
+    x = 0;
+    z = 0;
+    pad = new Set<string>();
+    press = (key: string) => { if (!this.down.has(key))
+        this.tap.add(key); this.down.add(key); };
+    lift = (key: string) => { if (key === 'j' && this.down.has('j'))
+        this.released = true; this.down.delete(key); };
+    keydown = (e: KeyboardEvent) => { if (e.key === ' ')
+        e.preventDefault(); this.press(e.key.toLowerCase()); };
+    keyup = (e: KeyboardEvent) => this.lift(e.key.toLowerCase());
+    bind() { window.addEventListener('keydown', this.keydown); window.addEventListener('keyup', this.keyup); }
+    clear() { this.down.clear(); this.tap.clear(); this.released = false; this.x = this.z = 0; }
+    unbind() { window.removeEventListener('keydown', this.keydown); window.removeEventListener('keyup', this.keyup); }
+    poll() {
+        const g = navigator.getGamepads?.()[0];
+        if (!g)
+            return;
+        this.x = Math.abs(g.axes[0]) > .16 ? g.axes[0] : 0;
+        this.z = Math.abs(g.axes[1]) > .16 ? g.axes[1] : 0;
+        ['j', 'k', 'l', ' ', 'e', 'shift', '', '', '', 'escape'].forEach((key, i) => {
+            if (g.buttons[i]?.pressed) {
+                this.pad.add(key);
+                this.press(key);
+            }
+            else if (this.pad.delete(key))
+                this.lift(key);
+        });
+    }
+    move() {
+        const k = (a: string, b: string) => +(this.down.has(a) || this.down.has(b));
+        return { x: this.x + k('d', 'arrowright') - k('a', 'arrowleft'), z: this.z + k('s', 'arrowdown') - k('w', 'arrowup') };
+    }
+}

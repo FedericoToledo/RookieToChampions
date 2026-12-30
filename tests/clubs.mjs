@@ -11,7 +11,7 @@ try{
  p.on('pageerror',e=>errors.push(e.message))
  const click=s=>p.getByRole('button',{name:s,exact:true}).first().click()
  const shot=async s=>{await p.waitForTimeout(500);await p.screenshot({path:'checks/'+s+'.jpg',quality:92})}
- if(process.argv.includes('--portable'))await p.goto(pathToFileURL('Leyenda del Básquet.html').href)
+ if(process.argv.includes('--portable'))await p.goto(pathToFileURL('Rookie To Champion.html').href)
  else await visit(p)
  await click('Clubes')
  await shot('clubs-boca')

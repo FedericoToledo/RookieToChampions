@@ -51,3 +51,31 @@
 }
 @media(max-width:380px){.score{font-size:16px}.sideScore span{max-width:17vw}.ribbon{font-size:9px}}
 @media(max-height:510px){.rosterHUD{top:8px}.squad1{right:58px}.flashCall{bottom:5%}}
+
+.call.tipoff{top:50%;translate:-50% -50%;width:40vmin;height:40vmin;display:grid;place-items:center;pointer-events:none;animation:none;z-index:8}
+.tipoff b{font:italic 1000 36vmin/.95 Impact,sans-serif;text-shadow:0 .025em #e95010,0 0 .11em #ffbb33;animation:popNumber .8s both}
+.tipoff:before,.tipoff i{content:"";position:absolute;border:.65vmin solid #ffdc79;border-radius:50%;box-shadow:0 0 2vmin #ff7200,inset 0 0 2vmin #ff9b18;animation:ringPop .8s both}
+.tipoff:before{inset:0;background:radial-gradient(circle,transparent 48%,#ffb03255)}
+.tipoff i{width:2.5vmin;height:2.5vmin;animation-name:bubblePop}
+.tipoff i:nth-child(odd){width:1vmin;height:1vmin;animation-delay:.04s}
+.tipoff.blast{scale:1.42}
+.tipoff.blast:before{background:radial-gradient(white,#ffae11aa 35%,transparent 68%),repeating-conic-gradient(#ffce5555 0 4deg,transparent 4deg 14deg);box-shadow:0 0 13vmin #ff7400}
+@keyframes popNumber{0%{transform:scale(.15)}28%{transform:scale(1.2,.9)}50%{transform:scale(.98,1.07)}74%{opacity:1;transform:scale(1)}100%{transform:scale(1.5);opacity:0}}
+@keyframes ringPop{0%{transform:scale(.15)}55%{opacity:1;transform:scale(.95)}100%{opacity:0;transform:scale(1.8)}}
+@keyframes bubblePop{0%,45%{opacity:0;transform:translateY(-12vmin)}60%{opacity:1}100%{opacity:0;transform:translateY(-38vmin) scale(.15)}}
+body[data-motion="Reducida"] .tipoff>* ,body[data-motion="Reducida"] .tipoff:before{animation:none}
+body[data-motion="Reducida"] .tipoff i{display:none}
+
+@media(any-pointer:coarse),(max-width:950px){
+ .touch{display:flex;position:absolute;inset:auto max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));align-items:flex-end;justify-content:space-between;pointer-events:none;--pad:clamp(44px,min(14vw,15vh),64px)}
+ .touch>*{pointer-events:auto;touch-action:none}
+ .touch .stick{width:clamp(88px,26vw,114px);height:clamp(88px,26vw,114px);border-radius:50%;display:grid;place-items:center;background:#111a}
+ .touch .stick i{width:42%;height:42%;border-radius:50%;background:#fff9;pointer-events:none}
+ .touch>div.padActions{display:grid;position:relative;grid-template-columns:repeat(4,var(--pad));gap:5px}
+ .touch .padActions button{touch-action:none;padding:0;width:var(--pad);height:var(--pad);font-size:clamp(10px,2.8vw,13px);border-radius:50%;background:#10182bd9;border:1px solid #ffffff65}
+ .touch .padActions .key-j,.touch .padActions button:active,.touch .padActions .chosen,.touch .padActions [aria-expanded=true]{background:#ef621b}
+ .padMenu{position:absolute;right:0;bottom:calc(100% + 6px);width:min(96vw,394px);display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#0c1427ee;padding:5px;border-radius:12px}
+ .touch .padMenu button{width:100%;height:46px;border-radius:8px;font-size:11px;background:#263751}
+ .stop{z-index:4}
+ .mobileHelp{display:block}.keyboardHelp{display:none}
+}

@@ -66,7 +66,7 @@ export function Jersey({p,away=false}:{p:Wearer,away?:boolean}){
  <text x="50" y="92" fontSize="6.2" letterSpacing=".45" stroke={outline} strokeWidth=".8" textLength={Math.min(47,p.last.length*3.4)} lengthAdjust="spacingAndGlyphs">{p.last.toLocaleUpperCase('es')}</text>
  </g>
  <rect x="28" y="111" width="11" height="6" rx=".5" fill="#15191d" stroke="#dadada" strokeWidth=".35"/>
- <text x="33.5" y="115" fontSize="3.4" fill="#efefef">LDB</text>
+ <text x="33.5" y="115" fontSize="3.4" fill="#efefef">RTC</text>
  </svg></div></div>
 }
 export function Wardrobe({p}:{p:Wearer}){

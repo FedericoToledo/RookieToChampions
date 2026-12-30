@@ -117,6 +117,7 @@ hr{border:0;border-top:1px solid var(--edge);margin:20px 0}
 .emblem{color:var(--accent);margin:24px 0 0;filter:drop-shadow(0 0 15px currentColor)}
 .illustration{position:relative;margin:12px -12px -6px;overflow:hidden;width:calc(100% + 24px);height:clamp(118px,11vw,165px);mask-image:linear-gradient(transparent,#000 8%,#000 82%,transparent)}
 .illustration div{width:100%;aspect-ratio:1;background:url(/cartas.png) 0 0/300% 300%;position:absolute;top:var(--crop);transform:translateY(calc(-1 * var(--crop))) scale(1.035);transition:transform .4s}
+.illustration .art12{background-image:url(/cartas-12.png);background-size:400% 300%}
 .card:hover .illustration div{transform:translateY(calc(-1 * var(--crop))) scale(1.13)}
 .face p,.offer span:not(.crest){font-size:13px;font-weight:400;margin:4px 0 15px;line-height:1.45}
 .face strong{margin-bottom:7px}
@@ -170,3 +171,9 @@ body[data-motion="Instantánea"] *,body[data-motion="Instantánea"] *::before{an
  .row{font-size:13px}.layout .bar small{font-size:10px}
 }
 @media(max-height:650px) and (min-width:701px){.home{min-height:460px}.menu{top:51%;width:320px}.logo{font-size:10vh;margin-bottom:3vh}.entry button{height:6.4vh;font-size:3vh}.homefoot{border:0;bottom:1%}.top.floating{padding-top:10px}}
+
+.keySettings{margin:18px 0;padding:14px;border:1px solid var(--edge);border-radius:10px}
+.keySettings summary{cursor:pointer;font-weight:800}
+.keySettings .row{display:flex;justify-content:space-between;width:100%;align-items:center;padding:7px 10px;margin:4px 0;text-transform:none}
+.keySettings kbd{color:#fff;background:#10121b;border:1px solid #ffffff50;border-radius:5px;padding:5px 9px}
+.keySettings .active{outline:2px solid var(--orange)}

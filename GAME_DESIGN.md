@@ -1,4 +1,4 @@
-# Leyenda del Básquet
+# Rookie To Champion
 
 ## Fantasía y ritmo
 

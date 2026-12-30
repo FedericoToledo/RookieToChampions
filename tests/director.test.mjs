@@ -27,8 +27,8 @@ test('ciclo persistido, elegibilidad estricta, resultados idempotentes y retiro'
  const result={id:d.token,mode:d.clinic?1:0,score:[103,101],stats:zero(),points:12}
  thresholds.add(c.flow.requiredMiniGames)
  if(d.special||d.clinic){
- assert.ok(n>=6&&n<=7);assert.ok(n>=c.flow.requiredMiniGames)
- assert.ok(d.clinic||c.ending||[12,13].includes(c.step))
+ assert.equal(c.flow.history.filter(x=>x.season===c.season&&x.format==="3D"&&(x.game===0)===d.special).length,0)
+ assert.equal(c.step,d.clinic?6:8)
  c=advance(c,{result});assert.equal(advance(c,{result}),c);n=0;cycles++
  }else{
  assert.equal(advance(c,{result}),c)
@@ -41,13 +41,13 @@ test('ciclo persistido, elegibilidad estricta, resultados idempotentes y retiro'
  console.log('Ciclos',cycles,'Retos',c.flow.history.length-cycles)
  assert.ok(cycles>=15);assert.equal(c.mode,'Retiro');assert.equal(thresholds.size,2)
 })
-test('las decisiones, las cartas y las simulaciones no abren el 3D',()=>{
+test('simular no consume partidos ni entrenamientos 3D',()=>{
  for(let style=0;style<4;style++){
   let c=create({...defaultProfile,style},'elecciones',198+style)
   const required=c.flow.requiredMiniGames
   for(let i=0;i<45;i++){
    const plan=Flow.inspect(c)
-   assert.ok(!plan.special&&!plan.clinic)
+   assert.ok(!plan.trained&&!plan.played)
    assert.equal(c.flow.requiredMiniGames,required)
    assert.equal(c.flow.history.length,0)
    c=advance(c)
@@ -56,7 +56,7 @@ test('las decisiones, las cartas y las simulaciones no abren el 3D',()=>{
 })
 test('un campus modifica la habilidad una sola vez, sin sumar fechas',()=>{
  let c=create(defaultProfile,'campus',37)
- while(c.step<4)c=advance(c)
+ while(c.step<6)c=advance(c);c.injury=0
  for(let i=0;i<7;i++)Flow.record(c,i,true,'2D')
  const original=readSave(c),d=Flow.inspect(c)
  assert.ok(d.clinic&&!d.special&&!d.canPlay2D)
@@ -73,7 +73,7 @@ test('un campus modifica la habilidad una sola vez, sin sumar fechas',()=>{
  assert.deepEqual(original,c)
  assert.throws(()=>readSave({...c,flow:{...c.flow,completed2DMinigames:0}}))
 })
-test('final temprana, umbral y semifinal ordinaria respetan la misma regla',()=>{
+test('semifinal y final no abren un segundo partido 3D',()=>{
  let c=create(defaultProfile,'serie',59)
  while(c.step!==11)c=advance(c)
  c.injury=0;c.qualified=true
@@ -81,7 +81,7 @@ test('final temprana, umbral y semifinal ordinaria respetan la misma regla',()=>
   const semis=Flow.inspect(c)
   assert.ok(!semis.special&&!semis.clinic)
   const final=Flow.inspect({...c,step:12})
-  assert.equal(final.special,n>=c.flow.requiredMiniGames)
+  assert.equal(final.special,false)
   assert.equal(final.canPlay2D,!final.special)
   if(n<7)Flow.record(c,n,true,'2D')
  }

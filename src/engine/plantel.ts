@@ -1,3 +1,4 @@
+import {preloadEffects} from '../vfx/manager'
 import * as T from 'three'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {clone} from 'three/examples/jsm/utils/SkeletonUtils.js'
@@ -8,7 +9,7 @@ import {texture} from './court'
 export async function loadAthlete(low:boolean){
  const name=low?'plantel6-lite.glb':'plantel6.glb'
  const uri=(globalThis as typeof globalThis & {ldbModels?:Record<string,string>}).ldbModels?.[name]??'/models/'+name
- const response=await fetch(uri)
+ const [response,effects]=await Promise.all([fetch(uri),preloadEffects()])
  if(!response.ok)throw Error('Falta '+name)
  const gltf=await new GLTFLoader().parseAsync(await response.arrayBuffer(),'')
  const maps:Record<string,T.Texture>={}
@@ -22,7 +23,7 @@ export async function loadAthlete(low:boolean){
  }))
  const clip=gltf.animations.find(c=>c.name==='Guardia')
  if(!clip||!maps.Cara1||!maps.Cara2)throw Error('Plantel 06 incompleto')
- return {scene:gltf.scene,clip,maps,low}
+ return {scene:gltf.scene,clip,maps,low,effects}
 }
 export type Plantel=Awaited<ReturnType<typeof loadAthlete>>
 export const names=(cfg:MatchConfig)=>[cfg.profile.last,'Paz','Acosta','Medina']
@@ -33,8 +34,8 @@ function uniform(source:T.Texture,shorts:boolean,cfg:MatchConfig,i:number,low:bo
  const team=teams.find(t=>t.name===club)
  const home=teams.find(t=>t.name===cfg.team)
  const clash=away&&home&&new T.Color(home.color).getHSL({h:0,s:0,l:0}).l>.8
- const color=away?clash?'#141e37':'#f7f6ef':team?.color??'#133c88'
- const accent=away?team?.color??'#b3232d':team?.trim??'#ff7b29'
+ const color=cfg.id==='tryout'&&!away?'#85898e':away?clash?'#141e37':'#f7f6ef':team?.color??'#133c88'
+ const accent=cfg.id==='tryout'&&!away?'#444950':away?team?.color??'#b3232d':team?.trim??'#ff7b29'
  const light=new T.Color(color).getHSL({h:0,s:0,l:0}).l>.62||color==='#fdb927'||color==='#facd08'
  const ink=light?'#131d33':'#ffffff'
  const size=low?512:1024

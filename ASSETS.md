@@ -1,4 +1,12 @@
-# Recursos de Leyenda del Básquet
+# Recursos de Rookie To Champion
+
+## Cartas de carrera
+
+La cuadrícula adicional [cartas-12.png](public/cartas-12.png) contiene 12 escenas de 362 × 362 px. Se generó con ImageGen a partir de la referencia de nueve ilustraciones aportada por el usuario. El juego combina ambas hojas en las cartas de arquetipo y entrenamiento. Los encuadres se ajustan en `src/ui/cardArt.ts`.
+
+Consigna de generación resumida
+
+> Componé una lámina horizontal 4 × 3 con doce ilustraciones cuadradas independientes, sin márgenes, texto ni marcas. Conservá el estilo de cómic deportivo de la referencia, los uniformes negros, la luz de estadio, las pinceladas violetas y azules y la pelota naranja. De izquierda a derecha, ilustrá el gesto final del tirador, la volcada invertida, el pase sin mirar, el tapón, el poste bajo, el festejo del banco, el entrenamiento en la montaña, la cancha en la terraza, el trofeo, la pelota en la red, el cruce entre las piernas y la arenga del capitán.
 
 ## Uniformes de la interfaz
 

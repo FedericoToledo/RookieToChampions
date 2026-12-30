@@ -22,6 +22,15 @@ test('partido decisivo y entrenamiento se contabilizan una vez',()=>{
  for(const step of [3,6]){
  while(c.step!==step)c=advance(c)
  const result={id:config(c).id,mode:step===6?1:0,stats:[1,3,0,0,0,0,1],score:[102,100],points:15}
+ if(step===6){
+  c.injury=0
+  const next=advance(c,{result})
+  assert.equal(advance(next,{result}),next)
+  assert.equal(next.games.length,c.games.length)
+  assert.ok(next.attributes[2]>c.attributes[2])
+  c=next
+  continue
+ }
  assert.equal(advance(c,{result}),c)
  const d=Director.inspect(c)
  const attempt={id:d.token,kind:step===6?0:d.kind,won:true}

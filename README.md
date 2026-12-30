@@ -1,10 +1,10 @@
-# Leyenda del Básquet
+# Rookie To Champion
 
 Juego local, con interfaz rioplatense, simulación de carrera y cancha 3D. Versión de desarrollo 0.3.0.
 
 ## Jugar sin servidor
 
-Abrí **Leyenda del Básquet.html** en Chrome. Contiene el juego, las ilustraciones y el motor 3D. El almacenamiento de archivos locales depende del navegador y de la ubicación del archivo. Exportá tu carrera antes de moverlo o cambiar de navegador. Para regenerar el HTML ejecutá `npm run build` y después `npm run portable`.
+Abrí **Rookie To Champion.html** en Chrome. Contiene el juego, las ilustraciones y el motor 3D. El almacenamiento de archivos locales depende del navegador y de la ubicación del archivo. Exportá tu carrera antes de moverlo o cambiar de navegador. Para regenerar el HTML ejecutá `npm run build` y después `npm run portable`.
 
 ## Jugar en Windows con servidor local
 
@@ -38,3 +38,6 @@ Entrá en **Clubes** desde la portada. Elegí una liga, un equipo y un jugador p
 - `npm test` corre pruebas de reglas y simulación sin interfaz mediante Node.
 - `npm run e2e` ejecuta Playwright con Chrome sobre el build. Usa rutas locales de Playwright para servir dist sin conexiones de red y deja capturas en checks.
 - Los documentos GAME_DESIGN.md, ARCHITECTURE.md, ROADMAP.md y ART.md detallan mecánicas, decisiones, pendientes y arte. No se configuraron cuentas, servidores de rankings ni servicios de pago.
+## Animaciones de Rookie To Champion
+
+Ver [controles, pruebas y limitaciones](ANIMACIONES.md). El laboratorio está en /lab.html con el servidor de desarrollo o la vista previa de Vite.

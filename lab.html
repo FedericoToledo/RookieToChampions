@@ -1,0 +1,23 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Rookie To Champion | Arcade Animation Lab</title>
+<style>
+body{margin:0;background:#101623;color:white;font:14px system-ui}aside{position:fixed;top:16px;left:16px;padding:18px;background:#101623ed;border-radius:14px;width:222px;max-height:calc(100vh - 72px);overflow:auto;border:1px solid #ffffff33}h2{color:#74ffda;margin:0 0 14px;font-size:17px}button,select{background:#293750;color:white;border:0;padding:8px;border-radius:6px;margin:3px;cursor:pointer}button:hover{background:#007d76}input{accent-color:#64ffdb;vertical-align:middle}label,output{display:block;margin:10px 0}output{white-space:pre-line;font-variant-numeric:tabular-nums;line-height:1.6}canvas{display:block}
+#settings{left:auto;right:16px;width:194px}#params input{width:95px;float:right}#params label{font-size:12px}#fps{color:#74ffda}select{max-width:200px}
+</style><aside><h2>Arcade Animation Lab</h2>
+<select id="move" aria-label="Movimiento"></select>
+<select id="person" aria-label="Jugador"><option>Costa</option><option>Paz</option><option>Acosta</option><option>Medina</option></select>
+<label>Distancia <input id="distance" type="range" min=".6" max="6.5" step=".1" value="1.8"></label>
+<label>&Aacute;ngulo <input id="angle" type="range" min="-90" max="90" value="0"></label>
+<button id="play">Pausa</button><button id="reset">Inicio</button><button id="prev">-1</button><button id="next">+1</button>
+<label>Velocidad <select id="speed"><option>0.1</option><option selected>0.5</option><option>0.7</option><option>1</option><option>1.5</option></select></label>
+<label><input id="loop" type="checkbox" checked> Repetir <input id="bones" type="checkbox"> Esqueleto</label>
+<button id="side">Lateral</button><button id="front">Frontal</button>
+<label>&Oacute;rbita y zoom con el mouse</label>
+<input id="frame" aria-label="Cuadro" type="range" min="0" max="72" value="0">
+<output id="status">Cargando plantel...</output></aside><aside id="settings"><h2>Ajustes de vuelo</h2><span id="fps"></span><label><input type="checkbox" id="vfx" checked> Efectos</label>
+<select id="effect" aria-label="Efecto individual"><option value="">Efectos del movimiento</option></select>
+<output id="fxInfo"></output>
+<label><input type="checkbox" id="ik" checked> IK</label>
+<label><input type="checkbox" id="feet" checked> Fijar pies</label>
+<label><input type="checkbox" id="warp" checked> Ajustar al aro</label>
+<label><input type="checkbox" id="paths"> Trayectorias</label>
+<label>Salto <input type="range" id="jumpStat" min="1" max="99" value="80"></label><div id="params"></div></aside><script type="module" src="/src/engine/lab.ts"></script></html>

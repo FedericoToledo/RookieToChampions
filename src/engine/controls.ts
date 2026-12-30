@@ -1,4 +1,8 @@
+import {bindings} from './bindings.ts'
 export class Controls {
+    keys=bindings()
+    variant=''
+    private held=new Map<string,string>()
     down = new Set<string>();
     tap = new Set<string>();
     released = false;
@@ -9,11 +13,23 @@ export class Controls {
         this.tap.add(key); this.down.add(key); };
     lift = (key: string) => { if (key === 'j' && this.down.has('j'))
         this.released = true; this.down.delete(key); };
-    keydown = (e: KeyboardEvent) => { if (e.key === ' ')
-        e.preventDefault(); this.press(e.key.toLowerCase()); };
-    keyup = (e: KeyboardEvent) => this.lift(e.key.toLowerCase());
+    keydown = (e: KeyboardEvent) => {
+        if(e.ctrlKey||e.metaKey||e.altKey)return
+        const k=e.key.toLowerCase()
+        const action=k.startsWith('arrow')?k:Object.keys(this.keys).find(a=>this.keys[a]===k)
+        if(!action)return
+        e.preventDefault()
+        if(e.repeat)return
+        this.held.set(e.code||k,action)
+        this.press(action)
+    }
+    keyup = (e: KeyboardEvent) => {
+        const code=e.code||e.key.toLowerCase(),action=this.held.get(code)
+        this.held.delete(code)
+        if(action&&![...this.held.values()].includes(action))this.lift(action)
+    }
     bind() { window.addEventListener('keydown', this.keydown); window.addEventListener('keyup', this.keyup); }
-    clear() { this.down.clear(); this.tap.clear(); this.released = false; this.x = this.z = 0; }
+    clear() { this.variant=""; this.held.clear(); this.down.clear(); this.tap.clear(); this.released = false; this.x = this.z = 0; }
     unbind() { window.removeEventListener('keydown', this.keydown); window.removeEventListener('keyup', this.keyup); }
     poll() {
         const g = navigator.getGamepads?.()[0];

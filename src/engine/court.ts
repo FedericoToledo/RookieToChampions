@@ -74,7 +74,7 @@ function courtTexture(street: boolean, international: boolean,team:string,club:s
         c.fillStyle = 'white';
         c.textAlign = 'center';
         c.font = '1.5px Impact, sans-serif';
-        c.fillText('LDB',0,.37,3.2)
+        c.fillText('RTC',0,.37,3.2)
         c.font='.35px Impact, sans-serif';c.fillStyle=accent;c.fillText(team.toUpperCase(),0,1.03,2.7)
         c.restore();
         const glow = c.createLinearGradient(-7, -7, 7, 7);
@@ -133,13 +133,13 @@ export function court(scene: T.Scene, mode: number, low: boolean, international:
         return mesh;
     }
     const line = (points: T.Vector3[], color: string) => { const l = new T.Line(new T.BufferGeometry().setFromPoints(points), new T.LineBasicMaterial({ color })); scene.add(l); return l; };
-    const rims: T.Group[] = [];
+    const rims: T.Group[] = [],boards:T.Mesh[]=[];
     const padArt=texture(512,768,c=>{
         c.fillStyle='#151c2b';c.fillRect(0,0,512,768)
         c.fillStyle=orange
         c.beginPath();c.moveTo(0,0);c.lineTo(250,0);c.lineTo(20,768);c.lineTo(0,768);c.fill()
         c.fillStyle='#fffe';c.font='italic 130px Impact';c.textAlign='center'
-        c.fillText('LDB',256,389,400)
+        c.fillText('RTC',256,389,400)
         c.font='41px Impact';c.fillText('★   CANCHA   ★',256,465)
         for(let j=1;j<5;j++){c.fillStyle='#0003';c.fillRect(0,153*j,512,5);c.fillStyle='#fff1';c.fillRect(0,153*j+6,512,3)}
     })
@@ -156,7 +156,7 @@ export function court(scene: T.Scene, mode: number, low: boolean, international:
         c.fillText(String(seconds).padStart(2,'0'),128,100);clock.needsUpdate=true
     }
     const leds = new T.MeshBasicMaterial({ color: orange });
-    const panels = ['LEYENDA    ///    BÁSQUET', 'VOLÁ MÁS ALTO', 'LDB   /   2 VS 2', 'BARRIO 23'].map((s, i) => new T.MeshBasicMaterial({ map: label(s, i % 2 ? '#121420' : orange, i % 2 ? '#fff' : '#18191d', 62) }));
+    const panels = ['ROOKIE TO CHAMPION', 'VOLÁ MÁS ALTO', 'RTC   /   2 VS 2', 'BARRIO 23'].map((s, i) => new T.MeshBasicMaterial({ map: label(s, i % 2 ? '#121420' : orange, i % 2 ? '#fff' : '#18191d', 62) }));
     for (const side of [-1, 1]) {
         const x = side * RIM;
         box(side * 15.3, 1.64, 0, .58, 3.28, .7, '#1c1c29');
@@ -170,7 +170,7 @@ export function court(scene: T.Scene, mode: number, low: boolean, international:
         face.position.set(side*13.141,4.67,0);face.rotation.y=-side*Math.PI/2;scene.add(face)
         box(side * 14.28, 3.35, 0, 2.36, .26, .26, '#313643');
         const glass = new T.MeshPhysicalMaterial({ color: '#b3deff', transparent: true, opacity: .29, roughness: .08 });
-        box(side * 13.22, 3.58, 0, .08, 1.59, 2.45, glass);
+        boards.push(box(side * 13.22, 3.58, 0, .08, 1.59, 2.45, glass));
         for (const [w, h, base] of [[1.23, 1.59, 2.78], [.45, .6, 3.05]]) {
             for (const s of [-1, 1]) {
                 box(side * 13.16, base + h / 2, w * s, .07, h, .055, 'white');
@@ -205,5 +205,5 @@ export function court(scene: T.Scene, mode: number, low: boolean, international:
     const ring = new T.Mesh(new T.RingGeometry(.41, .451, 36), new T.MeshBasicMaterial({ color: '#ff6000', side: T.DoubleSide }));
     ring.rotation.x = -pi / 2;
     scene.add(ring);
-    return { rims, markers, ring, crowd,tickClock };
+    return { rims, boards, markers, ring, crowd,tickClock };
 }

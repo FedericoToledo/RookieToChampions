@@ -3,7 +3,7 @@
 import fs from 'node:fs'
 import {chromium} from 'playwright'
 import {MeshoptSimplifier as meshopt} from 'meshoptimizer'
-const base='player/Plantel6/'
+const base='player/Plantel11/'
 const file=fs.readFileSync(base+'Plantel.glb')
 const length=file.readUInt32LE(12)
 const source=JSON.parse(file.subarray(20,20+length))

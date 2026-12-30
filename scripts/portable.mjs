@@ -15,11 +15,21 @@ for(const file of modules){
 }
 let css=files.filter(f=>f.endsWith('.css')).map(f=>fs.readFileSync(dir+f,'utf8')).join('\n')
 const embedded={}
-for(const file of ['portada.png','cartas.png','camiseta.png','marca.svg']){
+for(const file of ['portada.png','cartas.png','cartas-12.png','camiseta.png','marca.svg']){
  const id='--asset-'+file.split('.')[0]
  css=css.replaceAll('url(/'+file+')','var('+id+')')
  embedded[id]=asset(file,file.endsWith('.png')?'image/png':'image/svg+xml')
 }
-for(const name of ['plantel6.glb','plantel6-lite.glb','tribuna.png'])embedded[name]=asset('models/'+name,name.endsWith('.png')?'image/png':'model/gltf-binary')
-const html='<!doctype html><html lang="es-AR"><meta charset="utf-8"><title>Leyenda del Básquet</title><meta name="viewport" content="width=device-width,initial-scale=1"><script>globalThis.ldbModels={};for(const [id,data] of Object.entries('+JSON.stringify(embedded)+')){const [header,body]=data.split(",");const raw=atob(body);const bytes=new Uint8Array(raw.length);for(let n=0;n<raw.length;n++)bytes[n]=raw.charCodeAt(n);const url=URL.createObjectURL(new Blob([bytes],{type:header.slice(5,-7)}));if(!id.startsWith("--"))globalThis.ldbModels[id]=url;else document.documentElement.style.setProperty(id,"url("+url+")")}</script><style>body{margin:0}'+css+'</style><div id="root"></div><script type="importmap">'+JSON.stringify({imports})+'</script><script type="module">import "ldb/'+entry+'"</script></html>'
-fs.writeFileSync('Leyenda del Básquet.html',html)
+for(const name of ['plantel6.glb','plantel6-lite.glb','publico9.png'])embedded[name]=asset('models/'+name,name.endsWith('.png')?'image/png':'model/gltf-binary')
+embedded['balon.webp']=asset('models/balon.webp','image/webp')
+for(const name of ['red','tribuna','ambiente']){
+ const path='audio/'+name+'.mp3'
+ embedded[path]=asset(path,'audio/mpeg')
+}
+const effects=JSON.parse(fs.readFileSync('src/vfx/manifest.json','utf8'))
+for(const {file} of effects.atlases){
+ const path='vfx/'+file.split('/').pop()
+ embedded[path]=asset(path,'image/png')
+}
+const html='<!doctype html><html lang="es-AR"><meta charset="utf-8"><title>Rookie To Champion</title><meta name="viewport" content="width=device-width,initial-scale=1"><script>globalThis.ldbModels={};for(const [id,data] of Object.entries('+JSON.stringify(embedded)+')){const [header,body]=data.split(",");const raw=atob(body);const bytes=new Uint8Array(raw.length);for(let n=0;n<raw.length;n++)bytes[n]=raw.charCodeAt(n);const url=URL.createObjectURL(new Blob([bytes],{type:header.slice(5,-7)}));if(!id.startsWith("--"))globalThis.ldbModels[id]=url;else document.documentElement.style.setProperty(id,"url("+url+")")}</script><style>body{margin:0}'+css+'</style><div id="root"></div><script type="importmap">'+JSON.stringify({imports})+'</script><script type="module">import "ldb/'+entry+'"</script></html>'
+fs.writeFileSync('Rookie To Champion.html',html)

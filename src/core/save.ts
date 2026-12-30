@@ -40,8 +40,11 @@ export function readSave(data: unknown): Career {
             if (c.choices.length !== 3 || !c.choices.every(i => isIndex(i, deck.length)))
                 invalid();
         }
-        if ([2, 16].includes(c.step) && !c.offers.length)
-            invalid();
+        if(c.step===16||c.step===2&&c.season===1){
+            c.step=c.step===16?17:3
+            c.offers=[]
+        }
+        if(c.step===2&&!c.offers.length)invalid();
     }
     return c;
 }
@@ -108,7 +111,7 @@ export async function slots() {
 export function exportSave(c: Career) {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify(c)], { type: 'application/json' }));
-    a.download = 'Leyenda-' + c.profile.last + '-' + c.year + '.json';
+    a.download = 'Rookie-To-Champion-' + c.profile.last + '-' + c.year + '.json';
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }

@@ -1,6 +1,7 @@
 import { createElement, type ReactNode, useEffect, useState } from 'react';
 import { UserRound, ClipboardList, BriefcaseBusiness, Gamepad2, CalendarDays, BookOpen, Trophy, ShoppingBag, Volume2, VolumeX, Settings, ChevronRight, ArrowLeft, X, Download, Upload, Save, Maximize, Minimize, Star, Shirt, Play, SkipForward, Pause, Activity, Users, ChartColumn, Flame, Target, Dumbbell, ArrowRightLeft, Handshake, Clock, Medal, ChevronLeft, History, NotebookPen, Dices, Shield, Zap, Coins, Check, Lock, FolderOpen } from 'lucide';
-import { training, archetypes, type Card, rarity, colors, skills } from '../data/catalog';
+import { type Card, rarity, colors, skills } from '../data/catalog';
+import { deckArt } from './cardArt';
 
 import { sound } from './audio';
 const icons = {
@@ -29,19 +30,20 @@ export function Modal({ title, close, children }: {
     return <div className="veil" onClick={e => { if (e.target === e.currentTarget)
         close(); }}><section role="dialog" aria-label={title} className="modal panel"><header><h2>{title}</h2><button className="square" aria-label="Cerrar" onClick={close}><Icon name="x"/></button></header>{children}</section></div>;
 }
-function Illustration({ card }: {
-    card: Card;
-}) {
-    const index = training.includes(card) ? training.indexOf(card) : [0, 4, 3, 5, 6, 6, 2, 5, 8, 7, 1, 5, 8, 3][archetypes.indexOf(card)];
-    return <div className="illustration" style={{'--crop':[48,45,7,8,20,9,32,53,20][index]+'%'} as React.CSSProperties}><div style={{ backgroundPosition: (index % 3) * 50 + '% ' + Math.floor(index / 3) * 50 + '%' }}/></div>;
+function Illustration({ art }: { art: ReturnType<typeof deckArt>[number] }) {
+    return <div className="illustration" style={{'--crop': art.crop + '%'} as React.CSSProperties}>
+        <div className={art.columns === 4 ? 'art12' : undefined} style={{ backgroundPosition: art.position }}/>
+    </div>;
 }
-export function Cards({ cards, choose }: {
+export function Cards({ cards, variant, choose }: {
     cards: Card[];
+    variant: number;
     choose: (i: number) => void;
 }) {
+    const art = deckArt(cards, variant);
     const [selected, set] = useState(-1);
     useEffect(() => { sound('win'); }, []);
     return <div className="deck">{cards.map((card, i) => <button key={card.name} className={'card ' + (selected < 0 ? '' : selected === i ? 'chosen' : 'fade')} style={{ '--accent': colors[card.level], animationDelay: i * .14 + 's' } as React.CSSProperties} disabled={selected >= 0} onClick={() => { set(i); sound('win'); setTimeout(() => choose(i), document.body.dataset.motion === 'Completa' ? 500 : 0); }}>
- <div className="face"><small>{rarity[card.level]} · {'★'.repeat(card.level + 1)}</small><Illustration card={card}/><h3>{card.name}</h3><p>{card.desc}</p>{card.boost.map(([a, v]) => <strong key={a} className={v < 0 ? 'neg' : 'pos'}>{v > 0 ? '+' : ''}{v} {skills[a]}{v < 0 ? ' por un año' : ''}</strong>)}<span className="choose">Elegir <Icon name="next" size={16}/></span></div></button>)}</div>;
+ <div className="face"><small>{rarity[card.level]} · {'★'.repeat(card.level + 1)}</small><Illustration art={art[i]}/><h3>{card.name}</h3><p>{card.desc}</p>{card.boost.map(([a, v]) => <strong key={a} className={v < 0 ? 'neg' : 'pos'}>{v > 0 ? '+' : ''}{v} {skills[a]}{v < 0 ? ' por un año' : ''}</strong>)}<span className="choose">Elegir <Icon name="next" size={16}/></span></div></button>)}</div>;
 }
 export function Embers() { return <div className="embers">{Array.from({ length: 34 }, (_, i) => <i key={i} style={{ left: (i * 37 % 100) + '%', animationDelay: -(i * 7 % 13) + 's', animationDuration: 8 + i % 7 + 's' }}/>)}</div>; }

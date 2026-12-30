@@ -5,10 +5,12 @@ import { World } from './world';
 import {loadAthlete,names} from './plantel'
 import {setup,takes} from './showcase'
 import { renderer, snapshot, type Frame } from './renderer';
+import {styles,keyName} from './bindings'
+import {handles} from './handling'
 import { Controls } from './controls';
 import { STEP } from './physics';
 import { Icon } from '../ui/common';
-import { sound } from '../ui/audio';
+import { sound,courtAudio } from '../ui/audio';
 import './arena.css';
 type Props = {
     config: MatchConfig;
@@ -19,13 +21,20 @@ type Props = {
 export default function Match({ config, quality, quit, finish }: Props) {
     const canvas = useRef<HTMLDivElement>(null), [w] = useState(() => new World(config)), [input] = useState(() => new Controls());
     const [status, set] = useState('intro'), [, redraw] = useState(0), [count, number] = useState(3), [error, fail] = useState('');
+    const [audio]=useState(courtAudio)
+    useEffect(()=>{
+        audio.active(['playing','count'].includes(status))
+        return ()=>audio.active(false)
+    },[status,audio])
     const state = useRef('intro'), frames = useRef<Frame[]>([]), resume = useRef('playing');
     const m = w.mode,showcase=config.id==='exhibit'
     const take=useRef(0),hold=useRef(false),detail=useRef(new URLSearchParams(location.search).has('detalle')),[loaded,ready]=useState(false),[,bump]=useState(0)
     const [model,asset]=useState<Awaited<ReturnType<typeof loadAthlete>>>()
     useEffect(()=>{let live=true;loadAthlete(quality==='Baja').then(g=>{if(live)asset(g)}).catch(e=>{console.error(e);if(live)fail('No se pudo cargar el modelo de jugador.')});return()=>{live=false}},[quality])
     function display(i:number){hold.current=false;detail.current=new URLSearchParams(location.search).has('detalle');take.current=i;setup(w,i);change('showcase');bump(n=>n+1)}
-    function change(s: string) { input.clear(); state.current = s; set(s); }
+    const [panel,expand]=useState('')
+    const key=(action:string)=>keyName(input.keys[action])
+    function change(s: string) { expand('');input.clear(); state.current = s; set(s); }
     function pause() { if (state.current === 'playing')
         change('paused');
     else if (state.current === 'paused')
@@ -45,7 +54,7 @@ export default function Match({ config, quality, quit, finish }: Props) {
             if (w.elapsed - bounce < .25)
                 return;
             bounce = w.elapsed;
-        } sound(s); };
+        } if(s==="win")audio.score();else sound(s); };
         input.bind();
         function blur() { if (state.current === 'playing')
             change('paused'); input.clear(); }
@@ -60,9 +69,16 @@ export default function Match({ config, quality, quit, finish }: Props) {
             if(state.current==='showcase'){
                 if(hold.current){view.draw(w,delta,false,take.current===1);raf=requestAnimationFrame(loop);return}
                 if(take.current===2||take.current===3){
-                    remaining+=delta*(take.current===3?.44:.8)
-                    while(remaining>=STEP){w.tick(input);remaining-=STEP}
-                    if(w.freeze>0||w.elapsed-wait>3.5){wait=w.elapsed;setup(w,take.current)}
+                    const dunkTake=take.current===3
+                    const stop=Math.min(delta,w.hitStop)
+                    w.hitStop-=stop
+                    remaining+=(delta-stop)*(dunkTake?1:.8)
+                    while(remaining>=STEP/w.playbackRate){
+                        remaining-=STEP/w.playbackRate
+                        w.tick(input)
+                        if(w.hitStop>0)break
+                    }
+                    if((w.freeze>0&&(!dunkTake||w.freeze<.22))||w.elapsed-wait>3.5){wait=w.elapsed;setup(w,take.current)}
                     if(detail.current&&w.air>=(take.current===3?.369:.316)){hold.current=true;bump(n=>n+1)}
                 }else{
                     w.elapsed+=delta;wait=w.elapsed
@@ -75,17 +91,21 @@ export default function Match({ config, quality, quit, finish }: Props) {
             }
             if (state.current === 'count') {
                 wait += delta;
-                number(Math.ceil(2.4 - wait));
-                if (wait >= 2.4) {
+                number(Math.max(0,3-Math.floor(wait/.8)));
+                if (wait >= 3.2) {
                     change('playing');
-                    sound('win');
                 }
             }
             if (state.current === 'playing') {
-                remaining += delta * (w.slow > 0 && document.body.dataset.motion === 'Completa' ? .55 : 1);
-                while (remaining >= STEP && !w.done) {
+                const pause = document.body.dataset.motion === 'Completa' ? Math.min(w.hitStop,delta) : 0;
+                w.hitStop=Math.max(0,w.hitStop-delta);
+                remaining += delta-pause;
+                while (!w.done) {
+                    const cost=STEP/w.playbackRate
+                    if(remaining<cost)break
+                    remaining-=cost
                     w.tick(input);
-                    remaining -= STEP;
+                    if(w.hitStop>0)break
                     if (++rec % 4 === 0) {
                         frames.current.push(snapshot(w));
                         if (frames.current.length > 105)
@@ -94,7 +114,6 @@ export default function Match({ config, quality, quit, finish }: Props) {
                 }
                 if (w.done) {
                     frames.current.push(snapshot(w));
-                    sound('win');
                     finish(w.result());
                     change('end');
                 }
@@ -122,7 +141,7 @@ export default function Match({ config, quality, quit, finish }: Props) {
         raf = requestAnimationFrame(loop);
         return () => { cancelAnimationFrame(raf); window.removeEventListener('blur', blur); input.unbind(); view.dispose(); };
     }, [input, quality, w,model]);
-    function touch(key: string, label: string) { return <button className={'key-' + key.trim()} onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); input.press(key); }} onLostPointerCapture={() => input.lift(key)} onPointerUp={() => input.lift(key)}>{label}</button>; }
+    function touch(key: string, label: string) { return <button className={'key-' + (key.trim()||'jump')} onPointerCancel={()=>input.lift(key)} onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); input.press(key); }} onLostPointerCapture={() => input.lift(key)} onPointerUp={() => input.lift(key)}>{label}</button>; }
     const stick = (e: PointerEvent<HTMLDivElement>) => {
         if (!e.currentTarget.hasPointerCapture(e.pointerId))
             return;
@@ -152,13 +171,22 @@ export default function Match({ config, quality, quit, finish }: Props) {
  </div>)}
  {w.ttl>0&&<div className="flashCall" key={w.text}>{w.text}</div>}
  {!showcase&&<div className="touch"><div className="stick" onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); stick(e); }} onPointerMove={stick} onLostPointerCapture={() => { input.x = 0; input.z = 0; }}><i style={{ translate: input.x * 33 + 'px ' + input.z * 33 + 'px' }}/></div>
- <div>{touch('shift', 'Turbo')}{touch('l', 'Giro')}{touch(defending ? 'e' : 'k', defending ? 'Robo' : 'Pase')}{touch(defending || m === 6 ? ' ' : 'j', defending || m === 6 ? 'Saltá' : 'Tiro')}</div></div>}</>}
- {status === 'count' && <div className="call">{count || '¡Vamos!'}</div>}
+ <div className="padActions">
+ {[0,3,7,10].includes(m)&&<>
+ <button aria-expanded={panel==='moves'} onClick={()=>expand(panel==='moves'?'':'moves')}>Fintas</button>
+ <button aria-expanded={panel==='style'} className={input.variant?'chosen':''} onClick={()=>expand(panel==='style'?'':'style')}>{input.variant?'Var. '+input.variant.toUpperCase():'Variar'}</button></>}
+ {touch('shift','Turbo')}{touch('l',m===2?'Truco':'Giro')}{touch('e','Robo')}{touch(' ','Saltá')}{touch('k','Pase')}{touch('j','Tiro')}
+ {panel&&<section className="padMenu">
+ {panel==='moves'?handles.map(h=><button key={h.key} onClick={()=>{input.press(h.key);input.lift(h.key);expand('')}}>{h.name}</button>):
+ <><button onClick={()=>{input.variant='';expand('')}}>Normal</button>{styles.map(([k,pass,shot])=><button key={k} onClick={()=>{input.variant=k;expand('')}}>{k.toUpperCase()} · {pass}<br/>{shot}</button>)}</>}
+ </section>}
+ </div></div>}</>}
+ {status === 'count' && <div key={count} className={'call tipoff'+(count===0?' blast':'')}><b>{count}</b>{Array.from({length:18},(_,i)=><i key={i} style={{rotate:i*20+'deg'}}/>)}</div>}
  {status === 'replay' && <button className="call" onClick={() => change(resume.current)}>Repetición · Saltar</button>}
  {(status === 'intro' || paused || end) && <div className="cover"><section className="panel">
  <small>{config.team} &nbsp; VS &nbsp; {config.foe}</small>
  <h1>{paused ? 'Pausa' : end ? (m && ![3, 7, 10].includes(m) ? 'Fin del desafío' : won ? '¡Ganaste!' : 'Esta vez no se dio') : modes[m]}</h1>
- {error ? <p>{error}</p> : end ? <><h2>{[1, 2, 4, 5, 6, 8, 9].includes(m) ? w.points + ' PTS' : w.score.join(' – ')}</h2><p>{w.points} {w.points === 1 ? 'punto' : 'puntos'} de desafío · +{Math.min(100, w.points * 3)} fichas</p><p>{w.stats[1]} PTS · {w.stats[2]} REB · {w.stats[3]} AST · {w.stats[4]} ROB · {w.stats[5]} TAP</p></> : <><p>{hints[m]}</p><p className="mobileHelp">Usá el joystick y mantené Tiro hasta llegar al verde. Al defender aparecen Robo y Saltá. Girá el teléfono para ver más cancha.</p><p className="keyboardHelp">Movete con WASD o las flechas. Mantené J y soltá en verde. Cerca del aro, la volcás.</p><p className="keyboardHelp">K pase · L amague · Shift turbo · Espacio salto · E robo · Esc pausa</p></>}
+ {error ? <p>{error}</p> : end ? <><h2>{[1, 2, 4, 5, 6, 8, 9].includes(m) ? w.points + ' PTS' : w.score.join(' – ')}</h2><p>{w.points} {w.points === 1 ? 'punto' : 'puntos'} de desafío · +{Math.min(100, w.points * 3)} fichas</p><p>{w.stats[1]} PTS · {w.stats[2]} REB · {w.stats[3]} AST · {w.stats[4]} ROB · {w.stats[5]} TAP</p></> : <><p>{hints[m]}</p><p className="mobileHelp">Usá el joystick y mantené Tiro hasta llegar al verde. Usá Fintas para los movimientos y Variar para elegir el próximo pase o tiro. Mantené Turbo para combinarlo con otras acciones. Girá el teléfono para ver más cancha.</p><p className="keyboardHelp">Movete con {['w','a','s','d'].map(key).join(' ')} o las flechas. Mantené {key('j')} y soltá en verde. Cerca del aro, la volcás.</p><p className="keyboardHelp">{key('k')} pase · {key('l')} amague · {key('shift')} turbo · {key(' ')} salto · {key('e')} robo · {key('escape')} pausa</p></>}
  <div className="actions">{!error && <button disabled={!loaded} className="primary" onClick={() => end ? quit() : change(paused || document.body.dataset.motion === 'Instantánea' ? 'playing' : 'count')}>{end ? 'Continuar' : paused ? 'Reanudar' : 'A la cancha'}<Icon name="play"/></button>}
  {(end || paused) && frames.current.length > 1 && <button onClick={() => { resume.current = status; change('replay'); }}>Repetición</button>}
  {!end && <button onClick={quit}>Volver</button>}</div>

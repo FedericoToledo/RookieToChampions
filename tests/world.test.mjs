@@ -51,6 +51,7 @@ test('volcada con balón retenido, liberación, cruce, estiramiento de red y ate
  w.me.x=11;w.me.z=.5;w.hot=3
  w.shoot(w.me,0)
  assert.ok(w.dunk)
+ assert.equal(w.playbackRate,.7)
  for(let n=0;n<47;n++){
   w.tick(input)
   assert.ok(Math.abs(w.b.x-w.me.x)<.45)
@@ -62,14 +63,25 @@ test('volcada con balón retenido, liberación, cruce, estiramiento de red y ate
  assert.ok(w.net>0&&w.flash>0)
  for(let n=0;n<55;n++)w.tick(input)
  assert.equal(w.me.y,0)
+ assert.equal(w.playbackRate,1)
  assert.ok(w.b.y<HEIGHT)
  assert.equal(w.score[0],2)
+})
+
+test('mantener turbo quieto recupera energia y correr la consume',()=>{
+ const w=world(), p=w.players[0]
+ p.energy=50
+ w.run(p,0,0,true)
+ assert.ok(p.energy>50)
+ w.run(p,1,0,true)
+ assert.ok(p.energy<50)
 })
 
 test('saque de fondo inicial y después de convertir ambos equipos',()=>{
  for(const mode of [0,10]){
   const w=world(mode), keys=new Controls()
-  for(const receiver of [0,2,0]){
+  const first=w.owner-1
+  for(const receiver of [first,2-first,first]){
    assert.equal(w.owner,receiver+1)
    assert.ok(w.current.x*(receiver?1:-1)>14)
    const time=w.time
@@ -87,4 +99,131 @@ test('saque de fondo inicial y después de convertir ambos equipos',()=>{
    for(let n=0;n<2/STEP && w.freeze>0;n++)w.tick(keys)
   }
  }
+})
+import {cueAge,Effects} from '../src/vfx/events.ts'
+test('el turbo se rebobina al frenar, sin destellos al trotar ni defender',()=>{
+ const w=world()
+ w.reset(0)
+ const p=w.me
+ p.vx=8
+ w.run(p,1,0)
+ w.players[2].vx=9
+ w.run(w.players[2],1,0,true)
+ assert.equal(w.fx.cues.length,0)
+ p.vx=9;w.run(p,1,0,true)
+ const original=w.fx.cues[0]
+ w.fx.tick(.2);w.run(p,0,0)
+ assert.equal(original.reverse,undefined)
+ assert.ok(Math.abs(cueAge(w.fx.cues[0],.3)-.1)<1e-6)
+ w.fx.tick(.41)
+ assert.equal(w.fx.cues.length,0)
+})
+test('solo los pases muy largos disparan efectos',()=>{
+ for(const length of [4,10,11]){
+  const w=world();w.reset(0)
+  Object.assign(w.players[1],{x:w.me.x+length,z:w.me.z})
+  w.pass(w.me);w.air=.1
+  w.releasePass(w.me,w.players[1])
+  assert.equal(w.fx.cues.length,Number(length>10))
+ }
+})
+test('los efectos del aro varían y una volcada fallida invierte el efecto activo',()=>{
+ const fx=new Effects()
+ const picks=Array.from({length:12},(_,i)=>fx.variant('rim',['a','b','c'],i%2))
+ assert.ok(picks.slice(1).every((x,i)=>x!==picks[i]))
+ const w=world(2)
+ w.shot=0;w.dunk=true
+ w.fx.emit('chispas',0,1,0,1,0,.1,10)
+ w.fx.tick(.15);w.resolve(false)
+ assert.equal(w.fx.cues[0].reverse,.15)
+})
+test('aceleración de despegue, pausa en el ápice, remate y recuperación',()=>{
+ const w=world(2),k=new Controls()
+ w.me.x=11;w.me.z=0;w.shoot(w.me,0)
+ const rates=[]
+ for(let i=0;i<55;i++){rates.push(w.playbackRate);w.tick(k)}
+ assert.ok(rates[13]>rates[0]&&rates[31]<rates[13]&&rates[47]>rates[13])
+ assert.equal(w.hitStop,.001)
+ assert.equal(w.playbackRate,1)
+})
+test('sorteo inicial equilibrado y reproducible con saque desde ambos fondos',()=>{
+ for(const mode of [0,3,10]){
+  const cfg=world(mode).cfg
+  let away=0
+  for(let seed=0;seed<128;seed++){
+   const w=new World({...cfg,seed})
+   assert.equal(w.owner,new World({...cfg,seed}).owner)
+   away+=w.current.team
+   if(mode!==3)assert.ok(Math.abs(w.current.x)>14)
+  }
+  assert.ok(away>48&&away<80,String(away))
+ }
+})
+test('tras un rebote largo la IA persigue la pelota sin congelar ni reiniciar',()=>{
+ for(const mode of [0,3,10])for(const shooter of [0,2]){
+  const w=world(mode),k=new Controls()
+  w.reset(shooter)
+  w.owner=-1;w.shot=shooter;w.air=.8
+  const side=shooter?-1:1
+  Object.assign(w.b,{x:side*12.45,z:.3,y:HEIGHT+.01,vx:0,vy:-5,vz:0})
+  w.tick(k)
+  assert.equal(w.b.contact,1)
+  assert.ok(w.pursuing)
+  const rival=w.players.find(p=>p.i===2)
+  w.tick(k)
+  assert.ok(rival.tz>.3)
+  for(let n=0;n<7/STEP&&w.owner<0;n++){
+   w.tick(k)
+   assert.equal(w.freeze,0)
+  }
+  assert.ok(w.owner>0)
+  assert.equal(w.pursuing,false)
+  assert.deepEqual(w.score,[0,0])
+ }
+})
+test('pase perdido a la esquina sigue vivo después de cuatro segundos',()=>{
+ const w=world(0),k=new Controls()
+ w.reset(0)
+ w.pass(w.me)
+ w.air=1.11
+ for(const p of w.players)Object.assign(p,{x:-12,z:-5})
+ Object.assign(w.b,{x:13.8,z:7.3,y:.15,vx:0,vy:0,vz:0})
+ w.tick(k)
+ assert.equal(w.passing,-1)
+ assert.ok(w.pursuing)
+ w.air=4.1
+ const time=w.time
+ for(let n=0;n<7/STEP&&w.owner<0;n++){
+  w.tick(k)
+  assert.equal(w.freeze,0)
+  assert.equal(w.inbound,0)
+ }
+ assert.ok(w.time<time)
+ assert.ok(w.owner>0)
+ assert.equal(w.stats[2],0)
+})
+
+test('contacto durante la volcada libera el balon y lo aleja del defensor',()=>{
+ const w=world()
+ w.reset(0)
+ Object.assign(w.me,{x:11,z:0})
+ w.shoot(w.me,0)
+ assert.ok(w.dunk)
+ const defender=w.players[2]
+ Object.assign(defender,{x:w.b.x+.18,z:w.b.z,y:w.b.y-1.3})
+ w.loose()
+ assert.equal(w.shot,-1)
+ assert.equal(w.dunk,false)
+ assert.ok(w.b.vx<0)
+ assert.equal(w.b.drive,0)
+ assert.ok(w.fx.cues.some(c=>c.id==='tapon'))
+})
+test('turbo enciende fuego al arrancar y en cada paso',()=>{
+ const w=world()
+ w.reset(0)
+ for(let i=0;i<55;i++){
+  w.fx.tick(i*STEP)
+  w.run(w.me,1,0,true)
+ }
+ assert.ok(w.fx.cues.filter(c=>c.id==='fuego_intenso').length>=2)
 })

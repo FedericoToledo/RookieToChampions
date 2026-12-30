@@ -24,18 +24,18 @@ export default function Quick({c,kind,done,practice=false,resolve}:{c:Career;kin
  if(elapsed>=duration)finish(false,'Sonó la bocina.');else id=requestAnimationFrame(animate)}
  id=requestAnimationFrame(animate);return()=>cancelAnimationFrame(id)
  },[])
- const comp=practice?'Práctica libre':c.ending?'Homenaje':c.step===3?'Debut de temporada':c.step===8?'Clásico':d.playIn?'Repechaje':c.step===11?'Semifinal':c.step===12?'Final de liga':c.step===13?'Final internacional':stages[c.step]
+ const comp=c.id==='tryout'?'Prueba de ingreso':practice?'Práctica libre':c.ending?'Homenaje':c.step===3?'Debut de temporada':c.step===8?'Clásico':d.playIn?'Repechaje':c.step===11?'Semifinal':c.step===12?'Final de liga':c.step===13?'Final internacional':stages[c.step]
  const match=d.sport&&!practice,pts=[0,8].includes(kind)?3:2
  const context=match?d.importance===3?'Se juega el título. Perdés por uno y la última es tuya.':d.playIn?'Perdés por uno. Si no lo das vuelta te quedás afuera.':'Perdés por uno. Esta posesión decide el partido.':c.step===14?'La tribuna elige la jugada del año.':'El cuerpo técnico sigue cada movimiento.'
  return <section className={'rapid'+(match&&d.importance===3?' qfinal':'')} data-game={kind}>
  <header><small>{comp}</small><b>{((duration-Math.min(duration,t))/1000).toFixed(1)} s</b></header>
  <h2>{games2d[kind]}</h2>
- <div className="miniScore"><span>{d.home}</span><b>{match?d.base+(out?.won?pts:0):out?.won?1:0}</b><i>VS</i><b>{match?d.base+1:out&&!out.won?1:0}</b><span>{d.away}</span></div>
+ <div className="miniScore"><span>{c.id==='tryout'?c.profile.first:d.home}</span><b>{match?d.base+(out?.won?pts:0):out?.won?1:0}</b><i>VS</i><b>{match?d.base+1:out&&!out.won?1:0}</b><span>{c.id==='tryout'?'Rival':d.away}</span></div>
  <div className="qtime"><i style={{width:Math.max(0,100-t/duration)+'%'}}/></div>
  <p>{context} <strong>{help[kind]}</strong></p>
  <div className={'qplay '+(out?out.won?'success':'miss':'')} ref={el=>{if(el)el.inert=!!out}}><Game s={d.seed} t={t} k={k} level={level} finish={finish}/></div>
  <footer><small>{skills[skillFor[kind]]} · {skill}</small><span>Nivel {level+1}</span></footer>
- {out&&<div className={'qresult '+(out.won?'success':'miss')}><h2>{out.won?(kind===18?'★ ¡Premio del público!':kind===19?'¡Campeones!':out.msg.includes('Perfecto')?'¡Tiro perfecto!':'¡Bien ahí!'):'Esta vez no'}</h2><b>{out.msg}</b><p>{practice?'Práctica sin impacto en la carrera.':(out.won?'+20 XP · Forma +3':'+4 XP · Forma −1')+(match?(out.won?' · Victoria':' · Derrota'):c.step===6?' · '+skills[skillFor[kind]]+' +'+(out.won?5:1):'')+(out.won&&kind===15?' · Química +5 · Liderazgo y confianza +1':'')+(out.won&&kind===18&&c.step===14?' · Legado +12':'')}</p>
+ {out&&<div className={'qresult '+(out.won?'success':'miss')}><h2>{out.won?(kind===18?'★ ¡Premio del público!':kind===19?'¡Campeones!':out.msg.includes('Perfecto')?'¡Tiro perfecto!':'¡Bien ahí!'):'Esta vez no'}</h2><b>{out.msg}</b><p>{c.id==='tryout'?(out.won?'+15 puntos de ingreso':'0 puntos de ingreso'):practice?'Práctica sin impacto en la carrera.':(out.won?'+20 XP · Forma +3':'+4 XP · Forma −1')+(match?(out.won?' · Victoria':' · Derrota'):c.step===6?' · '+skills[skillFor[kind]]+' +'+(out.won?5:1):'')+(out.won&&kind===15?' · Química +5 · Liderazgo y confianza +1':'')+(out.won&&kind===18&&c.step===14?' · Legado +12':'')}</p>
  <button className="primary" onClick={()=>done({id:d.token,kind,won:out.won})}>Continuar</button></div>}
  </section>
 }

@@ -17,10 +17,10 @@ export function validFlow(f:Flow){
  for(const x of f.history){
   if(!x||!Number.isInteger(x.season)||x.season<1||!Number.isInteger(x.step)||x.step< -1||x.step>17||typeof x.won!=='boolean'||!Number.isInteger(x.game))return false
   if(x.format==='2D'){
-   if(x.game<0||x.game>=20||++count>7)return false
-   last=x.game
+   if(x.game<0||x.game>=20)return false
+   count++;last=x.game
   }else if(x.format==='3D'){
-   if(count<6||![0,1,2].includes(x.game)||x.game!==0&&count!==7)return false
+   if(![0,1,2].includes(x.game))return false
    count=0;cycle++
   }else return false
  }
@@ -32,10 +32,12 @@ export class GameFlowDirector {
  const final=!c.ending&&(c.step===12&&c.qualified||c.step===13&&c.called)
  const playIn=c.step===10&&!c.qualified&&c.rank===Math.min(8,Math.ceil(teams.filter(x=>x.l===teams[c.profile.team].l).length/2))+1
  const sport=playIn||c.ending||final||[3,8].includes(c.step)||c.step===11&&c.qualified
- const eligible=active&&!c.injury&&(final||c.ending)
+ const season=f.history.filter(x=>x.season===c.season&&x.format==='3D')
+ const trained=season.some(x=>x.game!==0),played=season.some(x=>x.game===0)
+ const eligible=active&&!c.injury&&!c.ending&&c.step===8&&!played
  const available=active&&(!c.injury||c.step===14)&&(sport||[4,6,9,10,14].includes(c.step))
- const special=eligible&&count>=f.requiredMiniGames
- const clinic=active&&!c.injury&&!c.ending&&!final&&count===7&&c.step>=0&&!(c.step===11&&c.qualified)
+ const special=eligible
+ const clinic=active&&!c.injury&&!c.ending&&c.step===6&&!trained
  const recent=f.history.filter(x=>x.format==='2D').slice(-6).map(x=>x.game)
  const pool=c.step===14&&!c.ending?[18]:Array.from({length:20},(_,i)=>i).filter(i=>i<18&&!(sport&&[15,16].includes(i))||i===19&&[6,10,11].includes(c.step)&&!c.ending)
  const choices=pool.filter(i=>!recent.includes(i))
@@ -48,7 +50,7 @@ export class GameFlowDirector {
  const kind=group[seed%group.length]
  const base=75+c.seed%23
  return {season:c.season,step:c.step,importance:final?3:sport?2:1,available,eligible,sport,special,clinic,playIn,
- canPlay2D:available&&!special&&count<7,kind,seed,base,home:c.step===13&&!c.ending?c.profile.country:teams[c.profile.team].name,
+ trained,played,canPlay2D:available&&!special&&!clinic,kind,seed,base,home:c.step===13&&!c.ending?c.profile.country:teams[c.profile.team].name,
  away:opponent(c),token:matchId(c)}
  }
  static accept3D(c:Career,r:MatchResult){

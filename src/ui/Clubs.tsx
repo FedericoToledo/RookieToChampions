@@ -5,18 +5,18 @@ import {codes} from '../data/catalog'
 import {Wardrobe,Crest} from './Uniform'
 import {badgeState,switchBadges,useBadges} from './badges'
 
-export function ClubPicker({id,select}:{id:number,select:(id:number)=>void}){
+export function ClubPicker({id,select,options=leagueIds}:{id:number,select:(id:number)=>void,options?:number[][]}){
  const l=teams[id].l
  const [q,search]=useState('')
  const normal=(v:string)=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
- const pool=leagueIds[l].filter(i=>normal(teams[i].name+' '+teams[i].code).includes(normal(q.trim())))
+ const pool=options[l].filter(i=>normal(teams[i].name+' '+teams[i].code).includes(normal(q.trim())))
  return <div className="fields clubPicker">
- <label>Liga<select value={l} onChange={e=>{search('');select(leagueIds[+e.target.value][0])}}>{leagues.map(([country,name],i)=><option key={i} value={i}>{country} · {name}</option>)}</select></label>
+ <label>Liga<select value={l} onChange={e=>{search('');select(options[+e.target.value][0])}}>{leagues.map(([country,name],i)=>options[i].length>0&&<option key={i} value={i}>{country} · {name}</option>)}</select></label>
  <label>Equipo<select value={id} onChange={e=>select(+e.target.value)}>{(pool.includes(id)?pool:[id,...pool]).map(i=><option key={i} value={i}>{teams[i].name}</option>)}</select></label>
  {l===3&&<label className="searchCollege">Buscar universidad · {pool.length} resultados<input type="search" value={q} onChange={e=>{
  const term=e.target.value
  search(term)
- const i=leagueIds[l].find(i=>normal(teams[i].name).includes(normal(term.trim())))
+ const i=options[l].find(i=>normal(teams[i].name).includes(normal(term.trim())))
  if(i!==undefined)select(i)
  }} placeholder="Escribí el nombre de la universidad"/></label>}
  </div>

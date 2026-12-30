@@ -231,6 +231,7 @@ export function advance(state: Career, { choice = 0, result, attempt, bonus = 0,
         return c;
     }
     if (action === 'transfer') {
+        if(c.season===1)return state
         c.transfer = true;
         if ([2, 16].includes(c.step))
             c.offers = marketOffers(c);
@@ -277,7 +278,7 @@ export function advance(state: Career, { choice = 0, result, attempt, bonus = 0,
         Flow.record(c,result.mode,result.mode?result.points>0:result.score[0]>result.score[1],'3D')
         if(result.mode){
             const idx=result.mode===1?2:5,n=clamp(Math.floor(result.points/(result.mode===1?5:28)),0,5)
-            boost(c,idx,n);news(c,'Campus extraordinario · '+skills[idx]+' +'+n);return c
+            boost(c,idx,n);news(c,'Entrenamiento 3D · '+skills[idx]+' +'+n);return c
         }
     }
     if(attempt){
@@ -313,8 +314,8 @@ export function advance(state: Career, { choice = 0, result, attempt, bonus = 0,
                 c.archetype = id;
                 c.potential = clamp(79 + Math.floor(random(c) * 9) + card.level * 2, 80, 99);
             }
-            else
-                c.offers = marketOffers(c);
+            else if(c.season===1)c.step=3;
+            else c.offers = marketOffers(c);
             news(c, card.name + ' · ' + card.boost.map(([i, v]) => skills[i] + ' ' + (v > 0 ? '+' : '') + v).join(' · '));
             break;
         }
@@ -434,8 +435,8 @@ export function advance(state: Career, { choice = 0, result, attempt, bonus = 0,
                 c.step = 17;
                 break;
             }
-            c.contract.years--;
-            c.offers = marketOffers(c);
+            c.contract.years=Math.max(0,c.contract.years-1);
+            c.step=17;
             break;
         case 17:
             newYear(c);

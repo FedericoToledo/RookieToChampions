@@ -9,7 +9,7 @@ try{
  p.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,160))})
  p.on('request',r=>{if(r.url().startsWith('http'))errors.push(r.url().slice(0,100))})
  p.setDefaultTimeout(30000)
- await p.goto(pathToFileURL('Leyenda del Básquet.html').href)
+ await p.goto(pathToFileURL('Rookie To Champion.html').href)
  await p.waitForTimeout(1200)
  await p.screenshot({path:'checks/portable.jpg',quality:82})
  assert.ok((await p.locator('.keyart').evaluate(el=>getComputedStyle(el).backgroundImage)).includes('blob:'))

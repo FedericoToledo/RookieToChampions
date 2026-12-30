@@ -111,7 +111,7 @@ export function renderer(container: HTMLElement, w: World, quality: string,templ
         pin.set(p.x,p.y+w.cfg.profile.height/100+.18,p.z).project(cam)
         mark.style.left=(pin.x+1)*50+'%';mark.style.top=(1-pin.y)*50+'%'
         mark.style.display=f.slow>0||f.flash>0?'none':'block'
-        mark.textContent=f.owner===0?'▼  VOS  •':'▼  VOS'
+        mark.textContent='▼'
         meter.style.left=mark.style.left;meter.style.top=mark.style.top
         meter.style.display=f.charge>0?'block':'none'
         meter.style.setProperty('--progress',Math.min(98,f.charge*92)+'%')

@@ -6,11 +6,11 @@ export const styles=[
 ]
 export const actions=[
  ['w','Arriba'],['s','Abajo'],['a','Izquierda'],['d','Derecha'],
- ['j','Tiro / volcada'],['k','Pase / pedir'],['l','Cruce / truco'],['shift','Turbo'],
+ ['j','Tiro / volcada'],['k','Pase / pedir'],['l','Cruce / truco'],['shift','Correr / doble toque turbo'],['mark','Marcar'],
  [' ','Salto / tapón'],['e','Robo'],['escape','Pausa'],
  ...handles.map(h=>[h.key,h.name]),...styles.map(([key,pass,shot])=>[key,pass+' / '+shot])
 ]
-export const defaults=()=>Object.fromEntries(actions.map(([key])=>[key,key])) as Record<string,string>
+export const defaults=()=>Object.fromEntries(actions.map(([key])=>[key,key==='mark'?'m':key])) as Record<string,string>
 export function bindings(){
  const base=defaults()
  try{

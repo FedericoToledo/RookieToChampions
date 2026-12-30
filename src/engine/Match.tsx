@@ -5,8 +5,8 @@ import { World } from './world';
 import {loadAthlete,names} from './plantel'
 import {setup,takes} from './showcase'
 import { renderer, snapshot, type Frame } from './renderer';
-import {styles,keyName} from './bindings'
-import {handles} from './handling'
+import {keyName} from './bindings'
+
 import { Controls } from './controls';
 import { STEP } from './physics';
 import { Icon } from '../ui/common';
@@ -32,9 +32,21 @@ export default function Match({ config, quality, quit, finish }: Props) {
     const [model,asset]=useState<Awaited<ReturnType<typeof loadAthlete>>>()
     useEffect(()=>{let live=true;loadAthlete(quality==='Baja').then(g=>{if(live)asset(g)}).catch(e=>{console.error(e);if(live)fail('No se pudo cargar el modelo de jugador.')});return()=>{live=false}},[quality])
     function display(i:number){hold.current=false;detail.current=new URLSearchParams(location.search).has('detalle');take.current=i;setup(w,i);change('showcase');bump(n=>n+1)}
-    const [panel,expand]=useState('')
+    const pressed=useRef(new Map<number,string>())
+    const [full,setFull]=useState(!!document.fullscreenElement)
+    useEffect(()=>{
+        const sync=()=>setFull(!!document.fullscreenElement)
+        document.addEventListener('fullscreenchange',sync)
+        return ()=>document.removeEventListener('fullscreenchange',sync)
+    },[])
+    async function fullscreen(){
+        try{
+            if(document.fullscreenElement)await document.exitFullscreen()
+            else await document.documentElement.requestFullscreen()
+        }catch{w.msg('Pantalla completa no disponible en este navegador')}
+    }
     const key=(action:string)=>keyName(input.keys[action])
-    function change(s: string) { expand('');input.clear(); state.current = s; set(s); }
+    function change(s: string) { pressed.current.clear();input.clear(); state.current = s; set(s); }
     function pause() { if (state.current === 'playing')
         change('paused');
     else if (state.current === 'paused')
@@ -141,7 +153,18 @@ export default function Match({ config, quality, quit, finish }: Props) {
         raf = requestAnimationFrame(loop);
         return () => { cancelAnimationFrame(raf); window.removeEventListener('blur', blur); input.unbind(); view.dispose(); };
     }, [input, quality, w,model]);
-    function touch(key: string, label: string) { return <button className={'key-' + (key.trim()||'jump')} onPointerCancel={()=>input.lift(key)} onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); input.press(key); }} onLostPointerCapture={() => input.lift(key)} onPointerUp={() => input.lift(key)}>{label}</button>; }
+    function release(e:PointerEvent<HTMLButtonElement>){
+        const action=pressed.current.get(e.pointerId)
+        pressed.current.delete(e.pointerId)
+        if(action&&![...pressed.current.values()].includes(action))input.lift(action)
+    }
+    function touch(action:string,label:string){
+        return <button className={'key-'+(action.trim()||'jump')} onPointerDown={e=>{
+            e.currentTarget.setPointerCapture(e.pointerId)
+            pressed.current.set(e.pointerId,action)
+            input.press(action)
+        }} onPointerCancel={release} onPointerUp={release} onLostPointerCapture={release}>{label}</button>
+    }
     const stick = (e: PointerEvent<HTMLDivElement>) => {
         if (!e.currentTarget.hasPointerCapture(e.pointerId))
             return;
@@ -150,6 +173,7 @@ export default function Match({ config, quality, quit, finish }: Props) {
         input.z = z / len;
     };
     const won = w.score[0] > w.score[1], ongoing = status === 'playing'||status==='showcase', end = status === 'end', paused = status === 'paused', defending = w.owner >= 2;
+    const offense=![6,8].includes(m)&&(w.owner===0||w.owner===1||[1,2,4,5,9].includes(m))
     return <div className="arena">
  <div ref={canvas} className="webgl"/>
  {showcase&&loaded&&<div className="takes">{takes.map((name,i)=><button key={i} className={take.current===i?'active':''} onClick={()=>display(i)}>{name}</button>)}<button onClick={()=>{detail.current=false;hold.current=!hold.current;bump(n=>n+1)}}>{hold.current?'Seguir':'Congelar'}</button><button onClick={quit}>Menú</button></div>}
@@ -162,6 +186,11 @@ export default function Match({ config, quality, quit, finish }: Props) {
  <div className="ribbon">{m?modes[m]+' · '+w.points+' PTS '+(m===1?w.attempts+'/25':m===2?w.attempts+'/3':m===4?w.attempts+'/5':m===5?w.index+'/5':''):'2 VS 2  /  '+(w.owner<0?'EN JUEGO':(defending?'DEFENDÉ':'ATACÁ →')+'  ·  '+Math.ceil(12-w.possession)+' s')}</div>
  </header>
  {ongoing && <>
+ {!showcase&&<button className="gameFull square" aria-label={full?'Salir de pantalla completa':'Pantalla completa'} onClick={fullscreen}><Icon name={full?'min':'max'}/></button>}
+ {!showcase&&<div className="aimHud">
+ <label>Estamina <b>{Math.round(w.me.energy)}%</b></label><progress max="100" value={w.me.energy}/>
+ <label>Precisión <b>{w.precision}%</b></label><progress max="100" value={w.precision}/>
+ </div>}
  {!showcase&&<button className="stop square" aria-label="Pausa" onClick={pause}><Icon name="pause"/></button>}
  {[0,1].map(side=><div key={side} className={'rosterHUD squad'+side}>
  {w.players.filter(a=>a.team===side).map(a=><div key={a.i} className={a.i===0&&w.hot?'onfire':''}>
@@ -172,21 +201,17 @@ export default function Match({ config, quality, quit, finish }: Props) {
  {w.ttl>0&&<div className="flashCall" key={w.text}>{w.text}</div>}
  {!showcase&&<div className="touch"><div className="stick" onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); stick(e); }} onPointerMove={stick} onLostPointerCapture={() => { input.x = 0; input.z = 0; }}><i style={{ translate: input.x * 33 + 'px ' + input.z * 33 + 'px' }}/></div>
  <div className="padActions">
- {[0,3,7,10].includes(m)&&<>
- <button aria-expanded={panel==='moves'} onClick={()=>expand(panel==='moves'?'':'moves')}>Fintas</button>
- <button aria-expanded={panel==='style'} className={input.variant?'chosen':''} onClick={()=>expand(panel==='style'?'':'style')}>{input.variant?'Var. '+input.variant.toUpperCase():'Variar'}</button></>}
- {touch('shift','Turbo')}{touch('l',m===2?'Truco':'Giro')}{touch('e','Robo')}{touch(' ','Saltá')}{touch('k','Pase')}{touch('j','Tiro')}
- {panel&&<section className="padMenu">
- {panel==='moves'?handles.map(h=><button key={h.key} onClick={()=>{input.press(h.key);input.lift(h.key);expand('')}}>{h.name}</button>):
- <><button onClick={()=>{input.variant='';expand('')}}>Normal</button>{styles.map(([k,pass,shot])=><button key={k} onClick={()=>{input.variant=k;expand('')}}>{k.toUpperCase()} · {pass}<br/>{shot}</button>)}</>}
- </section>}
+ {touch('shift',input.turbo?'Turbo':'Correr')}
+ {m===2?touch('l','Truco'):touch(offense?'k':'mark',offense?'Pase':'Marcar')}
+ {touch(' ',offense?'Saltar':'Tapar')}
+ {touch(offense?'j':'e',offense?'Lanzar':'Quitar')}
  </div></div>}</>}
  {status === 'count' && <div key={count} className={'call tipoff'+(count===0?' blast':'')}><b>{count}</b>{Array.from({length:18},(_,i)=><i key={i} style={{rotate:i*20+'deg'}}/>)}</div>}
  {status === 'replay' && <button className="call" onClick={() => change(resume.current)}>Repetición · Saltar</button>}
  {(status === 'intro' || paused || end) && <div className="cover"><section className="panel">
  <small>{config.team} &nbsp; VS &nbsp; {config.foe}</small>
  <h1>{paused ? 'Pausa' : end ? (m && ![3, 7, 10].includes(m) ? 'Fin del desafío' : won ? '¡Ganaste!' : 'Esta vez no se dio') : modes[m]}</h1>
- {error ? <p>{error}</p> : end ? <><h2>{[1, 2, 4, 5, 6, 8, 9].includes(m) ? w.points + ' PTS' : w.score.join(' – ')}</h2><p>{w.points} {w.points === 1 ? 'punto' : 'puntos'} de desafío · +{Math.min(100, w.points * 3)} fichas</p><p>{w.stats[1]} PTS · {w.stats[2]} REB · {w.stats[3]} AST · {w.stats[4]} ROB · {w.stats[5]} TAP</p></> : <><p>{hints[m]}</p><p className="mobileHelp">Usá el joystick y mantené Tiro hasta llegar al verde. Usá Fintas para los movimientos y Variar para elegir el próximo pase o tiro. Mantené Turbo para combinarlo con otras acciones. Girá el teléfono para ver más cancha.</p><p className="keyboardHelp">Movete con {['w','a','s','d'].map(key).join(' ')} o las flechas. Mantené {key('j')} y soltá en verde. Cerca del aro, la volcás.</p><p className="keyboardHelp">{key('k')} pase · {key('l')} amague · {key('shift')} turbo · {key(' ')} salto · {key('e')} robo · {key('escape')} pausa</p></>}
+ {error ? <p>{error}</p> : end ? <><h2>{[1, 2, 4, 5, 6, 8, 9].includes(m) ? w.points + ' PTS' : w.score.join(' – ')}</h2><p>{w.points} {w.points === 1 ? 'punto' : 'puntos'} de desafío · +{Math.min(100, w.points * 3)} fichas</p><p>{w.stats[1]} PTS · {w.stats[2]} REB · {w.stats[3]} AST · {w.stats[4]} ROB · {w.stats[5]} TAP</p></> : <><p>{hints[m]}</p><p className="mobileHelp">Mantené Lanzar y soltá en verde. {m===2?'Tocá Truco para cambiar de volcada.':''} Mantené Correr para acelerar o tocá dos veces y sostené para activar el turbo. Sin pelota, mantené Marcar para seguir al rival. Girá el teléfono para ver más cancha.</p><p className="keyboardHelp">Movete con {['w','a','s','d'].map(key).join(' ')} o las flechas. Mantené {key('j')} y soltá en verde. Cerca del aro, la volcás.</p><p className="keyboardHelp">{key('k')} pase · {key('l')} amague · {key('shift')} correr · doble toque turbo · {key('mark')} marcar · {key(' ')} salto · {key('e')} robo · {key('escape')} pausa</p></>}
  <div className="actions">{!error && <button disabled={!loaded} className="primary" onClick={() => end ? quit() : change(paused || document.body.dataset.motion === 'Instantánea' ? 'playing' : 'count')}>{end ? 'Continuar' : paused ? 'Reanudar' : 'A la cancha'}<Icon name="play"/></button>}
  {(end || paused) && frames.current.length > 1 && <button onClick={() => { resume.current = status; change('replay'); }}>Repetición</button>}
  {!end && <button onClick={quit}>Volver</button>}</div>

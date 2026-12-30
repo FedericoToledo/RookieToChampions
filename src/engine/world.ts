@@ -8,7 +8,7 @@ import { clamp, random, zero, type MatchConfig, type MatchResult } from '../core
 import { stations, cones, tricks, judges, lineup, limit, target } from '../minigames/rules.ts';
 import { beyondArc, basket, ball, distance, flight, launch, STEP, HEIGHT, type Point } from './physics.ts';
 import type { Controls } from './controls.ts';
-export function actor(i: number,profile:ReturnType<typeof ratings>) { return { ...jumpState(),ratings:profile,i, team: i >> 1, x: 0, z: 0, y: 0, vx: 0, vz: 0, vy: 0, dir: i < 2 ? 1 : -1, energy: 100, delay: 0, action: 'reposo', pose: 0, cool: 0, think: 0, tx: 0, tz: 0, run: 0, hand: 1, bounce:0, cross:0, delivery:0, recoilX:0, recoilZ:0 }; }
+export function actor(i: number,profile:ReturnType<typeof ratings>) { return { ...jumpState(),ratings:profile,i, team: i >> 1, x: 0, z: 0, y: 0, vx: 0, vz: 0, vy: 0, dir: i < 2 ? 1 : -1, energy: 100, exhausted:false, pace:0, feintAt:0, delay: 0, action: 'reposo', pose: 0, cool: 0, think: 0, tx: 0, tz: 0, run: 0, hand: 1, bounce:0, cross:0, delivery:0, recoilX:0, recoilZ:0 }; }
 export type Actor = ReturnType<typeof actor>;
 const dt = STEP;
 export class World {
@@ -47,6 +47,11 @@ export class World {
     cheer=0;
     events=new DunkEvents();
     accuracy = 0;
+    lastAim=0
+    private runUntil=0
+    private runningShot=false
+    get timingError(){return Math.min(1,Math.abs(this.charge-.54)*(2.48-this.a[26]*.0075))}
+    get precision(){return this.charge?Math.round(100*(1-this.timingError)):this.lastAim}
     panel: number[] = [];
     text = '';
     ttl = 0;
@@ -107,6 +112,7 @@ export class World {
         if(this.shot>=0)this.fx.rewind(10+this.shot)
         if(this.owner>=0&&this.owner!==i)this.fx.rewind(this.owner)
         this.pursuing=false
+        this.runningShot=false;this.runUntil=0
         this.owner = i;
         this.passing = -1;
         this.shot = -1;
@@ -148,11 +154,74 @@ export class World {
         if (!p.flight&&this.b.y < .23 && (transfer?Math.abs(phase-.5)<.012:cycle<dt*3))this.event("bounce")
     }
     inbound = 0;
-    inboundNext = false;
+    private restart?:{passer:Actor,receiver?:Actor,side:number,phase:'fetch'|'carry'|'throw'|'enter',z:number}
+    private startRestart(team:number){
+        const [passer,receiver]=this.players.filter(p=>p.team!==team)
+            .sort((a,b)=>distance(a,this.b)-distance(b,this.b))
+        this.restart={passer,receiver,side:team?-1:1,phase:'fetch',z:0}
+        this.owner=this.shot=this.passing=this.assist=-1
+        this.pursuing=this.dunk=false
+        this.charge=this.possession=this.hitStop=0
+        this.b.vx*=.12;this.b.vz*=.12;this.b.vy=Math.max(-6,this.b.vy)
+        this.b.drive=0
+    }
+    private resumePlay(){
+        const play=this.restart!,{passer,receiver,side}=play
+        const b=this.b
+        const walk=(p:Actor,x:number,z:number)=>{
+            const dx=x-p.x,dz=z-p.z,d=Math.hypot(dx,dz)
+            const pace=Math.min(5.8,d/dt)
+            p.vx=d?dx*pace/d:0;p.vz=d?dz*pace/d:0
+            p.x+=p.vx*dt;p.z+=p.vz*dt
+            if(Math.abs(p.vx)>.3)p.dir=Math.sign(p.vx)
+            if(p.pose<=0)p.action=pace>1?'corre':'reposo'
+            return d<.06
+        }
+        for(const p of this.players){
+            p.pose-=dt;p.cool-=dt;p.think=0
+            this.integrate(p)
+            if(p===passer)continue
+            const target=p===receiver?9.6:5.4
+            walk(p,side*target,p===receiver?2.2:p.i%2?3:-2.5)
+        }
+        if(play.phase==='fetch'){
+            flight(b)
+            walk(passer,b.x,b.z)
+            if(distance(passer,b)<.22&&b.y<1.3&&passer.y===0){
+                play.phase='carry';play.z=clamp(b.z,-6,6)
+                passer.bounce=.5
+                const pickup={...b}
+                this.give(passer.i)
+                Object.assign(b,pickup)
+            }
+        }else if(play.phase==='carry'){
+            const ready=walk(passer,14.55*side,play.z)
+            passer.dir=-side
+            const {x,y,z}=b
+            this.sync(passer)
+            const blend=Math.min(1,dt*23)
+            b.x=x+(b.x-x)*blend;b.y=y+(b.y-y)*blend;b.z=z+(b.z-z)*blend
+            if(ready&&(!receiver||distance(receiver,{x:9.6*side,z:2.2})<.1)){
+                this.msg('Saque de fondo',.65)
+                if(receiver){this.pass(passer);play.phase='throw'}
+                else play.phase='enter'
+            }
+        }else if(play.phase==='throw'){
+            this.loose()
+            if(this.passing<0)play.phase='enter'
+        }else{
+            const ready=walk(passer,13.45*side,play.z)
+            if(this.current){
+                this.current.bounce=(this.current.bounce+dt*2.1)%1
+                this.sync(this.current)
+            }
+            if(ready){this.restart=undefined;this.assist=-1}
+        }
+    }
 
     reset(i: number, baseline = false) {
         this.inbound = 0;
-        this.inboundNext = false;
+        this.restart=undefined;
         this.fx.reset()
         this.freeze = 0;
         this.passFrom=undefined;this.hitStop=0;this.events.reset();
@@ -238,11 +307,18 @@ export class World {
             this.fx.cues[this.fx.cues.length-1].time-=i%4*.026
         }
     }
-    run(p: Actor, x: number, z: number, turbo = false) {
+    run(p: Actor, x: number, z: number, turbo = false, running=turbo) {
         const len = Math.max(1, Math.hypot(x, z));
-        const fast = !p.flight && turbo && (x !== 0 || z !== 0) && p.energy > 1;
-        p.energy = clamp(p.energy + dt * (fast ? -34+p.ratings.stamina*.14 : 9+p.ratings.stamina*.05));
-        const speed = (4.55+p.ratings.speed*.028) * (fast ? 1.42 : 1) * (this.hot && p.i === 0 ? 1.25 : 1) * (p.action === 'cruce' && p.pose > 0 ? 1.7 : 1);
+        const moving=Math.hypot(x,z)>.08
+        if(p.energy<=1)p.exhausted=true
+        if(p.energy>=18)p.exhausted=false
+        const run=moving&&running&&!p.flight&&!p.exhausted
+        const fast=run&&turbo
+        p.pace=fast?2:run?1:0
+        const cost=17-p.ratings.stamina*.07, recovery=6+p.ratings.stamina*.035
+        p.energy=clamp(p.energy+dt*(run?-cost*p.pace:recovery*(moving?1:2)))
+        if(run&&(p.action==='cruce'||handles.some(h=>h.action===p.action)))p.pose=0
+        const speed = (4.55+p.ratings.speed*.028) * (fast ? 1.42 : run ? 1.16 : .82) * (this.hot && p.i === 0 ? 1.25 : 1) * (p.action === 'cruce' && p.pose > 0 ? 1.7 : 1);
         const smoothing = dt * (p.flight>0?.52:p.load>0?3:8+p.ratings.accel*.12);
         if(p.action==='paso'&&p.pose>.16){x=-p.dir*.72;z=0}
         if(p.action==='pausa'&&p.pose>.16){x*=.12;z*=.12}
@@ -350,12 +426,13 @@ export class World {
             return;
         }
         this.accuracy = accuracy;
+        if(mine)this.lastAim=Math.round(100*(1-accuracy))
         this.shotFrom = p.x;
         this.attempts++;
         const defenders = this.players.filter(q => q.team !== p.team);
         const pressure = defenders.reduce((sum, q) => sum + Math.max(0, 1 - distance(p, q) / 2.6), 0);
         p.delivery=style
-        const byDistance=turbo&&mine&&!style&&!lob&&[0,2,3,7,10].includes(m)
+        const byDistance=turbo&&d<=Math.min(6.5,3.4+p.ratings.dunk*.031+(p.pace===2?.5:0))&&mine&&!style&&!lob&&[0,2,3,7,10].includes(m)
         const dunk = !style&&(byDistance||d < (mine ? 1.35 + this.a[5] / 78 : 1.45+p.ratings.dunk*.015) || lob || (rehearsal&&m===2&&d<=6.51)) && m !== 4;
         this.dunk = dunk;
         const triple = beyondArc(p,p.team) || m === 1;
@@ -457,7 +534,7 @@ export class World {
             this.done = true;
             return;
         }
-        this.inboundNext = made;
+        if(made&&this.matchPlay){this.startRestart(team);return}
         this.after(team ? 0 : 2, m === 2 ? 1.65 : .65);
     }
     private dunkPower(){
@@ -560,7 +637,7 @@ export class World {
             }
             const receiver = this.players.find(p => p.i === this.passing)!;
             for (const p of this.players) {
-                if (p.i === this.passer || b.y > 2.35 + p.y || distance(p, b) > (p === receiver ? 1.28 : .66))
+                if (p.i === this.passer || b.y > 2.35 + p.y || distance(p, b) > (p === receiver ? (this.restart?.52:1.28) : .66))
                     continue;
                 if(p!==receiver)this.fx.ball('robo_balon',b)
                 const from = this.passer;
@@ -648,6 +725,14 @@ export class World {
                 this.after(0);
         }
     }
+    private feint(p:Actor){
+        if(p.pace||p.pose>0||p.cool>0||p.flight||p.y||this.elapsed<p.feintAt||
+           ![0,3,7,10].includes(this.mode)||Math.hypot(p.vx,p.vz)<.8)return
+        const skill=(p.ratings.handling+p.ratings.focus)/200
+        p.feintAt=this.elapsed+3.5-2*skill
+        if(this.players.some(q=>q.team!==p.team&&distance(p,q)<3.2)&&this.rand()<.12+.55*skill)
+            startHandle(p,Math.floor(this.rand()*handles.length))
+    }
     bot(p: Actor) {
         const own = this.current, level = this.cfg.difficulty, hoop = basket(p.team), m = this.mode;
         if(!own && this.matchPlay && (this.pursuing || this.shot<0)){
@@ -703,6 +788,7 @@ export class World {
             p.tz = target.z;
         }
         this.run(p, p.tx - p.x, p.tz - p.z, distance(p, { x: p.tx, z: p.tz }) > 6);
+        if(this.current===p)this.feint(p)
     }
     integrate(p:Actor){
         const fall=p.vy<0
@@ -727,6 +813,11 @@ export class World {
         this.cheer=Math.max(0,this.cheer-dt)
         this.flash = Math.max(0, this.flash - dt);
         this.slow = Math.max(0, this.slow - dt);
+        if(this.restart){
+            input.tap.clear();input.released=false
+            this.resumePlay()
+            return
+        }
         if (this.freeze > 0) {
             if (this.mode === 9 || this.mode === 6)
                 this.time = Math.max(0, this.time - dt);
@@ -738,7 +829,7 @@ export class World {
             }
             this.freeze -= dt;
             if (this.freeze <= 0)
-                this.reset(this.next, this.inboundNext);
+                this.reset(this.next);
             return;
         }
         if (this.inbound > 0) {
@@ -772,14 +863,22 @@ export class World {
         }
         const p = this.me, m = this.mode, v = input.move(), tap = input.tap;
         if (![1, 4].includes(m)&&!(this.dunk&&this.shot===0))
-            this.run(p, v.x, v.z, input.down.has('shift'));
-        if(this.owner===0&&[0,3,7,10].includes(m)&&!p.y&&p.cool<=0&&!this.charge){
+        {
+            let {x,z}=v
+            if(input.down.has('mark')&&this.current&&this.current.team!==p.team){
+                const target=this.current
+                x=target.x-1.08-p.x;z=target.z-p.z
+            }
+            this.run(p,x,z,input.turbo,input.down.has('shift'))
+            if(this.owner===0&&p.pace)this.runUntil=this.elapsed+.24
+        }
+        if(this.owner===0&&[0,3,7,10].includes(m)&&!p.y&&p.cool<=0&&!this.charge&&!p.pace&&!input.down.has("j")&&!tap.has("k")){
             const index=handles.findIndex(h=>tap.has(h.key))
             if(index>=0){
                 startHandle(p,index)
-            }
+            }else this.feint(p)
         }
-        if (tap.has('l') && !(this.dunk&&this.shot===0) && p.cool <= 0 && !p.y) {
+        if (tap.has('l') && (!p.pace||m===2) && !(this.dunk&&this.shot===0) && p.cool <= 0 && !p.y) {
             p.hand *= -1;
             p.cross=input.down.has("shift")?2:Math.abs(v.z)>.45?1:0;
             this.pose(p, 'cruce', .35);
@@ -798,19 +897,20 @@ export class World {
             this.msg(this.index === 5 ? '¡Al aro!' : '¡Bien!');
         }
         if (this.owner === 0) {
-            const style=[0,3,7,10].includes(m)?['z','x','c','v','b','n'].findIndex(key=>input.variant===key||input.down.has(key))+1:0
+            const style=[0,3,7,10].includes(m)?['z','x','c','v','b','n'].findIndex(key=>input.down.has(key))+1:0
             if (tap.has('k'))
                 this.pass(p,input.down.has('shift'),style===6?0:style);
             else if (m !== 9) {
-                if (input.down.has('j'))
-                    this.charge += dt;
+                if(input.down.has('j')||input.released){
+                    if(!this.charge)this.runningShot=this.runUntil>this.elapsed
+                    if(input.down.has('j'))this.charge+=dt
+                }
                 if (input.released || this.charge >= 1.1)
-                    this.shoot(p, Math.min(1, Math.abs(this.charge - .54) * (2.48-p.ratings.focus*.0075)),false,false,style,input.down.has('shift'));
+                    this.shoot(p, this.timingError,false,false,style,p.pace>0||this.runningShot);
             }
         }
         else if (this.owner === 1 && tap.has('k'))
             this.pass(this.current!);
-        if(tap.has('k')||input.released||this.owner!==0)input.variant=''
         input.released = false;
         tap.clear();
         for (const q of this.players) {

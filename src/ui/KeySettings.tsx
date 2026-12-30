@@ -26,8 +26,8 @@ export function KeySettings(){
  <summary>Teclado de PC</summary>
  <p>Elegí una acción y presioná una tecla. Si ya está en uso, se intercambian. Las flechas siempre sirven para moverte.</p>
  {actions.map(([key,label],i)=><div key={key}>
- {i===11&&<h3>Manejo de balón</h3>}
- {i===19&&<><h3>Pase / tiro</h3><p>Mantené la variante mientras pasás o soltás el tiro.</p></>}
+ {i===12&&<h3>Manejo de balón</h3>}
+ {i===20&&<><h3>Pase / tiro</h3><p>Mantené la variante mientras pasás o soltás el tiro.</p></>}
  <button className={'row '+(target===key?'active':'')} onClick={()=>{listen(target===key?'':key);say('')}}>
  {label}<kbd>{target===key?'Pulsá una tecla…':keyName(keys[key])}</kbd></button>
  {target===key&&<small role="status">{notice||'Tocá de nuevo para cancelar'}</small>}

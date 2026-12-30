@@ -77,11 +77,10 @@ test('mantener turbo quieto recupera energia y correr la consume',()=>{
  assert.ok(p.energy<50)
 })
 
-test('saque de fondo inicial y después de convertir ambos equipos',()=>{
+test('saque de fondo inicial',()=>{
  for(const mode of [0,10]){
   const w=world(mode), keys=new Controls()
-  const first=w.owner-1
-  for(const receiver of [first,2-first,first]){
+   const receiver=w.owner-1
    assert.equal(w.owner,receiver+1)
    assert.ok(w.current.x*(receiver?1:-1)>14)
    const time=w.time
@@ -94,10 +93,49 @@ test('saque de fondo inicial y después de convertir ambos equipos',()=>{
    assert.equal(w.owner,receiver)
    assert.equal(w.time,time)
    assert.equal(w.possession,0)
-   w.shot=receiver
-   w.resolve(true)
-   for(let n=0;n<2/STEP && w.freeze>0;n++)w.tick(keys)
+ }
+})
+test('saque continuo del rival más cercano desde los dos fondos',()=>{
+ for(const mode of [0,3,10])for(const side of [1,-1]){
+  const w=world(mode),keys=new Controls()
+  const shooter=side===1?0:2,other=2-shooter
+  w.reset(shooter)
+  const near=w.players.find(p=>p.i===other)
+  Object.assign(near,{x:side*11,z:0})
+  w.shot=shooter
+  Object.assign(w.b,{x:12.45*side,y:3,z:0,vy:-5})
+  w.resolve(true)
+  assert.equal(w.freeze,0)
+  let line=false,passed=false
+  for(let t=0;t<7/STEP&&w.restart;t++){
+   const before=w.players.map(p=>({...p}))
+   w.tick(keys)
+   w.players.forEach((p,i)=>assert.ok(Math.hypot(p.x-before[i].x,p.z-before[i].z)<.1))
+   if(w.current===near&&side*near.x>14)line=true
+   if(w.passing>=0){assert.equal(w.passer,other);passed=true}
   }
+  assert.ok(line)
+  assert.equal(w.restart,undefined)
+  assert.equal(passed,mode!==3)
+  assert.equal(w.owner,mode===3?other:other+1)
+ }
+})
+test('turbo y descanso duplican consumo y recuperación',()=>{
+ const w=world(),p=w.me
+ function delta(x,run,turbo){p.energy=50;w.run(p,x,0,turbo,run);return p.energy-50}
+ assert.ok(Math.abs(delta(1,true,true)-2*delta(1,true,false))<1e-8)
+ assert.ok(Math.abs(delta(0,false,false)-2*delta(1,false,false))<1e-8)
+ const k=new Controls()
+ k.press('shift',100);assert.ok(!k.turbo);k.lift('shift')
+ k.press('shift',330);assert.ok(k.turbo);k.lift('shift');assert.ok(!k.turbo)
+})
+test('correr permite volcar a distancia razonable y bloquea fintas',()=>{
+ for(const x of [8,-6]){
+  const w=world(),k=new Controls();w.reset(0);Object.assign(w.me,{x,z:0,cool:0})
+  k.press('d');k.press('shift');k.press('1');w.tick(k)
+  assert.notEqual(w.me.action,'doble')
+  k.press('j');w.tick(k);k.lift('j');w.tick(k)
+  assert.equal(w.dunk,x===8)
  }
 })
 import {cueAge,Effects} from '../src/vfx/events.ts'

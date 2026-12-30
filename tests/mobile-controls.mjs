@@ -21,20 +21,22 @@ try{
  await tap('A la cancha')
  for(const [width,height] of [[390,844],[320,568],[844,390],[568,320]]){
   await p.setViewportSize({width,height})
-  for(const [menu,count] of [['Fintas',8],['Variar',7]]){
-   await tap(menu)
-   await p.locator('.padMenu').waitFor()
-   const buttons=p.locator('.touch button,.stop')
-   assert.equal(await buttons.count(),9+count)
+   await p.locator('.aimHud').waitFor()
+   const buttons=p.locator('.touch button,.stop,.gameFull')
+   assert.equal(await buttons.count(),6)
+   await p.screenshot({path:'checks/pad-'+width+'.jpg'})
    const hidden=await buttons.evaluateAll(nodes=>nodes.filter(n=>{
     const r=n.getBoundingClientRect()
     return r.left<0||r.right>innerWidth+1||r.top<0||r.bottom>innerHeight+1||!n.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
    }).map(n=>n.innerText))
    assert.deepEqual(hidden,[])
-   await tap(menu)
-  }
+
   console.log(width,height,'OK')
  }
+ await p.locator('.gameFull').tap()
+ await p.waitForFunction(()=>!!document.fullscreenElement)
+ await p.locator('.gameFull').tap()
+ await p.waitForFunction(()=>!document.fullscreenElement)
  await p.keyboard.press('p')
  await tap('Reanudar')
  await tap('Pausa')

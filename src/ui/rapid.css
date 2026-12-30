@@ -96,3 +96,13 @@
 @keyframes squash{to{translate:70px 88px;rotate:225deg}}
 .drill .orb{animation:crossover .33s ease-out}
 @keyframes crossover{0%{translate:-90px -50%}50%{translate:-45px 22px;scale:1 .85}}
+
+/* Keep the playing surface within its grid track, even during transitions. */
+.layout>.moment,.layout>aside,.rapid,.rapid>*{min-width:0}
+.rapid{width:100%;margin-inline:auto;overflow-wrap:anywhere;overflow-x:clip}
+.rapid :is(.gridq,.qbuttons,.locker,.bracket,.clips,.qmeta,.plinko,.dicebox,.miniScore,.routes)>*{min-width:0}
+.rapid :is(canvas,svg,img,progress){max-width:100%}
+.rapid .qbuttons,.rapid .qmeta,.rapid footer{flex-wrap:wrap}
+.rapid .qplay .primary{min-width:min(140px,100%)}
+@media(max-width:950px){.layout{grid-template-columns:minmax(0,1fr)}.layout aside{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.rapid .qbuttons button,.rapid .plinko button{padding-inline:5px}.rapid .bracket{gap:2px;font-size:10px}.rapid .qresult{max-width:100%}.modal:has(.rapid){overflow-x:hidden}}

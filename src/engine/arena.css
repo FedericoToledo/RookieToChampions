@@ -1,6 +1,6 @@
 .takes{position:absolute;bottom:12px;display:flex;gap:4px;left:50%;translate:-50%;white-space:nowrap;z-index:10}.takes button{font-size:12px}
 .playerMark,.courtMeter{position:absolute;transform:translate(-50%,-100%);font:14px Impact;color:#ffb83e;text-shadow:1px 2px 2px black;pointer-events:none}
-.courtMeter{height:10px;width:100px;margin-top:-23px;background:linear-gradient(90deg,#f97328 38%,#40f289 38% 62%,#f97328 62%);border:1px solid #fff}
+.courtMeter{height:10px;width:100px;margin-top:-44px;background:linear-gradient(90deg,#f97328 38%,#40f289 38% 62%,#f97328 62%);border:1px solid #fff}
 .courtMeter:before{content:'';width:5px;height:18px;position:absolute;top:-5px;background:white;left:var(--progress)}
 .arena,.webgl,.arena .cover{position:fixed;inset:0;background:#0d0e16;touch-action:none;user-select:none;overflow:hidden}
 .arena .cover{background:#06071094;display:grid;place-items:center;backdrop-filter:blur(4px)}
@@ -67,15 +67,38 @@ body[data-motion="Reducida"] .tipoff>* ,body[data-motion="Reducida"] .tipoff:bef
 body[data-motion="Reducida"] .tipoff i{display:none}
 
 @media(any-pointer:coarse),(max-width:950px){
- .touch{display:flex;position:absolute;inset:auto max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));align-items:flex-end;justify-content:space-between;pointer-events:none;--pad:clamp(44px,min(14vw,15vh),64px)}
+ .touch{display:flex;position:absolute;inset:auto max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));align-items:flex-end;justify-content:space-between;pointer-events:none;--pad:clamp(52px,min(16vw,16vh),72px)}
  .touch>*{pointer-events:auto;touch-action:none}
  .touch .stick{width:clamp(88px,26vw,114px);height:clamp(88px,26vw,114px);border-radius:50%;display:grid;place-items:center;background:#111a}
  .touch .stick i{width:42%;height:42%;border-radius:50%;background:#fff9;pointer-events:none}
- .touch>div.padActions{display:grid;position:relative;grid-template-columns:repeat(4,var(--pad));gap:5px}
+ .touch>div.padActions{display:grid;position:relative;grid-template-columns:repeat(2,var(--pad));gap:5px}
  .touch .padActions button{touch-action:none;padding:0;width:var(--pad);height:var(--pad);font-size:clamp(10px,2.8vw,13px);border-radius:50%;background:#10182bd9;border:1px solid #ffffff65}
- .touch .padActions .key-j,.touch .padActions button:active,.touch .padActions .chosen,.touch .padActions [aria-expanded=true]{background:#ef621b}
- .padMenu{position:absolute;right:0;bottom:calc(100% + 6px);width:min(96vw,394px);display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#0c1427ee;padding:5px;border-radius:12px}
- .touch .padMenu button{width:100%;height:46px;border-radius:8px;font-size:11px;background:#263751}
+ .touch .padActions .key-j,.touch .padActions button:active{background:#ef621b}
+
+
  .stop{z-index:4}
  .mobileHelp{display:block}.keyboardHelp{display:none}
+}
+
+.playerMark{font:900 34px/1 sans-serif;color:#ffcc49;filter:drop-shadow(0 2px 2px #000)}
+.gameFull,.arena .stop{position:absolute;right:max(10px,env(safe-area-inset-right));z-index:4;width:40px;height:40px}
+.arena .stop{top:max(8px,env(safe-area-inset-top))}
+.gameFull{top:calc(max(8px,env(safe-area-inset-top)) + 45px)}
+.aimHud{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));left:50%;translate:-50%;width:210px;border-radius:12px;background:#060d1dda;border:1px solid #ffffff3d;display:grid;gap:4px;padding:9px 13px;pointer-events:none}
+.aimHud label{display:flex;justify-content:space-between;font:700 12px system-ui;color:#fff;margin:0;text-transform:none}
+.aimHud progress{width:100%;height:7px;accent-color:#ffac32}
+.aimHud progress:last-child{accent-color:#44eda2}
+@media(max-width:950px){.squad1{right:54px}.aimHud{width:min(35vw,180px)}}
+@media(max-width:540px){.aimHud{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 34vw + 8px);width:160px;padding:6px 10px;gap:2px}.aimHud label{font-size:11px}}
+
+.arena .flashCall{bottom:calc(105px + env(safe-area-inset-bottom));max-width:88%;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:540px) and (orientation:portrait){
+ .arena .flashCall{bottom:calc(34vw + 94px + env(safe-area-inset-bottom));font-size:16px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .arena .flashCall{bottom:auto;top:73px;font-size:14px;padding:3px 10px;max-width:48vw}
+ .arena .sideScore span{max-width:11vw}
+ .arena .aimHud{bottom:9px;padding:5px 10px;gap:2px;width:156px}
+ .arena .aimHud label{font-size:10px}
+ .arena .score{font-size:17px}
 }

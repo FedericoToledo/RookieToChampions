@@ -1,7 +1,8 @@
 import {bindings} from './bindings.ts'
 export class Controls {
     keys=bindings()
-    variant=''
+    turbo=false
+    private lastRun=-Infinity
     private held=new Map<string,string>()
     down = new Set<string>();
     tap = new Set<string>();
@@ -9,9 +10,14 @@ export class Controls {
     x = 0;
     z = 0;
     pad = new Set<string>();
-    press = (key: string) => { if (!this.down.has(key))
+    press = (key: string, now=performance.now()) => {
+        if(key==='shift'&&!this.down.has(key)){
+            this.turbo=now-this.lastRun<=340
+            this.lastRun=this.turbo?-Infinity:now
+        }
+        if (!this.down.has(key))
         this.tap.add(key); this.down.add(key); };
-    lift = (key: string) => { if (key === 'j' && this.down.has('j'))
+    lift = (key: string) => { if(key==='shift')this.turbo=false; if (key === 'j' && this.down.has('j'))
         this.released = true; this.down.delete(key); };
     keydown = (e: KeyboardEvent) => {
         if(e.ctrlKey||e.metaKey||e.altKey)return
@@ -29,7 +35,7 @@ export class Controls {
         if(action&&![...this.held.values()].includes(action))this.lift(action)
     }
     bind() { window.addEventListener('keydown', this.keydown); window.addEventListener('keyup', this.keyup); }
-    clear() { this.variant=""; this.held.clear(); this.down.clear(); this.tap.clear(); this.released = false; this.x = this.z = 0; }
+    clear() { this.turbo=false; this.lastRun=-Infinity; this.held.clear(); this.down.clear(); this.tap.clear(); this.released = false; this.x = this.z = 0; }
     unbind() { window.removeEventListener('keydown', this.keydown); window.removeEventListener('keyup', this.keyup); }
     poll() {
         const g = navigator.getGamepads?.()[0];

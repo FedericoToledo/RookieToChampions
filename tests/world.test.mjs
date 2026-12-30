@@ -18,6 +18,7 @@ test('los dos aros suman por cruce descendente y el tablero devuelve',()=>{
 })
 test('pase controlado, turbo y tiro en suspensión',()=>{
  const w=world(),k=new Controls()
+ w.reset(0)
  k.press('k');w.tick(k);assert.equal(w.passing,1)
  for(let i=0;i<55;i++)w.tick(k)
  assert.equal(w.owner,1)
@@ -63,4 +64,27 @@ test('volcada con balón retenido, liberación, cruce, estiramiento de red y ate
  assert.equal(w.me.y,0)
  assert.ok(w.b.y<HEIGHT)
  assert.equal(w.score[0],2)
+})
+
+test('saque de fondo inicial y después de convertir ambos equipos',()=>{
+ for(const mode of [0,10]){
+  const w=world(mode), keys=new Controls()
+  for(const receiver of [0,2,0]){
+   assert.equal(w.owner,receiver+1)
+   assert.ok(w.current.x*(receiver?1:-1)>14)
+   const time=w.time
+   let passed=false
+   for(let n=0;n<2/STEP && w.inbound;n++){
+    w.tick(keys)
+    if(w.passing===receiver)passed=true
+   }
+   assert.ok(passed)
+   assert.equal(w.owner,receiver)
+   assert.equal(w.time,time)
+   assert.equal(w.possession,0)
+   w.shot=receiver
+   w.resolve(true)
+   for(let n=0;n<2/STEP && w.freeze>0;n++)w.tick(keys)
+  }
+ }
 })

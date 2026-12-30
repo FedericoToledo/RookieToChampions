@@ -39,7 +39,7 @@ export function flight(b: Ball) {
         b.vx *= .8;
         b.vz *= .8;
     }
-    if (dist > 13.85) {
+    if (dist > 13.85 && b.vx * side >= 0) {
         b.x = side * 13.85;
         b.vx *= -.6;
     }

@@ -54,7 +54,7 @@ export class World {
         this.seed = cfg.seed;
         this.players = lineup(cfg.mode).map(actor);
         this.players[0].hand = cfg.profile.hand === 'Derecha' ? 1 : -1;
-        this.reset(this.mode === 8 ? 2 : 0);
+        this.reset(this.mode === 8 ? 2 : 0, true);
     }
     get me() { return this.players[0]; }
     get current() { return this.players.find(p => p.i === this.owner); }
@@ -95,7 +95,12 @@ export class World {
         if (this.b.y < .23)
             this.event('bounce');
     }
-    reset(i: number) {
+    inbound = 0;
+    inboundNext = false;
+
+    reset(i: number, baseline = false) {
+        this.inbound = 0;
+        this.inboundNext = false;
         this.freeze = 0;
         this.assist = -1;
         const m = this.mode;
@@ -141,6 +146,18 @@ export class World {
             this.b.x = 6;
             this.b.y = 2;
             launch(this.b, { x: 11 + this.rand() * .9, z: this.rand() * 3 - 1.5 }, 3.35, 1.14);
+        }
+        else if (baseline && (m === 0 || m === 10)) {
+            const dir = i === 0 ? 1 : -1;
+            const receiver = this.players[i], passer = this.players[i + 1];
+            receiver.x = -9.5 * dir;
+            receiver.z = 1;
+            passer.x = -14.55 * dir;
+            passer.z = -2;
+            this.give(passer.i);
+            this.b.y = 1.4;
+            this.inbound = .65;
+            this.msg('Saque de fondo', .9);
         }
         else
             this.give(i);
@@ -295,6 +312,7 @@ export class World {
             this.done = true;
             return;
         }
+        this.inboundNext = made;
         this.after(team ? 0 : 2, m === 2 ? 1.65 : .65);
     }
     loose() {
@@ -460,7 +478,22 @@ export class World {
             }
             this.freeze -= dt;
             if (this.freeze <= 0)
-                this.reset(this.next);
+                this.reset(this.next, this.inboundNext);
+            return;
+        }
+        if (this.inbound > 0) {
+            input.tap.clear();
+            input.released = false;
+            if (this.current) {
+                this.inbound = Math.max(dt, this.inbound - dt);
+                if (this.inbound <= dt) this.pass(this.current);
+            } else {
+                this.loose();
+                if (this.passing < 0) {
+                    this.inbound = 0;
+                    this.assist = -1;
+                }
+            }
             return;
         }
         this.time = Math.max(0, this.time - dt);

@@ -1,3 +1,4 @@
+import {validRankings} from './ranking.ts'
 import {migrateClubs} from './migrateClubs.ts'
 import {newFlow,validFlow} from './GameFlowDirector.ts'
 import type { Career } from './model.ts';
@@ -46,6 +47,7 @@ export function readSave(data: unknown): Career {
         }
         if(c.step===2&&!c.offers.length)invalid();
     }
+    if(c.rankings!==undefined&&!validRankings(c.rankings,teams.length))delete c.rankings
     return c;
 }
 const db = () => new Promise<IDBDatabase>((ok, no) => {

@@ -1,3 +1,4 @@
+import {recordRank} from './ranking.ts'
 import {prospect} from './squads.ts'
 import {rivalId} from '../data/clubs.ts'
 import {GameFlowDirector as Flow, newFlow, skillFor, type Attempt} from './GameFlowDirector.ts'
@@ -488,6 +489,7 @@ function coach(c: Career, action: string | undefined, i: number) {
     return c;
 }
 function finishSeason(c: Career, wins: number, title: boolean, detail = '') {
+    if(c.mode==='Entrenador')recordRank(c,'coach',wins,+title)
     c.coachWins += wins;
     c.coachTitles += +title;
     c.coachSeasons++;

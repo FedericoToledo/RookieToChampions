@@ -1,3 +1,4 @@
+import {Ranking} from './ui/Ranking'
 import {initialTier,profiles,tier} from './engine/graphics'
 import {KeySettings} from './ui/KeySettings'
 import {Clubs,ClubPicker} from './ui/Clubs'
@@ -21,7 +22,7 @@ const entries:[IconName,string][]=[['user','Jugador'],['coach','Entrenador'],['m
 const day=()=>new Date().toLocaleDateString('sv-SE')
 const daily=()=>Number(day().replaceAll('-',''))%10+1
 const keyId=()=>crypto.randomUUID()
-function Menu({choose}:{choose:(i:number)=>void}){
+function Menu({choose,list}:{list:Career[],choose:(i:number)=>void}){
  const [selected,set]=useState(0),[now,clock]=useState(new Date())
  useEffect(()=>{const id=setInterval(()=>clock(new Date()),1000);return()=>clearInterval(id)},[])
  useEffect(()=>{function handle(e:KeyboardEvent){
@@ -34,10 +35,12 @@ function Menu({choose}:{choose:(i:number)=>void}){
  <section className="menu"><h1 className="logo" aria-label="Rookie To Champion"><span>ROOKIE</span><span><i>TO</i>CHAMPION</span></h1>
  <nav aria-label="Modos de juego">{entries.map(([icon,label],i)=><div className="entry" style={{animationDelay:120+i*55+'ms'}} key={i}>
  <button className={i===selected?'selected':''} onMouseEnter={()=>set(i)} onFocus={()=>set(i)} onClick={()=>choose(i)}><Icon name={icon} size={24}/><span>{label}</span>{i===4&&<time><Icon name="clock" size={14}/>{time}</time>}{i===selected&&<Icon name="next" size={25}/>}</button></div>)}</nav></section>
+ <Ranking list={list} now={now}/>
  <footer className="homefoot"><div><kbd>↑</kbd><kbd>↓</kbd> Navegar <kbd>Enter</kbd> Seleccionar</div><div className="version">V. 0.3.0 <i>///</i></div></footer>
  </main>
 }
 function App(){
+ const [coachName,setCoachName]=useState('')
  const [club,chooseClub]=useState(0)
  const [drill,setDrill]=useState(-1)
  const [demo]=useState(()=>create(defaultProfile,'libre',55310))
@@ -79,13 +82,13 @@ function App(){
  return <div onClickCapture={e=>{if((e.target as HTMLElement).closest('button'))sound()}}>
  {match?<Suspense fallback={<div className="loading">Encendiendo las luces…</div>}><Match config={match} quality={quality} quit={()=>{if(match.id==='exhibit'){if(location.protocol==='file:')location.hash='';else history.replaceState(null,'','/')}start(undefined)}} finish={finish}/></Suspense>:<>
  <header className={'top '+(page==='home'?'floating':'')}><div>{page==='home'?<><Ball/><span>Menú principal</span></>:<button onClick={home}><Icon name="back"/>Menú</button>}</div><div>{page==='home'&&<button className="saves" onClick={()=>show('Clubes')}><Icon name="shield" size={19}/>Clubes</button>}{page==='home'&&<button className="saves" onClick={()=>show('Partidas')}><Icon name="folder" size={19}/>Partidas</button>}{settings}</div></header>
- {page==='home'?<Menu choose={choose}/>:<div className="shell">{page==='hub'&&career?<Hub c={career} update={update} play={start} difficulty={difficulty}/>:<Create quality={quality} difficulty={difficulty} story={page==='story'} done={p=>make(p,page==='player'?'Jugador':'Historia')}/>}</div>}
+ {page==='home'?<Menu choose={choose} list={list}/>:<div className="shell">{page==='hub'&&career?<Hub c={career} update={update} play={start} difficulty={difficulty}/>:<Create quality={quality} difficulty={difficulty} story={page==='story'} done={p=>make(p,page==='player'?'Jugador':'Historia')}/>}</div>}
  {dialog&&<Modal title={library?'Mis partidas':dialog} close={()=>show('')}>
  {dialog==='Clubes'&&<Clubs/>}
  {library&&<><div className="actions"><button className="primary" onClick={()=>{view(dialog==='story'?'story':'player');show('')}}>Nueva carrera</button><button onClick={()=>input.current?.click()}><Icon name="upload"/>Importar</button></div><input hidden ref={input} type="file" accept=".json" onChange={async e=>{const file=e.target.files?.[0];if(file)try{const c=readSave(JSON.parse(await file.text()));c.id=keyId();update(c);open(c)}catch{warn('No pudimos abrir esa partida. Revisá el archivo.')}}}/>
  {list.length===0&&<p>Todavía no tenés partidas guardadas.</p>}{list.map(c=><div key={c.id} className="row"><span>{c.profile.first} {c.profile.last} · {c.mode}<br/>{teams[c.profile.team].name} · {c.year}</span><button onClick={()=>open(c)}>Continuar</button><button aria-label="Exportar" onClick={()=>exportSave(c)}><Icon name="download"/></button></div>)}</>}
  {dialog==='Ajustes'&&<><label>Animación<select value={motion} onChange={e=>motionSet(e.target.value)}><option>Completa</option><option>Reducida</option><option>Instantánea</option></select></label><label>Hardware · gráficos 3D<select value={quality} onChange={e=>setQuality(tier(e.target.value))}><option value="Alta">Gama alta · Detalle</option><option value="Media">Gama media · Equilibrio</option><option value="Baja">Gama baja · Rendimiento</option></select></label><p>{profiles[quality].description}</p><label>Dificultad<select value={difficulty} onChange={e=>level(+e.target.value)}>{['Barrio','Profesional','Leyenda'].map((x,i)=><option key={x} value={i}>{x}</option>)}</select></label><KeySettings/><p>Los cambios se guardan en este dispositivo.</p></>}
- {['Entrenador','Manager general'].includes(dialog)&&<><p>{dialog==='Entrenador'?'Armá la rotación, elegí la táctica y desarrollá juveniles.':'Administrá el presupuesto y los fichajes del club.'}</p><ClubPicker id={club} select={chooseClub}/><div className="formation"><Crest id={club}/><button className="primary" onClick={()=>make({...defaultProfile,team:club},dialog as Career['mode'])}>Empezar en {teams[club].name}</button></div>{list.filter(c=>c.mode===dialog).map(c=><button className="decision" key={c.id} onClick={()=>open(c)}>Continuar · {teams[c.profile.team].name} · {c.year}</button>)}</>}
+ {['Entrenador','Manager general'].includes(dialog)&&<><p>{dialog==='Entrenador'?'Armá la rotación, elegí la táctica y desarrollá juveniles.':'Administrá el presupuesto y los fichajes del club.'}</p>{dialog==='Entrenador'&&<label>Nombre del técnico<input value={coachName} maxLength={20} placeholder={defaultProfile.first+' '+defaultProfile.last} onChange={e=>setCoachName(e.target.value)}/></label>}<ClubPicker id={club} select={chooseClub}/><div className="formation"><Crest id={club}/><button className="primary" onClick={()=>make({...defaultProfile,team:club,...(dialog==='Entrenador'&&coachName.trim()?{first:coachName.trim(),last:''}:{})},dialog as Career['mode'])}>Empezar en {teams[club].name}</button></div>{list.filter(c=>c.mode===dialog).map(c=><button className="decision" key={c.id} onClick={()=>open(c)}>Continuar · {c.profile.first} {c.profile.last} · {teams[c.profile.team].name} · {c.year}</button>)}</>}
  {dialog==='Práctica rápida'&&(drill<0?<div className='fields'>{games2d.map((x,i)=><button key={i} onClick={()=>setDrill(i)}>{x}</button>)}</div>:<Quick c={demo} practice kind={drill} done={()=>setDrill(-1)}/>)}
  {dialog==='Partido arcade'&&<><button className='primary' onClick={()=>{setDrill(-1);show('Práctica rápida')}}>Práctica rápida · 2D</button> <p>Elegí la cancha. Cada punto de desafío suma tres fichas para la tienda.</p><div className="arcadelist">{modes.map((m,i)=><button key={m} onClick={()=>arcade(i)}><Icon name={i?'target':'pad'}/>{m}<small>{localStorage['record'+i]||0}</small></button>)}</div></>}
  {dialog==='Desafío diario'&&<><small>{day()} · Récord local {localStorage['daily'+day()]||0}</small><h2>{modes[daily()]}</h2><p>{hints[daily()]}</p><button className="primary" onClick={()=>arcade(daily())}>Jugar desafío</button></>}

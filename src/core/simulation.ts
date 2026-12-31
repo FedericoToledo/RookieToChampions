@@ -1,3 +1,4 @@
+import {recordRank} from './ranking.ts'
 import { leagueFoe, playoffFoe } from './competition.ts';
 import { teams, weights } from '../data/catalog.ts';
 import { clamp, random, zero, type Career, type MatchConfig, type MatchResult, type Game } from './model.ts';
@@ -70,6 +71,7 @@ export function game(c: Career, competition: string, result?: MatchResult, bonus
     if (competition === 'Liga')
         win ? c.wins++ : c.losses++;
     if (!absent) {
+        recordRank(c,'player',line[1],line[3])
         c.xp += win ? 12 : 7;
         c.fatigue = clamp(c.fatigue + 2 + Math.round((75 - c.attributes[20]) / 20));
         c.form = clamp(c.form + (win ? 3 : -2));

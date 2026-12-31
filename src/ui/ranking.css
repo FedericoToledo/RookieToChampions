@@ -1,0 +1,25 @@
+.homeRanks{position:absolute;right:4.2vw;bottom:11%;width:clamp(276px,23vw,348px)}
+.rankPanel{background:linear-gradient(130deg,#151b25f2,#07090ded);border:1px solid #ffffff29;border-top:3px solid #ff742a;border-radius:10px;padding:15px 18px;box-shadow:0 15px 40px #0005;color:white}
+.rankHeading,.leaders h3,.leaders li{display:flex;align-items:center;gap:9px}
+.rankHeading{font:italic 23px var(--display);text-transform:uppercase}
+.rankHeading svg,.leaders li:first-child i{color:#ffc05b}
+.rankHeading span,.leaders h3 span{margin-left:auto;font:700 10px Arial;letter-spacing:1px;color:#b7bdca;text-transform:uppercase}
+.rankPeriod{display:flex;margin:12px 0;gap:4px}
+.rankPeriod button{flex:1;font-size:12px;min-height:34px;padding:6px;color:#d6dce6}
+.rankPeriod button[aria-pressed=true]{background:#ff742a;color:#111}
+.leaders h3{font:italic 18px var(--display);text-transform:uppercase;margin:12px 0 3px;letter-spacing:.6px}
+.leaders ol{margin:0;padding:0}
+.leaders li{border-top:1px solid #ffffff15;min-height:38px;font:13px Arial}
+.leaders li i{font:italic 19px var(--display);width:18px;color:#abb3c3}
+.leaders li div{min-width:0}
+.leaders li b,.leaders li span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.leaders li span{font-size:11px;color:#aeb7c6}
+.leaders li strong{margin-left:auto;font:italic 18px var(--display);color:#ffb876}
+.rankPanel p{margin:10px 0 0;color:#b7bdca;font-size:11px;line-height:1.4}
+.home .openRanks{display:none}
+@media(max-width:760px),(max-height:640px){
+ .homeRanks{display:none}
+ .home .openRanks{display:flex;position:absolute;right:4vw;top:76px;background:#090e19ea;border-color:#ffad5480;color:#ffbf66;padding:9px 13px;font-size:12px}
+ .modal .rankPanel{padding:8px;border:none;box-shadow:none;background:none}
+}
+@media(max-width:700px){.home .openRanks{top:66px}}

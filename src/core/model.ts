@@ -18,6 +18,7 @@ export type Career={
  budget:number,tactic:number,coachWins:number,coachTitles:number,coachSeasons:number,coachGames:string[],chapter:number,ending:boolean
 }
 export type MatchConfig={id:string,mode:number,team:string,foe:string,profile:Profile,attrs:number[],level:number,difficulty:number,score:number[],seconds:number,seed:number,archetype:number}
+export const neighborhoodCourt=(cfg:MatchConfig)=>cfg.id==='tryout'||cfg.id==='arcade-barrio'
 export type MatchResult={id:string,mode:number,score:number[],stats:number[],points:number}
 export const zero=()=>Array<number>(11).fill(0)
 export const clamp=(n:number,lo=0,hi=100)=>Math.min(hi,Math.max(lo,n))

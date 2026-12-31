@@ -204,7 +204,7 @@ export default function Match({ config, quality, quit, finish,openSettings,setti
  <span><i>{(team?config.foe:config.team).slice(0,2)}</i>{team?config.foe:config.team}</span>
  <b key={w.score[team]}>{w.score[team]}</b>
  {(w.owner>>1)===team&&<em/>}</div>)}
- <time className={w.time<=5?'urgent':''}>{w.time.toFixed(1)}<small>{w.halfCourt?'PRUEBA':m?'RELOJ':'4° CUARTO'}</small></time>
+ <time className={w.time<=5?'urgent':''}>{w.time.toFixed(1)}<small>{config.id==='arcade-barrio'?'BARRIO':w.halfCourt?'PRUEBA':m?'RELOJ':'4° CUARTO'}</small></time>
  <div className="ribbon">{m?modes[m]+' · '+w.points+' PTS '+(m===1?w.attempts+'/25':m===2?w.attempts+'/3':m===4?w.attempts+'/5':m===5?w.index+'/5':''):(w.halfCourt?'2 VS 2 · UN ARO / ':'2 VS 2  /  ')+(w.owner<0?'EN JUEGO':(defending?'DEFENDÉ':'ATACÁ →')+'  ·  '+Math.ceil(12-w.possession)+' s')}</div>
  </header>
  {!showcase&&(ongoing||paused||status==='intro')&&<>

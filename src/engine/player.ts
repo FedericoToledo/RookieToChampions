@@ -1,3 +1,4 @@
+import {neighborhoodCourt} from '../core/model.ts'
 import motion from './mixamo.json'
 import {handling} from './handling'
 import {handRig} from './hands'
@@ -233,7 +234,7 @@ export function player(scene:T.Scene,template:Plantel,i:number,cfg:MatchConfig){
   if(setting)setDepth=planted?smooth(charge/.48):0
   else if(!normalShot)setDepth=0
   const depth=setDepth*(setting?1:1-smooth((.67-a.pose)/.16))
-  const goalTeam=cfg.id==='tryout'?0:a.team
+  const goalTeam=neighborhoodCourt(cfg)?0:a.team
   const rim=basket(goalTeam)
   const shotTime=.67-a.pose
   const extension=smooth((shotTime-.055)/.145)

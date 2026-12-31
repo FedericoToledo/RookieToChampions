@@ -1,3 +1,4 @@
+import {neighborhoodCourt} from '../core/model.ts'
 import {preloadEffects} from '../vfx/manager'
 import * as T from 'three'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
@@ -34,8 +35,8 @@ function uniform(source:T.Texture,shorts:boolean,cfg:MatchConfig,i:number,low:bo
  const team=teams.find(t=>t.name===club)
  const home=teams.find(t=>t.name===cfg.team)
  const clash=away&&home&&new T.Color(home.color).getHSL({h:0,s:0,l:0}).l>.8
- const color=cfg.id==='tryout'?(away?'#952e22':'#85898e'):away?clash?'#141e37':'#f7f6ef':team?.color??'#133c88'
- const accent=cfg.id==='tryout'&&!away?'#444950':away?team?.color??'#b3232d':team?.trim??'#ff7b29'
+ const color=neighborhoodCourt(cfg)?(away?'#952e22':'#85898e'):away?clash?'#141e37':'#f7f6ef':team?.color??'#133c88'
+ const accent=neighborhoodCourt(cfg)&&!away?'#444950':away?team?.color??'#b3232d':team?.trim??'#ff7b29'
  const light=new T.Color(color).getHSL({h:0,s:0,l:0}).l>.62||color==='#fdb927'||color==='#facd08'
  const ink=light?'#131d33':'#ffffff'
  const size=low?512:1024

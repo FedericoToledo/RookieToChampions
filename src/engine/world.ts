@@ -1,3 +1,4 @@
+import {neighborhoodCourt} from '../core/model.ts'
 import {Effects} from '../vfx/events.ts'
 import {cheerSeconds} from './crowd.ts'
 import {ratings,jumpState,prepareJump,verticalStep} from './athletics.ts'
@@ -100,7 +101,7 @@ export class World {
     get offense(){
         return ![6,8].includes(this.mode)&&(this.owner===0||this.owner===1||[1,2,4,5,9].includes(this.mode))
     }
-    get halfCourt(){return this.cfg.id==='tryout'&&this.matchPlay}
+    get halfCourt(){return neighborhoodCourt(this.cfg)&&this.matchPlay}
     private goal(team:number){return this.halfCourt?0:team}
     get matchPlay(){return this.mode===0||this.mode===3||this.mode===10}
     pursuing = false

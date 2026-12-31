@@ -267,8 +267,8 @@ test('turbo enciende fuego al arrancar y en cada paso',()=>{
 })
 
 test('ingreso callejero: cuatro jugadores, un aro, saque de ambos equipos y regreso al club',()=>{
- for(const shooter of [0,2]){
-  const w=new World({...world().cfg,id:'tryout'}),k=new Controls()
+ for(const id of ['tryout','arcade-barrio'])for(const shooter of [0,2]){
+  const w=new World({...world().cfg,id}),k=new Controls()
   assert.equal(w.players.length,4)
   assert.equal(w.halfCourt,true)
   w.reset(shooter)

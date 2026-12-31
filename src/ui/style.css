@@ -194,3 +194,5 @@ body[data-motion="Instantánea"] *,body[data-motion="Instantánea"] *::before{an
 .loading:after,.cover [role=status]:after{content:'';display:block;position:absolute;left:38%;width:24%;height:3px;background:#ff7628;animation:loadPulse 1s ease-in-out infinite alternate}
 .loading:after{top:62%}
 @keyframes loadPulse{from{scale:.15 1;opacity:.4}to{scale:1 1;opacity:1}}
+
+.arcadelist .barrioMode{grid-column:span 2;grid-row:2;background:#15343c;border-color:#36d9c1;color:#fff}

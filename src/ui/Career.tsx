@@ -6,13 +6,13 @@ import { archetypes, training, teams, stats, stages, positions, skills, styles }
 import { events } from '../data/events';
 import type { Career, MatchConfig } from '../core/model';
 import { advance, decisive, headline, international, legacyName, managing, tier, type Action } from '../core/career';
-import { opponent, rating, risk, market, config } from '../core/simulation';
+import { seasonResults, opponent, rating, risk, market, config } from '../core/simulation';
 import { table } from '../core/competition';
 import { exportSave } from '../core/save';
 import { Icon, Bar, Cards, Jersey, Modal, Crest, money, type IconName } from './common';
 import { Appearance } from './Create';
 import {GameFlowDirector} from '../core/GameFlowDirector'
-import Quick, { games2d } from './Quick';
+import Quick, { games2d,PracticeList } from './Quick';
 import { sound } from './audio';
 const tabs: [
     IconName,
@@ -33,7 +33,10 @@ export default function Hub({ c:current, update, play, difficulty }: {
     useEffect(()=>{if(quick>=0)document.querySelector('.rapid')?.scrollIntoView({block:'center'})},[quick])
     const [book,setBook]=useState(false)
     const p = c.profile, t = teams[p.team], step = c.step, dt = managing(c), ret = c.mode === 'Retiro', event = events[c.choices[0]];
-    const title = c.ending ? 'Una última función' : step < 0 ? 'Elegí tu arquetipo' : stages[step];
+    const stage=step+1+Number(step>=5)+Number(step>=7)-Number(!!c.prep)
+    const results=seasonResults(c)
+    const opening=config(c,0,difficulty).score
+    const title = c.prep==='video'?'Lectura del rival':c.prep==='court'?'Circuito de cancha':c.ending ? 'Una última función' : step < 0 ? 'Elegí tu arquetipo' : stages[step];
     const plan=GameFlowDirector.inspect(c)
     const submit = (a: Action = {}) => {
         const next = advance(c, a);
@@ -60,13 +63,18 @@ export default function Hub({ c:current, update, play, difficulty }: {
     const dest = teams.filter(x => x.l === t.l);
     const action = (name: string, choice = 0) => submit({ action: name, choice });
     function content() {
+        if(c.prep)return <>
+          <p>{c.prep==='video'?'Estudiá la defensa antes del entretiempo. Si ganás, sumás 2 de inteligencia.':'Afiná los reflejos antes del clásico. Si ganás, sumás 2 de agilidad.'}</p>
+          <p>{c.injury?'Estás en recuperación. Podés simular esta etapa.':'El ganador se lleva un punto para el clásico. Simular deja el marcador igual.'}</p>
+          <div className="actions">{challenge()}{go('Simular preparación')}</div>
+        </>
         if (decisive(c)) {
             const injured = c.injury > 0;
             const foe=opponent(c),awayId=teams.findIndex(a=>a.name===foe)
 
             return <><small>{c.ending ? 'Partido homenaje' : step === 12 ? 'Serie ' + c.series.join(' – ') + ' · Partido ' + (c.series[0] + c.series[1] + 1) : step === 13 ? international(c) : step === 8 ? 'Duelo con ' + c.rival : step === 11 ? 'Semifinal · Al mejor de cinco' : c.season === 1 ? 'Tu debut profesional' : 'Debut de temporada'}</small>
  <div className="versus"><div>{awayId>=0&&<Crest id={p.team}/>}<h2>{step === 13 && !c.ending ? p.country : t.name}</h2></div><em>VS</em><div>{awayId>=0&&<Crest id={awayId}/>}<h2>{foe}</h2></div></div>
- <p>{injured?'Te quedan '+c.injury+' fechas de recuperación.':plan.special?(step===12&&!c.ending?'Perdés por dos. Quedan 8,4 segundos.':'Entrás con el marcador empatado. Quedan 32 segundos.'):'Una posesión puede cambiar la historia.'}</p>
+ <p>{injured?'Te quedan '+c.injury+' fechas de recuperación.':plan.special?((opening[0]===opening[1]?'Desempatá el partido':opening[0]>opening[1]?'Defendé la ventaja':'Remontá el partido')+'. Quedan 32 segundos.'):'Una posesión puede cambiar la historia.'}</p>
  <div className="actions">{plan.special?<button className="primary" onClick={()=>launch()}><Icon name="pad"/>Jugar en 3D</button>:challenge()}<button data-next className={injured ? 'primary' : ''} onClick={() => submit()}>{injured ? 'Seguir desde el banco' : 'Simular'}</button></div></>;
         }
         switch (step) {
@@ -93,11 +101,13 @@ export default function Hub({ c:current, update, play, difficulty }: {
     return <div className="hub">
  {book&&<Modal title="Clubes" close={()=>setBook(false)}><Clubs start={p.team}/></Modal>}
  <header className="profile panel"><div className="ovr">{rating(c)}<small>MED</small></div><Crest id={p.team}/><div><small>{dt ? c.mode : positions[p.pos] + ' · #' + p.number} &nbsp; / &nbsp; {p.country} · {c.age} años</small><h2>{p.first} {p.last}</h2><span>{t.name} · {t.league}</span></div><div className="year"><small>{dt ? 'Dirección técnica' : 'Temporada ' + c.season}</small><h2>{c.year}</h2><span>{dt ? money(c.budget) : 'Fama ' + Math.round(c.fame) + ' · ' + (c.called ? 'Convocado' : 'Sin convocatoria')}</span></div></header>
- {!dt && <nav className="tools">{tabs.map(([icon, name], i) => ret && [4, 5, 6, 8].includes(i) || c.ending && i === 8 ? null : <button key={i} disabled={quick>=0} onClick={() => i === 7 ? exportSave(c) : open(i)}><Icon name={icon} size={17}/>{name}</button>)}</nav>}
+ {!dt && <button className="primary infoButton" disabled={quick>=0} aria-haspopup="dialog" aria-expanded={tab===9} onClick={()=>open(9)}><Icon name="chart"/>Info<Icon name="next"/></button>}
+ {tab===9&&<Modal title="Info" close={()=>open(-1)}><nav className="tools infoGrid">{tabs.map(([icon, name], i) => ret && [4, 5, 6, 8].includes(i) || c.ending && i === 8 ? null : <button key={i} disabled={quick>=0} onClick={() => i === 7 ? exportSave(c) : open(i)}><Icon name={icon} size={17}/>{name}</button>)}</nav></Modal>}
  {dt ? <section className="panel"><small>{c.coachWins} victorias · {c.coachTitles} títulos</small><h2 className="fxTitle"><Streak key={c.year+'-'+p.team+'-'+c.wins+'-'+c.losses} art={c.managerFinal?'reloj_posesion':c.mode==='Entrenador'?'silbato_entrenador':'tabla_jugadas'}/>Desde el banco</h2><button onClick={()=>setBook(true)}>Ver clubes y camisetas</button>{c.managerFinal ? <><small>Último minuto · Final</small><h1>{c.managerFinal[1]} – {c.managerFinal[2]}</h1><p>Pediste tiempo muerto. Quedan cinco segundos. ¿Qué jugada preparás?</p>{[0, 1, 4].map((j, i) => <button key={j} className="decision" onClick={() => action('timeout', j)}>{['Penetración', 'Triple desde la esquina', 'Pase al poste'][i]} · {c.roster[j].name} · MED {c.roster[j].level}</button>)}</> : <><div className="fields"><label>Táctica<select value={c.tactic} onChange={e => action('tactic', +e.target.value)}>{['Salida rápida · Base', 'Juego interior · Pívot', 'Perímetro · Escolta'].map((n, i) => <option key={n} value={i}>{n}</option>)}</select></label><label>Ofertas de trabajo<select value={p.team} onChange={e => action('switch', +e.target.value)}>{teams.map((a, i) => (i === p.team || i === rivalId(p.team) || i === (p.team + 4) % teams.length) && <option key={i} value={i}>{a.name}</option>)}</select></label></div>
  {c.roster.map((r, i) => <div className="row" key={i}><span>{r.number&&"#"+r.number+" "}{r.name} · {r.age} · {positions[r.pos]} · MED {r.level}</span><button onClick={() => action('minutes', i)}>{r.minutes} min +4</button><button disabled={c.budget < 10000} onClick={() => action('develop', i)}>+2 · $10 mil</button><button disabled={c.budget < 35000} onClick={() => action('recruit', i)}>Reemplazar · $35 mil</button></div>)}<div className="actions"><button className="primary" onClick={() => action('prepare')}>Dirigir con final interactiva</button><button onClick={() => action('direct')}>Dirigir temporada</button></div></>}{c.coachGames.map(x => <p key={x}>{x}</p>)}</section> :
             ret ? <section className="panel"><small>Tu legado · {c.legacy}</small><h1 className="fxTitle"><Streak art="trofeo_laurel_oro"/>{legacyName(c.legacy)}</h1><h3>{c.history.length} temporadas · {c.stats[0]} partidos · {c.stats[1]} puntos · {c.stats[9]} títulos</h3><p>{(c.stats[1] / Math.max(1, c.stats[0])).toFixed(1)} puntos por partido · {c.stats[10]} MVP · Patrimonio {money(c.money + c.property * 40000)}</p><p>{[...new Set(c.history.map(h => teams[h.team].name))].join(' · ')} · Rival histórico, {c.rival} · {c.duels.join(' – ')}</p>{c.legacy >= 1550 && <h3 className="gold">Tu camiseta sube al techo · #{p.number}</h3>}<button className="primary" onClick={() => action('coach')}>Seguir como entrenador</button></section> :
-                <div className="layout"><main key={step + '-' + c.games.length + '-' + c.ending} className="panel moment"><small>{styles[p.style]} &nbsp; / &nbsp; {step < 0 ? 'Origen' : ('0' + (step + 1)).slice(-2) + ' de 18'}</small><h1 className="fxTitle"><Streak key={quick} art={c.ending?'anillo_campeon':careerArt(step)}/>{title}</h1>{c.mode === 'Historia' && <p className="gold">Capítulo {c.chapter + 1} · {mission[c.chapter]}</p>}<div className="flowTrack"><span>Entrenamiento 3D · {plan.trained?'Completado':step>6?'Omitido':'Trabajo especial'} / Partido 3D · {plan.played?'Completado':step>8?'Omitido':'El clásico'}</span></div>
+                <div className="layout"><main key={stage + '-' + c.games.length + '-' + c.ending} className="panel moment"><small>{styles[p.style]} &nbsp; / &nbsp; {step < 0 ? 'Origen' : ('0' + stage).slice(-2) + ' de 20'}</small><h1 className="fxTitle"><Streak key={quick} art={c.prep==='video'?'tabla_jugadas':c.prep==='court'?'conos':c.ending?'anillo_campeon':careerArt(step)}/>{title}</h1>{c.mode === 'Historia' && <p className="gold">Capítulo {c.chapter + 1} · {mission[c.chapter]}</p>}<div className="flowTrack"><span>Entrenamiento 3D · {plan.trained?'Completado':step>6?'Omitido':'Trabajo especial'} / Partido 3D · {plan.played?'Completado':step>8?'Omitido':'El clásico'}</span></div>
+ {step>=3&&step<=8&&!c.ending&&quick<0&&<div className="matchLead"><span>Clásico 3D · Inicio</span><strong>{opening.join(' – ')}</strong><span>{results.filter(Boolean).length} G · {results.filter(x=>!x).length} P</span></div>}
  {quick>=0?<Quick c={c} kind={quick} resolve={attempt=>{
     hold(c)
     update(advance(c,{attempt}))
@@ -109,7 +119,8 @@ export default function Hub({ c:current, update, play, difficulty }: {
  {plan.clinic&&<div className="campus"><small>Entrenamiento 3D de la temporada</small><p>Elegí una práctica de triples o volcadas.</p><div className="actions"><button onClick={()=>launch(1)}>Concurso de triples</button><button onClick={()=>launch(2)}>Concurso de volcadas</button></div></div>}
  {content()}</>}{c.news.length > 0 && <footer className="news" key={c.news[0]}><Icon name="zap" size={17}/>{c.news[0]}</footer>}</main>
  <aside className="panel"><small>Hinchada · {tier(c.fans)}</small><Bar name="Idolatría" n={c.fans}/><Bar name="Química" n={c.chem}/><hr /><Bar name="Forma" n={c.form}/><Bar name="Fatiga" n={c.fatigue}/><Bar name="Moral" n={c.mood}/><Bar name="Adaptación" n={c.adapt}/><p>{c.injury ? 'Lesión · ' + c.injury + ' fechas' : 'Riesgo de lesión · ' + risk(c) + '%'}</p><hr /><small>Saldo · {money(c.money)}</small><p>{money(c.contract.pay)} / mes · {c.legacy} legado</p><small>{Math.round(c.fame ** 2 * 71 + c.stats[1] * 4).toLocaleString('es-AR')} seguidores de redes sociales</small></aside></div>}
- {tab >= 0 && <Modal title={tabs[tab]?.[1] ?? (tab === 10 ? 'Pruebas rápidas' : 'Campus extraordinario')} close={() => open(-1)}>
+ {tab >= 0 && tab!==9 && <Modal key={tab} title={tabs[tab]?.[1] ?? (tab === 10 ? 'Pruebas rápidas' : 'Campus extraordinario')} close={() => open(-1)}>
+ {tab<9&&<button className="infoBack" onClick={()=>open(9)}><Icon name="back" size={16}/>Volver a Info</button>}
  {tab === 0 && <><p>Carrera / Temporada</p>{stats.map((s, i) => <div className="row" key={s}>{s}<b>{c.stats[i]} / {c.annual[i]}</b></div>)}<h3>Atributos · {c.xp} XP</h3>{skills.map((s, i) => <Bar key={s} name={s} n={c.attributes[i]}/>)}</>}
  {tab === 1 && <>{c.history.map(y => <p key={y.year}>{y.year} · {teams[y.team].name} · {y.stats[1]} pts · {y.awards.join(', ') || y.headline}</p>)}<h3>Noticias</h3>{c.log.map((x, i) => <p key={i}>{x}</p>)}{!c.log.length && <p>Tu historia empieza con el arquetipo.</p>}</>}
  {tab === 2 && <><button onClick={()=>{open(-1);setBook(true)}}>Ver clubes y camisetas</button><p>Rival · {c.rival} · {c.duels.join(' – ')} en clásicos</p></>}
@@ -119,7 +130,7 @@ export default function Hub({ c:current, update, play, difficulty }: {
  {tab === 5 && <><h3>Valor {money(market(c))}</h3><p>{c.contract.role} · {c.contract.minutes} min · {c.contract.years} año(s) · {money(c.sponsor)} de patrocinio mensual · {c.property} propiedades</p>{c.season>1&&<button disabled={c.transfer} onClick={() => action('transfer')}>{c.transfer ? 'Traspaso pedido' : 'Pedir traspaso'}</button>}<h3>Inversiones</h3>{['Propiedad · $40 mil · +$400 al mes', 'Preparador · $22 mil · Mejora el progreso', 'Línea propia · $60 mil · Requiere 20 de fama · +$1.300 al mes'].map((x, i) => <button className="decision" key={i} disabled={c.money < [40000, 22000, 60000][i] || i === 1 && c.trainer || i === 2 && c.fame < 20} onClick={() => action('buy', i)}>{x}</button>)}</>}
  {tab === 6 && <div className="fields"><Appearance p={p} change={profile => update({ ...c, profile, rev: c.rev + 1 })}/></div>}
  {tab === 8 && <><p>Después del homenaje termina tu carrera de jugador. Tus estadísticas se conservan.</p><button className="primary" onClick={() => action('retire')}>Preparar despedida</button></>}
- {tab === 10 && <div className="fields">{games2d.map((name, i) => <button key={i} onClick={() => { open(-1); q(i); }}>{name}</button>)}</div>}
+ {tab === 10 && <PracticeList select={i=>{open(-1);q(i)}}/>}
 
  </Modal>}
 

@@ -7,6 +7,7 @@ export type Offer={team:number,pay:number,years:number,minutes:number,role:strin
 export type Game={id:string,competition:string,foe:string,score:number[],stats:number[]}
 export type Year={year:number,team:number,rank:number,games:Game[],stats:number[],awards:string[],income:number,rating:number,headline:string}
 export type Career={
+ prep?:'video'|'court',
  rankings?:import('./ranking.ts').Rankings,
  flow:import('./GameFlowDirector.ts').Flow,version:5,id:string,rev:number,seed:number,profile:Profile,mode:'Jugador'|'Historia'|'Entrenador'|'Manager general'|'Retiro',
  year:number,age:number,step:number,season:number,attributes:number[],potential:number,archetype:number,

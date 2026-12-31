@@ -18,6 +18,8 @@ export function readSave(data: unknown): Career {
     if(old.version===4){migrateClubs(c);old.version=5}
     if(c.profile&&c.profile.face===undefined)c.profile.face=0
     const valid = (a: number[], n: number) => Array.isArray(a) && a.length === n && a.every(Number.isFinite);
+    if(c.prep!==undefined && !(c.step===5&&c.prep==='video'||c.step===7&&c.prep==='court'))
+        throw Error('Preparación fuera de temporada.')
     if (c.version !== 5 || !validFlow(c.flow) || typeof c.id !== 'string' || !Number.isInteger(c.rev) || !Number.isInteger(c.seed) || !Number.isInteger(c.step) || c.step < -1 || c.step > 17 ||
         !teams[c.profile.team] || !Number.isInteger(c.profile.pos) || c.profile.pos < 0 || c.profile.pos > 4 || typeof c.profile.first !== 'string' || typeof c.profile.last !== 'string' ||
         !valid(c.attributes, skills.length) || c.attributes.some(x => x < 1 || x > 99) || !valid(c.stats, 11) || !valid(c.annual, 11) || !valid(c.series, 2) || !valid(c.duels, 2) || !c.clubs || Object.values(c.clubs).some(r => !Array.isArray(r) || r.length !== 10) ||

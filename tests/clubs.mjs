@@ -58,7 +58,7 @@ try{
  await p.locator('.profile').waitFor()
  assert.match(await p.locator('.profile').innerText(),/Chicago Bulls/i)
  await p.reload()
- await click('Plantel')
+ await click('Info');await click('Plantel')
  await click('Ver clubes y camisetas')
  await p.locator('.clubHero').waitFor()
  await shot('career-clubs')

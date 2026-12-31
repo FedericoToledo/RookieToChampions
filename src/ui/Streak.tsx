@@ -5,7 +5,7 @@ export const menuArt = ['balon_fuego','zapatillas_fuego','silbato_entrenador','t
 const dialogs: Record<string,string> = {
   'Entrenador':menuArt[2], 'Manager general':menuArt[3], 'Partido arcade':menuArt[4],
   'Desafío diario':menuArt[5], 'Salón de la fama':menuArt[6], 'Tienda de personalización':menuArt[7],
-  'Clubes':'tribuna', 'Ranking':'trofeo_copa_cintas', 'Mis partidas':'trofeo_cristal',
+  'Info':'tabla_jugadas', 'Clubes':'tribuna', 'Ranking':'trofeo_copa_cintas', 'Mis partidas':'trofeo_cristal',
   'Login':'balon_hielo', 'Registro':'munequeras', 'Mi cuenta':'medalla',
   'Ajustes':'inflador_balon', 'Práctica rápida':'conos', 'Pruebas rápidas':'conos',
   'Campus extraordinario':'mancuernas', 'Estadísticas':'trofeo_torre_negro_oro',
@@ -21,7 +21,8 @@ const season = ['trompeta','mancuernas','banco','tribuna','aro_red_balon','bebid
 export const careerArt = (step:number) => season[step] ?? 'zapatillas'
 export const drills = ['aro_red_balon','tabla_jugadas','silbato_entrenador','balon_hielo','munequeras_fuego',
   'conos','aro_red','balon_roto','reloj_posesion','munequeras','aro_red_balon_fuego','zapatillas_fuego',
-  'rodilleras','vendas','balon_fuego','medias','tabla_jugadas','mancuernas','trofeo_volcada_bronce','trofeo_copa_oro']
+  'rodilleras','vendas','balon_fuego','medias','tabla_jugadas','mancuernas','trofeo_volcada_bronce','trofeo_copa_oro',
+  'conos','banco','reloj_posesion','medias','tribuna','balon_fuego','aro_red_balon','rodilleras','tabla_jugadas','zapatillas_fuego']
 
 function theme(art:string){
   if(art==='balon_roto')return 'miss'

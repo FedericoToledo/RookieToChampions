@@ -5,7 +5,7 @@ import {KeySettings} from './ui/KeySettings'
 import {Clubs,ClubPicker} from './ui/Clubs'
 import {Crest} from './ui/Uniform'
 import {exhibitConfig} from './engine/showcase'
-import Quick,{games2d} from './ui/Quick'
+import Quick,{PracticeList} from './ui/Quick'
 import {createRoot} from 'react-dom/client'
 import {Component,type ReactNode,lazy,Suspense,useState,useEffect,useRef} from 'react'
 import {Icon,Modal,Embers,type IconName} from './ui/common'
@@ -151,7 +151,7 @@ function App(){
  function arcade(i:number,barrio=false){
  const isDay=dialog==='Desafío diario'
  const cfg:MatchConfig={id:isDay?day():keyId(),mode:i,team:teams[0].name,foe:teams[1].name,profile:{...defaultProfile,shoes},attrs:Array(30).fill(82),level:82,difficulty:isDay?1:difficulty,score:i===7?[98,99]:[0,0],seconds:[60,75,45,95,30,45,35,5,30,30,90][i],seed:isDay?Number(day().replaceAll('-','')):Date.now()>>>0,archetype:1}
- if(barrio)Object.assign(cfg,{id:'arcade-barrio',team:'Grises',foe:'Colorados',seconds:75})
+ if(barrio)Object.assign(cfg,{id:'arcade-barrio',difficulty:0,team:'Grises',foe:'Colorados',seconds:75})
  play(cfg);show('')
  }
  function finish(r:MatchResult){
@@ -185,7 +185,7 @@ function App(){
  {list.length===0&&<p>Todavía no tenés partidas guardadas.</p>}{list.map(c=><div key={c.id} className="row"><span>{c.profile.first} {c.profile.last} · {c.mode}<br/>{teams[c.profile.team].name} · {c.year}</span><button onClick={()=>open(c)}>Continuar</button><button aria-label="Exportar" onClick={()=>exportSave(c)}><Icon name="download"/></button></div>)}</>}
  {dialog==='Ajustes'&&<>{<button onClick={()=>{localStorage.sound=audio?'off':'on';toggle(!audio)}}><Icon name={audio?'on':'off'}/>{audio?'Silenciar':'Activar sonido'}</button>}<label>Animación<select value={motion} onChange={e=>motionSet(e.target.value)}><option>Completa</option><option>Reducida</option><option>Instantánea</option></select></label><label>Hardware · gráficos 3D<select value={quality} onChange={e=>setQuality(tier(e.target.value))}><option value="Alta">Gama alta · Detalle</option><option value="Media">Gama media · Equilibrio</option><option value="Baja">Gama baja · Rendimiento</option></select></label><p>{profiles[quality].description}</p><label>Dificultad{match?" (próximo partido)":""}<select value={difficulty} onChange={e=>level(+e.target.value)}>{['Barrio','Profesional','Leyenda'].map((x,i)=><option key={x} value={i}>{x}</option>)}</select></label><KeySettings/><p>Los cambios se guardan en este dispositivo.</p></>}
  {['Entrenador','Manager general'].includes(dialog)&&<><p>{dialog==='Entrenador'?'Armá la rotación, elegí la táctica y desarrollá juveniles.':'Administrá el presupuesto y los fichajes del club.'}</p>{dialog==='Entrenador'&&<label>Nombre del técnico<input value={coachName} maxLength={20} placeholder={defaultProfile.first+' '+defaultProfile.last} onChange={e=>setCoachName(e.target.value)}/></label>}<ClubPicker id={club} select={chooseClub}/><div className="formation"><Crest id={club}/><button className="primary" onClick={()=>make({...defaultProfile,team:club,...(dialog==='Entrenador'&&coachName.trim()?{first:coachName.trim(),last:''}:{})},dialog as Career['mode'])}>Empezar en {teams[club].name}</button></div>{list.filter(c=>c.mode===dialog).map(c=><button className="decision" key={c.id} onClick={()=>open(c)}>Continuar · {c.profile.first} {c.profile.last} · {teams[c.profile.team].name} · {c.year}</button>)}</>}
- {dialog==='Práctica rápida'&&(drill<0?<div className="fields practiceList">{games2d.map((x,i)=><button key={i} onClick={()=>setDrill(i)}>{x}</button>)}</div>:<Quick c={demo} practice kind={drill} done={()=>setDrill(-1)}/>)}
+ {dialog==='Práctica rápida'&&(drill<0?<PracticeList select={setDrill}/>:<Quick c={demo} practice kind={drill} done={()=>setDrill(-1)}/>)}
  {dialog==='Partido arcade'&&<><button className='primary' onClick={()=>{setDrill(-1);show('Práctica rápida')}}>Práctica rápida · 2D</button> <p>Elegí la cancha. Cada punto de desafío suma tres fichas para la tienda.</p><div className="arcadelist">{modes.map((m,i)=><button key={m} onClick={()=>arcade(i)}><Icon name={i?'target':'pad'}/>{m}<small>{localStorage['record'+i]||0}</small></button>)}<button className="barrioMode" onClick={()=>arcade(0,true)}><Icon name="pad"/>2 vs 2 en el barrio<small>{localStorage.recordBarrio||0}</small></button></div></>}
  {dialog==='Desafío diario'&&<><small>{day()} · Récord local {localStorage['daily'+day()]||0}</small><h2>{modes[daily()]}</h2><p>{hints[daily()]}</p><button className="primary" onClick={()=>arcade(daily())}>Jugar desafío</button></>}
  {dialog==='Salón de la fama'&&<><p>Clasificación local por legado</p>{list.length?[...list].sort((a,b)=>b.legacy-a.legacy).map((c,i)=><div className="row" key={i}><b>{i+1}. {c.profile.first} {c.profile.last}</b>{legacyName(c.legacy)} · {c.legacy}</div>):<p>Tu primera carrera va a inaugurar el salón.</p>}<h3>Récords de arcade</h3>{modes.map((x,i)=><div className="row" key={x}>{x}<b>{localStorage['record'+i]||0}</b></div>)}</>}

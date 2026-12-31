@@ -1,0 +1,31 @@
+.extraLabel{font:700 15px/1.3 Arial;color:#ffbe74;margin:6px 0 13px}
+.extraGrid,.lanes,.hands{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr));max-width:380px;margin:auto}
+.extraGrid button,.hands button{font:22px var(--display);padding:10px 2px;min-height:55px;border-color:#607289;background:#1c3049}
+.extraGrid button[aria-pressed=true],.hands button[aria-pressed=true]{background:var(--orange);color:#15121a;border-color:#ffb35c}
+.fourCols{grid-template-columns:repeat(4,minmax(0,1fr))}
+.extraGrid .bib{background:#0e518d;clip-path:polygon(25% 0,40% 7%,60% 7%,75% 0,100% 18%,90% 39%,80% 34%,80% 100%,20% 100%,20% 34%,10% 39%,0 18%);border:0}
+.extraGrid .bib:disabled{background:#1e242c;color:#8390a3}
+.lights{max-width:240px}
+.lights button{aspect-ratio:1;color:#475669;font-size:34px;padding:3px}
+.lights button[aria-pressed=true]{color:#fff2af;box-shadow:inset 0 0 25px #ffb638,0 0 12px #f90a}
+.lanes button{height:205px;padding:0;border:1px dashed #fcd7a3;background:repeating-linear-gradient(#864226 0 15px,#964924 15px 30px)}
+.lanes button[aria-pressed=true]{border:2px solid #88eb97;box-shadow:inset 0 0 18px #54f6bb44}
+.lanes i{position:absolute;left:50%;translate:-50% 0;width:32px;height:33px;clip-path:polygon(44% 0,56% 0,88% 85%,100% 85%,100% 100%,0 100%,0 85%,12% 85%);background:linear-gradient(#ff7512 35%,#fff 35% 50%,#fa6412 50% 80%,#512711 80%)}
+.lanes .orb{left:50%;top:85%}
+.clockDigits{font:56px monospace;letter-spacing:3px;background:#070f19;color:#ff964f;border:1px solid #536173;margin:10px auto 18px;max-width:255px;border-radius:9px}
+.rapid[data-game="22"]:has(.clockRunning) :is(header b,.qtime){visibility:hidden}
+.passLane{position:relative;height:176px;border-radius:5px;background:linear-gradient(90deg,transparent 49.5%,#ffdbaf73 49.5% 50.5%,transparent 50.5%),#7f4329;margin:0 auto 12px;max-width:420px}
+.passLane b,.qplay .passDiagram button{position:absolute;translate:-50% -50%;border:2px solid #b5e1ff;border-radius:50%;background:#075997;display:grid;place-items:center;width:40px;height:40px;padding:0;font:19px var(--display)}
+.passLane b{top:18%}
+.qplay .jumpBall{width:100%;height:202px;align-items:end;font:30px var(--display);background:radial-gradient(ellipse,#304156,#101a29)}
+.jumpBall .orb{top:52%;left:50%;scale:1.7}
+.qplay .jumpBall[data-go=true]{color:#0b1b18;background:#51eca4}
+.jumpBall[data-go=true] .orb{top:22%;transition:top .2s}
+.defensePick button,.hands button{font:700 clamp(12px,3.5vw,16px) Arial;overflow-wrap:anywhere}
+.passDiagram{position:relative;max-width:232px;aspect-ratio:1;margin:auto}
+.passDiagram svg{width:100%;height:100%}
+.qplay .passDiagram button[aria-pressed=true]{background:#ff741d;opacity:1;color:#131016;border-color:#ffce83}
+.hands{grid-template-columns:1fr 1fr}
+.ladder{display:flex;gap:3px;margin:20px 0}
+.ladder i{height:30px;flex:1;background:#444f62;transform:skew(-8deg)}
+.ladder i.filled{background:#56e7ab}

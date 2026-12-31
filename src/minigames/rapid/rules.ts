@@ -1,4 +1,6 @@
-export const games2d=['El tiro perfecto','La pizarra del entrenador','Encontrá al compañero libre','La generala del básquet','El mano a mano','Cuatro en línea táctico','El rebote decisivo','La pelota impredecible','El triple sobre la bocina','El robo perfecto','Concurso de tiros libres','El crossover','Defensa de zona','El tapón','El pase imposible','El vestuario','La jugada secreta','El rey de la pintura','El premio a la mejor jugada','El camino al campeonato']
+export const games2d=['El tiro perfecto','La pizarra del entrenador','Encontrá al compañero libre','La generala del básquet','El mano a mano','Cuatro en línea táctico','El rebote decisivo','La pelota impredecible','El triple sobre la bocina','El robo perfecto','Concurso de tiros libres','El crossover','Defensa de zona','El tapón','El pase imposible','El vestuario','La jugada secreta','El rey de la pintura','El premio a la mejor jugada','El camino al campeonato',
+ 'Slalom de conos','Quinteto justo','Cinco segundos','Orden de salida','Luces del estadio',
+ 'Pase adelantado','Salto inicial','Cerrá la jugada','Ronda de pases','Escalera de bandejas']
 export const help=[
  'Frená el indicador en verde. En amarillo decide tu puntería. El centro es perfecto.',
  'Mirá el recorrido y repetí las casillas en orden. Podés verlo una vez más.',
@@ -19,7 +21,17 @@ export const help=[
  'Girá los tramos de la pizarra hasta unir la pelota y el aro por la ruta marcada.',
  'Mantené apretado para empujar y soltá para ceder. Sumá tres segundos en la zona verde.',
  'Elegí tres jugadas que le gusten al jurado y presentá tu compilado.',
- 'Superá las cinco fases. Cada cruce cambia la consigna y una derrota te deja afuera.'
+ 'Superá las cinco fases. Cada cruce cambia la consigna y una derrota te deja afuera.',
+ 'Elegí un carril libre antes de que los conos lleguen a tu pelota. Pasá cinco filas.',
+ 'Elegí cinco jugadores que sumen exactamente el presupuesto marcado. Tocá de nuevo para quitar.',
+ 'Iniciá la cuenta y frenala a los cinco segundos. El reloj se oculta después del primer segundo.',
+ 'Tocá las camisetas de menor a mayor dorsal. Dos errores te dejan afuera.',
+ 'Encendé las nueve luces. Cada toque invierte esa luz y sus vecinas en cruz.',
+ 'Pasá al compañero que se mueve arriba. La pelota tarda medio segundo en llegar. Acertá dos de tres.',
+ 'Cuando aparezca SALTÁ, tocá la pelota antes que el rival. Si te adelantás, perdés.',
+ 'Elegí la defensa que frena cada ataque. Ganá tres de cuatro posesiones.',
+ 'Recorré cada línea una sola vez pasando la pelota entre jugadores. Podés deshacer pases.',
+ 'Alterná las manos hasta completar la escalera. Un toque con la misma mano te hace bajar un peldaño.'
 ]
 export const sequence=(n:number,fn:(i:number)=>number)=>Array.from({length:n},(_,i)=>fn(i))
 export const hash=(s:number,i:number)=>((Math.imul((s+i*21799)^((s+i*21799)>>>13),0x5bd1e995)>>>0)/4294967296)

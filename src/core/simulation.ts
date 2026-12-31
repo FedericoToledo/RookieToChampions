@@ -27,13 +27,29 @@ export function opponent(c: Career) {
     const list = teams.filter(x => x.l === teams[t].l && x !== teams[t]);
     return list[(c.season + c.step) % list.length].name;
 }
-export const matchId = (c: Career) => [c.id, c.season, c.step, c.games.length, c.ending ? 1 : 0, c.flow.history.length].join('-');
+export const matchId = (c: Career) => [c.id, c.season, c.step, c.games.length, c.ending ? 1 : 0, c.flow.history.length,c.prep].filter(x=>x!==undefined).join('-');
+
+// The 3D training session resets the cycle, but not the season's scoreboard.
+export function openingScore(results:boolean[],base=0):[number,number]{
+    const wins=results.filter(Boolean).length
+    return [base+wins,base+results.length-wins]
+}
+export function seasonResults(c:Career){
+    return c.flow.history.filter(x=>x.season===c.season&&x.format==='2D'&&x.step<8).map(x=>x.won)
+}
+export function leagueDifficulty(league:number,setting:number){
+    // Liga Nacional, NBA, G League, NCAA, ACB, NBB, LBA, Élite, Grecia, Turquía, NBL, CBA
+    const level=[.8,1.9,1,.35,1.55,.85,1.35,1.35,1.3,1.3,1.1,.9][league]??1
+    return clamp(level+(setting-1)*.35,0,2)
+}
 export function config(c: Career, mode = 0, difficulty = 1): MatchConfig {
     const late = !c.ending && c.step === 12 || mode === 7;
-    const base = 75 + c.seed % 23;
+    const base = 60 + c.season % 10;
+    const opening=openingScore(seasonResults(c),base)
+    difficulty=leagueDifficulty(teams[c.profile.team].l,difficulty)
     return {
         id: matchId(c), mode, team: c.step === 13 && !c.ending ? c.profile.country : teams[c.profile.team].name, foe: opponent(c), profile: c.profile, attrs: c.attributes.map(x => clamp(x - Math.round(c.fatigue / 14), 1, 99)), level: rating(c), difficulty, seed: c.seed, archetype: c.archetype,
-        score: mode === 7 ? [98, 99] : mode ? [0, 0] : [base, base + (late ? 2 : 0)], seconds: mode === 7 ? 5 : mode ? 60 : late ? 8.4 : 32
+        score: mode === 7 ? [98, 99] : mode ? [0, 0] : opening, seconds: mode === 7 ? 5 : mode ? 60 : late ? 8.4 : 32
     };
 }
 export function game(c: Career, competition: string, result?: MatchResult, bonus = 0, foe = opponent(c)) {

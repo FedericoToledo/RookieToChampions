@@ -25,10 +25,12 @@ Entrá en **Clubes** desde la portada. Elegí una liga, un equipo y un jugador p
 
 ## Controles
 
-- Elegí Jugador, completá las tres pantallas y tocá una carta. Los partidos comunes se simulan. Las acciones rápidas del panel de carrera suman para habilitar los especiales. Una final o despedida elegida expresamente puede ofrecer 3D si completaste el mínimo de seis o siete desafíos. Al llegar a siete sin final cercana aparece un campus con dos concursos.
+- Elegí Jugador y completá las cuatro pantallas. En la prueba de ingreso, los cuatro minijuegos valen 20 puntos cada uno. El partido de barrio aporta hasta 20 puntos más.
+- En Lectura del rival y Circuito de cancha podés ganar inteligencia y agilidad. Cada minijuego previo al clásico suma un tanto al ganador para el marcador inicial. Simular no suma. La dificultad del rival 3D depende de la liga y del ajuste elegido. En el barrio se juega en fácil.
+- En Partido arcade, abrí Práctica rápida · 2D y elegí entre 30 minijuegos. El filtro Nuevos muestra los diez últimos.
 - Movete con WASD o flechas. J lanza o quita, Espacio salta o tapa y K pasa, pide la pelota o marca al rival. Mantené Shift izquierdo para correr. Para el turbo, tocá dos veces y mantené la segunda pulsación. Soltá J en verde para tirar. Escape pausa.
 - En pantalla táctil usá el joystick y los botones de la derecha. En mando estándar usá palanca izquierda, A para tiro, B para pase, X para amague, Y para salto y gatillos superiores para robo y turbo.
-- En la carrera, desplazá horizontalmente la barra de herramientas si no entran todas las opciones. En Entrenar podés recuperar una lesión. En Representante se hacen inversiones y se pide un traspaso.
+- En la carrera, abrí Info para acceder a las herramientas del jugador. En Entrenar podés recuperar una lesión. En Representante se hacen inversiones y se pide un traspaso.
 - El autoguardado usa IndexedDB. Desde Partidas podés exportar un JSON o importar en otra ranura. Recargar una partida en curso restaura la última decisión confirmada. Si recargás durante un partido antes de la bocina, volvés al paso que lo lanzó.
 
 ## Desarrollo

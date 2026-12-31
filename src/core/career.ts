@@ -228,6 +228,7 @@ export function advance(state: Career, { choice = 0, result, attempt, bonus = 0,
     if (c.mode === 'Retiro')
         return state;
     if (action === 'retire') {
+        delete c.prep;
         c.ending = true;
         return c;
     }
@@ -292,6 +293,15 @@ export function advance(state: Career, { choice = 0, result, attempt, bonus = 0,
         if(d.sport)result=Flow.line(state,attempt)
         if(c.step===14&&attempt.won&&!c.ending){if(!c.awards.includes('Jugada del público'))c.awards.push('Jugada del público');c.legacy+=12}
     }
+    if(c.prep){
+        const video=c.prep==='video'
+        delete c.prep
+        if(attempt?.won){
+            boost(c,video?24:21,2)
+            news(c,(video?'Lectura del rival · Inteligencia':'Circuito de cancha · Agilidad')+' +2')
+        }else news(c,attempt?'El punto fue para el rival.':'Preparación simulada · Marcador sin cambios')
+        return c
+    }
     if (c.ending) {
         game(c, 'Despedida', result, bonus);
         if (c.history.at(-1)?.year === c.year)
@@ -345,6 +355,7 @@ export function advance(state: Career, { choice = 0, result, attempt, bonus = 0,
             break;
         }
         case 4:
+            c.prep='video';
             half(c);
             event(c);
             break;
@@ -366,6 +377,7 @@ export function advance(state: Career, { choice = 0, result, attempt, bonus = 0,
             boost(c, i, n);
             c.fatigue = clamp(c.fatigue - 20);
             c.trained = false;
+            c.prep='court';
             news(c, skills[i] + ' +' + n + ' · Recuperaste energía');
             event(c);
             break;

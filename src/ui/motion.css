@@ -97,6 +97,18 @@
 
 /* Home navigation */
 .webUI .entry { animation-duration: .26s }
+.webUI .primary:hover { filter: none }
+.hub .infoButton { width:100%; min-height:54px; margin:14px 0; gap:14px; font-size:24px; letter-spacing:1.3px }
+.modal .tools.infoGrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr)); gap:10px; margin:0; overflow:visible }
+.modal .infoGrid button { justify-content:flex-start; padding:15px; min-height:54px; font-size:17px; white-space:normal; text-align:left }
+.infoGrid svg,.infoBack { color:#ff984f }
+.modal .infoBack { margin-bottom:12px; padding:8px 13px }
+.matchLead { display:flex; gap:12px; align-items:center; justify-content:center; flex-wrap:wrap; margin:12px 0 18px; padding:10px; background:#101622; border:1px solid #3d4a5e; border-radius:7px; color:#dce7f6; font-size:14px }
+.matchLead strong { font:26px var(--display); color:#ff9945; white-space:nowrap }
+.practiceFilters { display:flex; gap:8px; margin-bottom:16px }
+.practiceFilters button { flex:1; padding:12px 4px }
+.practiceList button { padding:12px 8px; min-height:54px; font-size:15px; overflow-wrap:anywhere }
+@media(max-width:500px){.practiceList button{font-size:14px}.matchLead{gap:7px;font-size:13px}}
 .webUI .menu .logo::after {
   opacity: 0;
   content: "";
@@ -119,12 +131,14 @@
   box-shadow: inset 0 1px #ffdf8a,inset 0 -2px #ff8033;
 }
 .entry .fxTrack { left: 4%; --time: 300ms }
+.entry .fxTrack::before,.entry .fxSpark { display: none }
+.entry .fxTail { background: linear-gradient(90deg,#b13204,transparent); box-shadow: none }
 .entry .fxFlight img { filter: drop-shadow(1px 2px 2px #42170199) }
 .entry:has(.selected) { filter: drop-shadow(0 3px 9px #ff5f102e) }
 .webUI .entry button.selected::before {
   transform: translateX(-115%);
   pointer-events: none;
-  background: linear-gradient(108deg,transparent 36%,#fff5 48%,#fff9 50%,transparent 54%);
+  background: linear-gradient(108deg,transparent 36%,#d0430a2b 48%,#c73d0c52 50%,transparent 54%);
   animation: fxShine 3.9s .22s infinite both;
 }
 .webUI .entry button.selected>svg { margin-left: auto }
@@ -209,7 +223,7 @@
   pointer-events: none;
   position: absolute;
   inset: 0;
-  background: linear-gradient(110deg,transparent 36%,#ffffff1c 45%,#ffffff8a 49%,transparent 52%);
+  background: linear-gradient(110deg,transparent 36%,#ff781420 45%,#ba3b0a55 49%,transparent 52%);
   transform: translateX(-115%);
 }
 .webUI :is(.primary,.loginBtn):enabled::after { animation: fxShine 4.8s 1s infinite both }

@@ -6,7 +6,7 @@ try{
  const p=await browser.newPage({viewport:{width:320,height:640},isMobile:true,hasTouch:true})
  await visit(p)
  const tap=name=>p.getByRole('button',{name,exact:true}).first().tap()
- for(let i=0;i<20;i++){
+ for(let i=0;i<30;i++){
   await tap('Partido arcade');await tap('Práctica rápida · 2D')
   await p.locator('.modal .fields button').nth(i).tap()
   await p.locator('.rapid').waitFor()
@@ -16,5 +16,5 @@ try{
   assert.ok(overflow[0]<=1)
   await tap('Cerrar')
  }
- console.log('20 juegos')
+ console.log('30 juegos')
 }finally{await browser.close()}

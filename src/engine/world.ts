@@ -796,9 +796,10 @@ export class World {
             p.think=0
             return
         }
+        const streetRival=this.halfCourt && p.team===1
         p.think -= dt;
         if (p.think <= 0) {
-            p.think = clamp(.58-p.ratings.agility*.0046,.105,.43);
+            p.think = clamp(.58-p.ratings.agility*.0046,.105,.43)+(streetRival ? .16 : 0);
             let target: Point = this.b;
             if (own === p) {
                 const d = distance(p, hoop);
@@ -820,12 +821,12 @@ export class World {
             else if (own) {
                 const mark = this.players.find(q => q.team !== p.team && q.i % 2 === p.i % 2) ?? own;
                 const dir = this.goal(mark.team) ? -1 : 1;
-                target = { x: mark.x + dir * 1.12 + mark.vx * level * .05, z: mark.z + mark.vz * .09 };
+                target = { x: mark.x + dir * (streetRival?1.85:1.12) + mark.vx * level * .05, z: mark.z + mark.vz * .09 };
                 if (m === 9)
                     target = { x: p.i === 2 ? 0 : 2, z: Math.sin(this.elapsed * 2 + p.i) * 4 };
-                if (distance(p, own) < 1.55 && this.rand() < .025+p.ratings.steal*.0023)
+                if (distance(p, own) < 1.55 && this.rand() < (streetRival ? .04 : .025+p.ratings.steal*.0023))
                     this.steal(p);
-                if (this.charge > .24 && distance(p, own) < 2 && this.rand() < .13+p.ratings.block*.004)
+                if (this.charge > .24 && distance(p, own) < 2 && this.rand() < (streetRival ? .1 : .13+p.ratings.block*.004))
                     this.jump(p, 'tapa');
             }
             else if (this.shot >= 0) {

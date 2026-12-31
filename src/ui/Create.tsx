@@ -1,7 +1,7 @@
 import {faces} from '../core/model'
 import {createPortal} from 'react-dom'
 import {create} from '../core/career'
-import {config} from '../core/simulation'
+import {config,openingScore} from '../core/simulation'
 import {trialScore,trialClubs,entryCost,drills} from '../core/tryout'
 import Quick,{games2d} from './Quick'
 import {Streak} from './Streak'
@@ -34,18 +34,19 @@ export default function Create({ guest,register,story, done,quality,difficulty,s
     const trial=useMemo(()=>create(p,'tryout',55310),[p])
     const total=trialScore(results.filter(Boolean).length,points??0)
     const options=useMemo(()=>trialClubs(total),[total])
-    const n=results.length
+    const n=results.length, opening=openingScore(results)
     useEffect(()=>{ if(!playing)window.scrollTo(0,0) },[page,playing])
     if(page===2){
         if(playing&&n===4)return createPortal(<Suspense fallback={<div className="loading"><div className="fxTitle"><Streak art="aro_red_balon_fuego"/>Preparando la cancha…</div></div>}><Match settingsOpen={settingsOpen} openSettings={openSettings} quality={quality}
-          config={{...config(trial,0,difficulty),score:[0,0],id:'tryout',team:'Aspirantes',foe:'Barrio',archetype:1,seconds:75}}
-          finish={r=>score(Math.min(30,2*r.score[0]+(r.score[0]>r.score[1]?10:0)))} quit={()=>play(false)}/></Suspense>,document.body)
+          config={{...config(trial,0,difficulty),difficulty:0,score:opening,id:'tryout',team:'Aspirantes',foe:'Barrio',archetype:1,seconds:75}}
+          finish={r=>score(Math.min(30,2*(r.score[0]-opening[0])+(r.score[0]>r.score[1]?10:0)))} quit={()=>play(false)}/></Suspense>,document.body)
         if(playing)return <Quick c={trial} kind={drills[n]} practice done={a=>{record([...results,a.won]);play(false)}}/>
         return <section className="panel moment"><small>Nueva carrera · 03 de 04</small><h1 className="fxTitle"><Streak art={points!==undefined?'medalla':n===4?'aro_red_balon_fuego':'conos'}/>Prueba de ingreso</h1>
-        <p>Ganás 15 puntos por cada desafío web y hasta 40 en el partido callejero. Jugás 2 contra 2 a un aro durante 75 segundos. Suman los puntos del equipo y hay un bonus por ganar. Cuantos más sumes, más clubes te van a ofrecer un lugar.</p>
+        <p>Cada desafío ganado vale 20 puntos de ingreso y un tanto para el partido. Si perdés, el tanto es del rival. En el 2 contra 2 callejero tenés 75 segundos para sumar hasta 20 puntos de ingreso por anotar y ganar.</p>
         <h2 className="gold">{total} / 100 puntos</h2>
-        {drills.map((id,i)=><div className="row" key={id}><b>{i+1}. {games2d[id]}</b><span>{i<n?results[i]?'+15':'0 pts':i===n?'Ahora':'Pendiente'}</span></div>)}
+        {drills.map((id,i)=><div className="row" key={id}><b>{i+1}. {games2d[id]}</b><span>{i<n?results[i]?'+20':'0 pts':i===n?'Ahora':'Pendiente'}</span></div>)}
         <div className="row"><b>5. Entrenamiento 3D · 2 vs 2 callejero</b><span>{points!==undefined?'+'+trialScore(0,points):n===4?'Ahora':'Pendiente'}</span></div>
+        {n===4&&points===undefined&&<p className="matchLead">Barrio · Fácil <strong>{opening.join(' – ')}</strong> {opening[0]===opening[1]?'Desempatá':opening[0]>opening[1]?'Defendé la ventaja':'Remontá el partido'}</p>}
         {points===undefined?<button className="primary" onClick={()=>play(true)}>{n<4?'Jugar '+games2d[drills[n]]:'Entrenar en 3D'}</button>:
         <button className="primary" onClick={()=>{set({...p,team:options[0][0]});go(3)}}>Ver {options.flat().length} clubes disponibles</button>}</section>
     }

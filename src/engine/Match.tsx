@@ -38,6 +38,7 @@ export default function Match({ config, quality, quit, finish,openSettings,setti
         const timer=window.setTimeout(()=>{if(live){live=false;fail('La cancha tardó demasiado en cargar. Revisá tu conexión e intentá de nuevo.')}},25000)
         loadAthlete(quality==='Baja').then(g=>{clearTimeout(timer);if(live)asset(g)}).catch(e=>{clearTimeout(timer);console.error(e);if(live)fail('No se pudo cargar el modelo de jugador.')});return()=>{live=false;clearTimeout(timer)}},[quality,retry])
     function display(i:number){hold.current=false;detail.current=new URLSearchParams(location.search).has('detalle');take.current=i;setup(w,i);change('showcase');bump(n=>n+1)}
+    const stickId=useRef<number|null>(null)
     const pressed=useRef(new Map<number,string>())
     const [full,setFull]=useState(!!document.fullscreenElement)
     useEffect(()=>{
@@ -59,7 +60,7 @@ export default function Match({ config, quality, quit, finish,openSettings,setti
         return ()=>input.unbind()
     },[input,settingsOpen,model])
     const key=(action:string)=>keyName(input.keys[action])
-    function change(s: string) { pressed.current.clear();input.clear(); state.current = s; set(s); }
+    function change(s: string) { stickId.current=null;pressed.current.clear();input.clear(); state.current = s; set(s); }
     function pause() { if (state.current === 'playing')
         change('paused');
     else if (state.current === 'paused')
@@ -180,11 +181,18 @@ export default function Match({ config, quality, quit, finish,openSettings,setti
         }} onPointerCancel={release} onPointerUp={release} onLostPointerCapture={release}>{label}</button>
     }
     const stick = (e: PointerEvent<HTMLDivElement>) => {
-        if (!e.currentTarget.hasPointerCapture(e.pointerId))
+        if (stickId.current!==e.pointerId||!e.currentTarget.hasPointerCapture(e.pointerId))
             return;
         const r = e.currentTarget.getBoundingClientRect(), x = (e.clientX - r.left - r.width / 2) / (r.width * .37), z = (e.clientY - r.top - r.height / 2) / (r.height * .37), len = Math.max(1, Math.hypot(x, z));
         input.x = x / len;
         input.z = z / len;
+        e.currentTarget.style.setProperty('--move',input.x*68+'% '+input.z*68+'%')
+    };
+    const centerStick=(e:PointerEvent<HTMLDivElement>)=>{
+        if(stickId.current!==e.pointerId)return
+        stickId.current=null
+        input.x=input.z=0
+        e.currentTarget.style.removeProperty('--move')
     };
     const won = w.score[0] > w.score[1], ongoing = status === 'playing'||status==='showcase', end = status === 'end', paused = status === 'paused', defending = w.owner >= 2;
     const offense=w.offense
@@ -211,7 +219,7 @@ export default function Match({ config, quality, quit, finish,openSettings,setti
  {side===0&&<section><span>{w.hot?'IMPARABLE '+Math.ceil(w.hot)+' s':'RACHA'}</span><progress max={100} value={w.hot?100:w.heat}/></section>}
  </div>)}
  {w.ttl>0&&<div className="flashCall" key={w.text}>{w.text}</div>}
- {!showcase&&<div className="touch"><div className="stick" onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); stick(e); }} onPointerMove={stick} onLostPointerCapture={() => { input.x = 0; input.z = 0; }}><i style={{ translate: input.x * 33 + 'px ' + input.z * 33 + 'px' }}/></div>
+ {!showcase&&<div className="touch"><div className="stick" onPointerDown={e => { if(stickId.current!==null)return;stickId.current=e.pointerId;e.currentTarget.setPointerCapture(e.pointerId);stick(e); }} onPointerMove={stick} onPointerUp={centerStick} onPointerCancel={centerStick} onLostPointerCapture={centerStick}><i style={{translate:'var(--move, 0 0)'}}/></div>
  <div className="padActions">
  {touch('shift',input.turbo?'Turbo':'Correr')}
  {m===2?touch('l','Truco'):touch(offense?'k':'mark',offense?'Pase':'Marcar')}

@@ -12,16 +12,6 @@
 .score,.stop,.call,.touch{position:absolute}
 .call{left:50%;translate:-50%;top:20%;font:italic clamp(26px,4vw,64px) Impact;color:#fff;text-transform:uppercase;text-shadow:1px 4px 8px #000;animation:enter .2s}
 .touch,.mobileHelp{display:none}
-@media(pointer:coarse){.mobileHelp{display:block}.keyboardHelp{display:none}}
-@media(pointer:coarse),(max-width:950px){
- .touch{display:flex;inset:auto 3% 4%;justify-content:space-between;align-items:center;pointer-events:none}
- .touch>*{pointer-events:auto}
- .stick{width:114px;height:114px;display:grid;place-items:center;border-radius:50%;background:#111a;border:1px solid #fff8}
- .stick i{width:46px;height:46px;background:#fff9;border-radius:50%}
- .touch>div+div{display:grid;grid-template-columns:1fr 1fr;gap:6px}
- .touch button{width:59px;height:59px;border-radius:50%;background:#151723bf;font-size:12px;padding:0}
- .touch button:last-child{background:var(--orange)}
-}
 @media(max-height:510px){.cover .panel{padding:12px}.cover h1,.cover p{margin:6px}.cover .actions{margin-top:8px}}
 .score{display:flex;left:50%;translate:-50%;top:2%;background:#0a0f1bef;color:white;filter:drop-shadow(0 4px 5px #0006);font:clamp(22px,2.18vw,36px) Impact;white-space:nowrap;transform:skew(-6deg)}
 .sideScore,.sideScore span{display:flex;align-items:center;position:relative}
@@ -70,15 +60,28 @@ body[data-motion="Reducida"] .tipoff>* ,body[data-motion="Reducida"] .tipoff:bef
 body[data-motion="Reducida"] .tipoff i{display:none}
 
 @media(any-pointer:coarse),(max-width:950px){
- .touch{display:flex;position:absolute;inset:auto max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));align-items:flex-end;justify-content:space-between;pointer-events:none;--pad:clamp(52px,min(16vw,16vh),72px)}
- .touch>*{pointer-events:auto;touch-action:none}
- .touch .stick{width:clamp(88px,26vw,114px);height:clamp(88px,26vw,114px);border-radius:50%;display:grid;place-items:center;background:#111a}
- .touch .stick i{width:42%;height:42%;border-radius:50%;background:#fff9;pointer-events:none}
- .touch>div.padActions{display:grid;position:relative;grid-template-columns:repeat(2,var(--pad));gap:5px}
- .touch .padActions button{touch-action:none;padding:0;width:var(--pad);height:var(--pad);font-size:clamp(10px,2.8vw,13px);border-radius:50%;background:#10182bd9;border:1px solid #ffffff65}
+ .arena{
+  --lp:max(10px,env(safe-area-inset-left));
+  --rp:max(10px,env(safe-area-inset-right));
+  --bp:max(12px,env(safe-area-inset-bottom));
+  --gap:clamp(8px,2.2vmin,13px);
+  --room:calc(100vw - var(--lp) - var(--rp));
+  /* Two action columns, a 1.72-wide stick and two gaps. */
+  --height:100vh;
+  --pad:min(108px,var(--height) * .27,(var(--room) - 2 * var(--gap)) / 3.72,(var(--height) - var(--bp) - var(--gap) - max(101px,env(safe-area-inset-top) + 93px)) / 2);
+  --stick:calc(1.72 * var(--pad));
+  --actions:calc(2 * var(--pad) + var(--gap));
+  --middle:calc(var(--room) - var(--stick) - var(--actions));
+ }
+ @supports(height:100dvh){.arena{--height:100dvh}}
+ .touch{display:flex;inset:auto var(--rp) var(--bp) var(--lp);align-items:center;justify-content:space-between;pointer-events:none}
+ .touch>*{pointer-events:auto;touch-action:none;flex:none}
+ .touch .stick{width:var(--stick);height:var(--stick);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#243348a8 28%,#0c15239e 29% 65%,#ffffff24 66%);border:2px solid #ffffff80}
+ .touch .stick i{width:42%;height:42%;border-radius:50%;background:#edeff5b8;border:1px solid #ffffffac;box-shadow:0 3px 9px #0006;pointer-events:none}
+ .touch .stick:active i{background:#ffc18d}
+ .touch .padActions{display:grid;grid-template-columns:repeat(2,var(--pad));gap:var(--gap)}
+ .touch .padActions button{touch-action:none;padding:0;width:var(--pad);height:var(--pad);font-size:clamp(11px,calc(var(--pad) * .18),18px);border-radius:50%;background:#10182bd9;border:2px solid #ffffff65;box-shadow:0 3px 6px #0004;transition:background .08s}
  .touch .padActions .key-j,.touch .padActions button:active{background:#ef621b}
-
-
  .stop{z-index:4}
  .mobileHelp{display:block}.keyboardHelp{display:none}
 }
@@ -104,6 +107,19 @@ body[data-motion="Reducida"] .tipoff i{display:none}
  .arena .gameSettings{top:calc(max(8px,env(safe-area-inset-top)) + 45px);right:calc(max(10px,env(safe-area-inset-right)) + 45px)}
 }
 
+@media(any-pointer:coarse),(max-width:950px){
+ .arena .courtMeter{bottom:calc(var(--bp) + var(--actions) + 19px);width:min(56vw,260px)}
+ .arena .flashCall{bottom:calc(var(--bp) + var(--actions) + 54px);font-size:16px}
+ @media(min-aspect-ratio:3/2){
+  .arena .courtMeter{bottom:calc(var(--bp) + 10px);width:min(30vw,260px,var(--middle) - 26px);left:calc(var(--lp) + var(--stick) + var(--middle) / 2)}
+  .arena .flashCall{bottom:auto;top:72px;max-width:44vw}
+  .touch .stick{background:#0c152348}
+  .touch .stick i{background:#edeff591}
+  .touch .padActions button{background:#0a102483;text-shadow:0 1px 3px #000,0 0 5px #000}
+  .touch .padActions .key-j{background:#df5214b8}
+  .touch .padActions button:active{background:#ef621b}
+ }
+}
 .call.tipoff{display:block;isolation:isolate}
 .tipoff b,.tipoff i{position:absolute;inset:0;margin:auto;transform-origin:center}
 .tipoff b{display:block;z-index:1;filter:drop-shadow(0 .8vmin #e95010) drop-shadow(0 0 2vmin #ffbb33);text-shadow:none}

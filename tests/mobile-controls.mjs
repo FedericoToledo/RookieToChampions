@@ -19,11 +19,26 @@ try{
  await tap('Partido arcade')
  await p.locator('.arcadelist button').first().tap()
  await tap('A la cancha')
- for(const [width,height] of [[390,844],[320,568],[844,390],[568,320]]){
+ for(const [width,height] of [[390,844],[320,568],[360,640],[375,667],[412,915],[430,932],[844,390],[667,375],[640,360],[915,412],[932,430],[568,320]]){
   await p.setViewportSize({width,height})
    await p.locator('.aimPercent').waitFor()
-   const buttons=p.locator('.touch button,.stop,.gameFull')
-   assert.equal(await buttons.count(),6)
+   const buttons=p.locator('.touch button,.touch .stick,.stop,.gameFull,.gameSettings')
+   assert.equal(await buttons.count(),8)
+   const sizes=await buttons.evaluateAll(nodes=>{
+    const meter=document.querySelector('.courtMeter').cloneNode()
+    meter.style.display='block'
+    document.querySelector('.webgl').append(meter)
+    const rects=[...nodes,meter].map(n=>n.getBoundingClientRect())
+    meter.remove()
+    const clashes=[]
+    rects.forEach((a,i)=>rects.slice(i+1).forEach((b,j)=>{
+     if(a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top)clashes.push([i,i+j+1])
+    }))
+    return {stick:Math.round(rects[nodes.findIndex(n=>n.matches('.stick'))].width),button:Math.round(rects[nodes.findIndex(n=>n.matches('.touch button'))].width),clashes}
+   })
+   console.log(width,height,sizes)
+   assert.deepEqual(sizes.clashes,[])
+   assert.ok(sizes.stick>=125&&sizes.button>=74)
    await p.screenshot({path:'checks/pad-'+width+'.jpg'})
    const hidden=await buttons.evaluateAll(nodes=>nodes.filter(n=>{
     const r=n.getBoundingClientRect()

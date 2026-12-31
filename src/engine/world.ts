@@ -85,6 +85,9 @@ export class World {
         const away=this.matchPlay && random({seed:Math.imul(cfg.seed,0x9e3779b1)})>=.5
         this.reset(this.mode === 8 || away ? 2 : 0, true);
     }
+    get offense(){
+        return ![6,8].includes(this.mode)&&(this.owner===0||this.owner===1||[1,2,4,5,9].includes(this.mode))
+    }
     get matchPlay(){return this.mode===0||this.mode===3||this.mode===10}
     pursuing = false
     private scramble(){

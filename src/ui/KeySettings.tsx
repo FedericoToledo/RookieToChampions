@@ -10,6 +10,7 @@ export function KeySettings(){
  useEffect(()=>{
   if(!target)return
   function capture(e:KeyboardEvent){
+   if(e.code==='ShiftRight'){say('Usá Shift izquierdo.');return}
    if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return
    e.preventDefault();e.stopImmediatePropagation()
    const key=e.key.toLowerCase()
@@ -25,9 +26,9 @@ export function KeySettings(){
  return <details className="keySettings" onToggle={e=>{if(!e.currentTarget.open)listen('')}}>
  <summary>Teclado de PC</summary>
  <p>Elegí una acción y presioná una tecla. Si ya está en uso, se intercambian. Las flechas siempre sirven para moverte.</p>
- {actions.map(([key,label],i)=><div key={key}>
- {i===12&&<h3>Manejo de balón</h3>}
- {i===20&&<><h3>Pase / tiro</h3><p>Mantené la variante mientras pasás o soltás el tiro.</p></>}
+ {actions.map(([key,label])=><div key={key}>
+ {key==="l"&&<h3>Manejo de balón</h3>}
+ {key==="z"&&<><h3>Pase / tiro</h3><p>Mantené la variante mientras pasás o soltás el tiro.</p></>}
  <button className={'row '+(target===key?'active':'')} onClick={()=>{listen(target===key?'':key);say('')}}>
  {label}<kbd>{target===key?'Pulsá una tecla…':keyName(keys[key])}</kbd></button>
  {target===key&&<small role="status">{notice||'Tocá de nuevo para cancelar'}</small>}

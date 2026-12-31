@@ -6,11 +6,11 @@ export const styles=[
 ]
 export const actions=[
  ['w','Arriba'],['s','Abajo'],['a','Izquierda'],['d','Derecha'],
- ['j','Tiro / volcada'],['k','Pase / pedir'],['l','Cruce / truco'],['shift','Correr / doble toque turbo'],['mark','Marcar'],
- [' ','Salto / tapón'],['e','Robo'],['escape','Pausa'],
+ ['j','Lanzar / quitar'],[' ','Saltar / tapar'],['k','Pasar / marcar'],
+ ['shift','Correr / doble toque turbo'],['escape','Pausa'],['l','Cruce / truco'],
  ...handles.map(h=>[h.key,h.name]),...styles.map(([key,pass,shot])=>[key,pass+' / '+shot])
 ]
-export const defaults=()=>Object.fromEntries(actions.map(([key])=>[key,key==='mark'?'m':key])) as Record<string,string>
+export const defaults=()=>Object.fromEntries(actions.map(([key])=>[key,key])) as Record<string,string>
 export function bindings(){
  const base=defaults()
  try{
@@ -22,7 +22,7 @@ export function bindings(){
  return base
 }
 export function keyName(key:string){
- return ({' ':'Espacio',escape:'Esc',shift:'Shift',enter:'Enter'} as Record<string,string>)[key]??key.toUpperCase()
+ return ({' ':'Espacio',escape:'Esc',shift:'Shift izq.',enter:'Enter'} as Record<string,string>)[key]??key.toUpperCase()
 }
 export function assign(map:Record<string,string>,action:string,key:string){
  const next={...map}

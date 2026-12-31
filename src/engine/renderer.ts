@@ -1,3 +1,4 @@
+import {profiles,resolution,tier} from './graphics'
 import {VFXManager} from '../vfx/manager'
 import * as T from 'three';
 import { court, pi } from './court';
@@ -16,22 +17,23 @@ export function snapshot(w: World) {
 }
 export type Frame = ReturnType<typeof snapshot>;
 export function renderer(container: HTMLElement, w: World, quality: string,template:Plantel) {
-    const low = quality === 'Baja';
-    const gl = new T.WebGLRenderer({ antialias: !low, powerPreference: 'high-performance' });
+    const name=tier(quality),profile=profiles[name],low=name==='Baja'
+    container.dataset.quality=name
+    const gl = new T.WebGLRenderer({ antialias: profile.aa, powerPreference: 'high-performance' });
     container.appendChild(gl.domElement);
     const scene = new T.Scene(), cam = new T.PerspectiveCamera(44, 1, .1, 100);
     const fx=new VFXManager(scene,template.effects,gl)
     gl.outputColorSpace=T.SRGBColorSpace
     gl.toneMapping=T.ACESFilmicToneMapping;gl.toneMappingExposure=1.05
-    gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFSoftShadowMap
+    gl.shadowMap.enabled=profile.shadow>0;gl.shadowMap.type=profile.reflection?T.PCFSoftShadowMap:T.BasicShadowMap
     scene.background = new T.Color('#070c16');scene.fog = new T.FogExp2('#0b1425', .024)
     const pmrem=new T.PMREMGenerator(gl)
     const room=new RoomEnvironment()
     const env=pmrem.fromScene(room,.04);scene.environment=env.texture;scene.environmentIntensity=.24
     room.dispose();pmrem.dispose()
     const light = new T.DirectionalLight(0xffedde, 2.28)
-    light.position.set(4,12,5);light.castShadow=true
-    light.shadow.mapSize.setScalar(low?512:quality==="Media"?1024:1536)
+    light.position.set(4,12,5);light.castShadow=profile.shadow>0
+    light.shadow.mapSize.setScalar(profile.shadow||1)
     Object.assign(light.shadow.camera,{left:-10,right:10,top:10,bottom:-10,near:.1,far:34})
     light.shadow.camera.updateProjectionMatrix();light.shadow.normalBias=.017;light.shadow.bias=-.00025
     const fill=new T.DirectionalLight('#aecfff',1.35);fill.position.set(-4,3,-6)
@@ -40,7 +42,7 @@ export function renderer(container: HTMLElement, w: World, quality: string,templ
     const {rims,boards,markers,ring,crowd,tickClock}=court(scene,w.mode,low,w.cfg.team===w.cfg.profile.country,w.cfg.team,team)
     const actors=w.players.map(a=>player(scene,template,a.i,w.cfg))
     container.dataset.model=template.low?'Plantel 06 Lite':'Plantel 06'
-    const mirror=low?null:new Reflector(new T.PlaneGeometry(28,15),{textureWidth:quality==='Alta'?640:384,textureHeight:quality==='Alta'?360:216,clipBias:.002,multisample:0})
+    const mirror=!profile.reflection?null:new Reflector(new T.PlaneGeometry(28,15),{textureWidth:640,textureHeight:360,clipBias:.002,multisample:0})
     if(mirror){
        mirror.rotation.x=-Math.PI/2;mirror.position.y=.006
        const mat=mirror.material as T.ShaderMaterial
@@ -70,7 +72,9 @@ export function renderer(container: HTMLElement, w: World, quality: string,templ
         cam.aspect = width / height;
         cam.fov = cam.aspect < 1 ? 56 : 43;
         cam.updateProjectionMatrix();
-        gl.setPixelRatio(Math.min(window.devicePixelRatio, low ? .78 : quality === 'Media' ? 1 : 1.55)*scale);
+        const ratio=resolution(name,width,height,window.devicePixelRatio)*scale
+        gl.setPixelRatio(ratio)
+        gl.domElement.style.imageRendering=low&&ratio<=.66?'pixelated':'auto'
         gl.setSize(width, height);
     }
     resize();
@@ -81,7 +85,7 @@ export function renderer(container: HTMLElement, w: World, quality: string,templ
             budgetFrames++;budgetTime+=delta
             if(budgetTime>=2){
                 const rate=budgetFrames/budgetTime
-                const next=rate<27?Math.max(.72,scale-.14):rate>54?Math.min(1,scale+.07):scale
+                const next=rate<27?Math.max(profile.minScale,scale-.12):rate>54?Math.min(1,scale+.07):scale
                 if(next!==scale){scale=next;resize()}
                 budgetTime=budgetFrames=0
             }

@@ -10,19 +10,27 @@ export const registry=manifest.atlases[0].effects.map(e=>({
 }))
 const byName=new Map(registry.map(e=>[e.id,e]))
 type Atlas={map:T.Texture,rects:T.Vector4[]}
-let loaded:Promise<Atlas[]>|undefined
-export function preloadEffects(){
- return loaded??=Promise.all(manifest.atlases.map(async a=>{
+const loaded:Partial<Record<"lite"|"full",Promise<Atlas[]>>>={}
+export function preloadEffects(low=false){
+ const key=low?'lite':'full'
+ return loaded[key]??=Promise.all(manifest.atlases.map(async a=>{
   const file='vfx/'+a.file
   const url=(globalThis as typeof globalThis & {ldbModels?:Record<string,string>}).ldbModels?.[file]??'/'+file
   const image=await new T.ImageLoader().loadAsync(url)
   const rects=Array.from({length:a.effects.length*12},(_,n)=>new T.Vector4(n%12/12,1-(1+Math.floor(n/12))/a.effects.length,1/12,1/a.effects.length))
-  const map=new T.Texture(image)
+  let source:HTMLCanvasElement|HTMLImageElement=image
+  if(low){
+   const small=document.createElement('canvas')
+   small.width=image.width/2;small.height=image.height/2
+   small.getContext('2d')!.drawImage(image,0,0,small.width,small.height)
+   source=small
+  }
+  const map=new T.Texture(source)
   map.colorSpace=T.SRGBColorSpace
   map.minFilter=map.magFilter=T.LinearFilter
   map.generateMipmaps=false;map.needsUpdate=true
   return {map,rects}
- })).catch(error=>{loaded=undefined;throw error})
+ })).catch(error=>{delete loaded[key];throw error})
 }
 export type Atlases=Awaited<ReturnType<typeof preloadEffects>>
 export class VFXManager{

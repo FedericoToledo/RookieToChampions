@@ -9,7 +9,7 @@ import {texture} from './court'
 export async function loadAthlete(low:boolean){
  const name=low?'plantel6-lite.glb':'plantel6.glb'
  const uri=(globalThis as typeof globalThis & {ldbModels?:Record<string,string>}).ldbModels?.[name]??'/models/'+name
- const [response,effects]=await Promise.all([fetch(uri),preloadEffects()])
+ const [response,effects]=await Promise.all([fetch(uri),preloadEffects(low)])
  if(!response.ok)throw Error('Falta '+name)
  const gltf=await new GLTFLoader().parseAsync(await response.arrayBuffer(),'')
  const maps:Record<string,T.Texture>={}

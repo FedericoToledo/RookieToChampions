@@ -19,7 +19,7 @@ type Props = {
     finish: (r: MatchResult) => void;
 };
 export default function Match({ config, quality, quit, finish }: Props) {
-    const canvas = useRef<HTMLDivElement>(null), [w] = useState(() => new World(config)), [input] = useState(() => new Controls());
+    const canvas = useRef<HTMLDivElement>(null), [w] = useState(() => new World(config)), [input] = useState(() => new Controls(()=>w.offense));
     const [status, set] = useState('intro'), [, redraw] = useState(0), [count, number] = useState(3), [error, fail] = useState('');
     const [audio]=useState(courtAudio)
     useEffect(()=>{
@@ -173,7 +173,7 @@ export default function Match({ config, quality, quit, finish }: Props) {
         input.z = z / len;
     };
     const won = w.score[0] > w.score[1], ongoing = status === 'playing'||status==='showcase', end = status === 'end', paused = status === 'paused', defending = w.owner >= 2;
-    const offense=![6,8].includes(m)&&(w.owner===0||w.owner===1||[1,2,4,5,9].includes(m))
+    const offense=w.offense
     return <div className="arena">
  <div ref={canvas} className="webgl"/>
  {showcase&&loaded&&<div className="takes">{takes.map((name,i)=><button key={i} className={take.current===i?'active':''} onClick={()=>display(i)}>{name}</button>)}<button onClick={()=>{detail.current=false;hold.current=!hold.current;bump(n=>n+1)}}>{hold.current?'Seguir':'Congelar'}</button><button onClick={quit}>Menú</button></div>}
@@ -211,7 +211,7 @@ export default function Match({ config, quality, quit, finish }: Props) {
  {(status === 'intro' || paused || end) && <div className="cover"><section className="panel">
  <small>{config.team} &nbsp; VS &nbsp; {config.foe}</small>
  <h1>{paused ? 'Pausa' : end ? (m && ![3, 7, 10].includes(m) ? 'Fin del desafío' : won ? '¡Ganaste!' : 'Esta vez no se dio') : modes[m]}</h1>
- {error ? <p>{error}</p> : end ? <><h2>{[1, 2, 4, 5, 6, 8, 9].includes(m) ? w.points + ' PTS' : w.score.join(' – ')}</h2><p>{w.points} {w.points === 1 ? 'punto' : 'puntos'} de desafío · +{Math.min(100, w.points * 3)} fichas</p><p>{w.stats[1]} PTS · {w.stats[2]} REB · {w.stats[3]} AST · {w.stats[4]} ROB · {w.stats[5]} TAP</p></> : <><p>{hints[m]}</p><p className="mobileHelp">Mantené Lanzar y soltá en verde. {m===2?'Tocá Truco para cambiar de volcada.':''} Mantené Correr para acelerar o tocá dos veces y sostené para activar el turbo. Sin pelota, mantené Marcar para seguir al rival. Girá el teléfono para ver más cancha.</p><p className="keyboardHelp">Movete con {['w','a','s','d'].map(key).join(' ')} o las flechas. Mantené {key('j')} y soltá en verde. Cerca del aro, la volcás.</p><p className="keyboardHelp">{key('k')} pase · {key('l')} amague · {key('shift')} correr · doble toque turbo · {key('mark')} marcar · {key(' ')} salto · {key('e')} robo · {key('escape')} pausa</p></>}
+ {error ? <p>{error}</p> : end ? <><h2>{[1, 2, 4, 5, 6, 8, 9].includes(m) ? w.points + ' PTS' : w.score.join(' – ')}</h2><p>{w.points} {w.points === 1 ? 'punto' : 'puntos'} de desafío · +{Math.min(100, w.points * 3)} fichas</p><p>{w.stats[1]} PTS · {w.stats[2]} REB · {w.stats[3]} AST · {w.stats[4]} ROB · {w.stats[5]} TAP</p></> : <><p>{hints[m]}</p><p className="mobileHelp">Mantené Lanzar y soltá en verde. {m===2?'Tocá Truco para cambiar de volcada.':''} Mantené Correr para acelerar o tocá dos veces y sostené para activar el turbo. Sin pelota, mantené Marcar para seguir al rival. Girá el teléfono para ver más cancha.</p><p className="keyboardHelp">Movete con {['w','a','s','d'].map(key).join(' ')} o las flechas. Para tirar, mantené {key('j')} y soltá en verde.</p><p className="keyboardHelp">{key('j')} lanzar / quitar · {key(' ')} saltar / tapar · {key('k')} pasar / marcar</p><p className="keyboardHelp">{key('shift')} correr · doble toque y mantener para turbo · {key('escape')} pausa{m===2?' · '+key('l')+' cambiar truco':''}</p></>}
  <div className="actions">{!error && <button disabled={!loaded} className="primary" onClick={() => end ? quit() : change(paused || document.body.dataset.motion === 'Instantánea' ? 'playing' : 'count')}>{end ? 'Continuar' : paused ? 'Reanudar' : 'A la cancha'}<Icon name="play"/></button>}
  {(end || paused) && frames.current.length > 1 && <button onClick={() => { resume.current = status; change('replay'); }}>Repetición</button>}
  {!end && <button onClick={quit}>Volver</button>}</div>

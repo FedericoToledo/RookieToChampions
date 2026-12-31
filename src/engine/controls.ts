@@ -1,5 +1,7 @@
 import {bindings} from './bindings.ts'
 export class Controls {
+    private offense:()=>boolean
+    constructor(offense:()=>boolean=()=>true){this.offense=offense}
     keys=bindings()
     turbo=false
     private lastRun=-Infinity
@@ -21,13 +23,16 @@ export class Controls {
         this.released = true; this.down.delete(key); };
     keydown = (e: KeyboardEvent) => {
         if(e.ctrlKey||e.metaKey||e.altKey)return
+        if(e.code==='ShiftRight')return
         const k=e.key.toLowerCase()
         const action=k.startsWith('arrow')?k:Object.keys(this.keys).find(a=>this.keys[a]===k)
         if(!action)return
         e.preventDefault()
         if(e.repeat)return
-        this.held.set(e.code||k,action)
-        this.press(action)
+        // Remember the action at key-down even if possession changes before release.
+        const command=this.offense()?action:action==='j'?'e':action==='k'?'mark':action
+        this.held.set(e.code||k,command)
+        this.press(command)
     }
     keyup = (e: KeyboardEvent) => {
         const code=e.code||e.key.toLowerCase(),action=this.held.get(code)

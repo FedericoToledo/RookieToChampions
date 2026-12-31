@@ -19,14 +19,14 @@ Entrá en **Clubes** desde la portada. Elegí una liga, un equipo y un jugador p
 ## Probar la actualización
 
 - Para practicar cualquiera de los 20 desafíos sin modificar tu carrera, entrá en **Partido arcade → Práctica rápida · 2D**.
-- En **Partido arcade → Ver jugadores 3D** podés ver el conjunto 08 de Plantel 06, elegir primer plano y congelar un tiro, una volcada o el festejo. En **Aspecto** podés cambiar la cara de tu jugador.
+- En **Ajustes → Hardware** elegí gama baja para priorizar rendimiento, media para equilibrar detalle y fluidez o alta para activar reflejos y sombras suaves. En **Aspecto** podés cambiar la cara de tu jugador.
 - Para ver la escena en el HTML portátil, agregá `#cancha` al final de la dirección. Con JUGAR.cmd abierto podés usar [la exhibición gráfica](http://127.0.0.1:4173/dev/graphics-showcase). Los controles permiten elegir la toma y congelar la animación. La exhibición no genera premios.
 - [Resumen visual](checks/revision.html) reúne capturas de ejecución, mediciones y pruebas. [ASSETS.md](ASSETS.md) explica cómo preparar los modelos del plantel.
 
 ## Controles
 
 - Elegí Jugador, completá las tres pantallas y tocá una carta. Los partidos comunes se simulan. Las acciones rápidas del panel de carrera suman para habilitar los especiales. Una final o despedida elegida expresamente puede ofrecer 3D si completaste el mínimo de seis o siete desafíos. Al llegar a siete sin final cercana aparece un campus con dos concursos.
-- Movete con WASD o flechas. Atacás hacia la derecha. Mantené J medio segundo y soltá en verde. Cerca del aro podés volcarla. K pasa o pide devolución. L cambia de mano. Shift acelera. Espacio salta. E roba. Escape pausa.
+- Movete con WASD o flechas. J lanza o quita, Espacio salta o tapa y K pasa, pide la pelota o marca al rival. Mantené Shift izquierdo para correr. Para el turbo, tocá dos veces y mantené la segunda pulsación. Soltá J en verde para tirar. Escape pausa.
 - En pantalla táctil usá el joystick y los botones de la derecha. En mando estándar usá palanca izquierda, A para tiro, B para pase, X para amague, Y para salto y gatillos superiores para robo y turbo.
 - En la carrera, desplazá horizontalmente la barra de herramientas si no entran todas las opciones. En Entrenar podés recuperar una lesión. En Representante se hacen inversiones y se pide un traspaso.
 - El autoguardado usa IndexedDB. Desde Partidas podés exportar un JSON o importar en otra ranura. Recargar una partida en curso restaura la última decisión confirmada. Si recargás durante un partido antes de la bocina, volvés al paso que lo lanzó.

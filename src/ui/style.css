@@ -160,7 +160,7 @@ body[data-motion=Reducida] *{animation-duration:.14s!important;animation-delay:0
 body[data-motion="Instantánea"] *,body[data-motion="Instantánea"] *::before{animation:none!important;transition:none!important}
 @media(max-width:950px){.layout{grid-template-columns:1fr}.layout aside{display:grid;grid-template-columns:1fr 1fr;gap:10px}.layout aside>*{margin:5px}.layout hr{display:none}.split{grid-template-columns:1fr}.split aside{display:none}.menu{left:5vw}.keyart{background-position:60% 10%}}
 @media(max-width:700px){
- .top.floating,.top{padding:16px 4vw}.top>div{gap:6px}.top .ballLogo{width:40px}.ballLogo canvas{width:29px}.top span,.fullscreen{display:none}.square,.saves{height:37px;min-width:37px}.square svg{width:19px}.saves{font-size:10px;padding:0 10px}
+ .top.floating,.top{padding:16px 4vw}.top>div{gap:6px}.top .ballLogo{width:40px}.ballLogo canvas{width:29px}.top span{display:none}.square,.saves{height:37px;min-width:37px}.square svg{width:19px}.saves{font-size:10px;padding:0 10px}
  .keyart{background:linear-gradient(180deg,#030305 4.6%,transparent 10%),linear-gradient(0deg,#070709 29%,#0606098c 58%,transparent 78%),linear-gradient(90deg,#05050669,transparent 65%),url(/portada.png) 69% 38px / auto 63% no-repeat}
  .home{min-height:680px}.menu{left:6%;width:88%;top:auto;bottom:6%;transform:none}
  .logo{font-size:clamp(52px,14vw,85px);margin:0 0 3.6vh 0}
@@ -179,5 +179,13 @@ body[data-motion="Instantánea"] *,body[data-motion="Instantánea"] *::before{an
 .keySettings .active{outline:2px solid var(--orange)}
 
 .menu .logo{margin-bottom:0}
-.menu .motto{position:relative;margin:.8vh 0 2vh .24em;font:italic 800 clamp(14px,min(1.55vw,2.5vh),25px)/1.2 var(--display);letter-spacing:.055em;color:#fff4dc;text-shadow:0 2px 5px #000;transform:rotate(-3deg);transform-origin:left}
+.menu .motto{position:relative;margin:.8vh 0 2vh .24em;font:italic 600 clamp(14px,min(1.45vw,2.35vh),24px)/1.25 Arial,sans-serif;letter-spacing:.055em;color:#fff4dc;text-shadow:0 2px 5px #000;transform:rotate(-3deg);transform-origin:left}
 @media(max-height:650px){.menu .motto{margin:.3vh 0 1vh}}
+
+.menu .motto{margin-bottom:clamp(20px,4vh,48px);margin-top:1.2vh}
+@media(max-width:700px){
+ .menu .motto{margin-bottom:clamp(28px,5.2svh,56px)}
+ .top .saves{padding:0 7px;letter-spacing:.7px}
+}
+@media(max-width:390px){.top .saves svg{display:none}.top .saves{padding:0 5px}}
+@media(max-height:640px){.menu .motto{margin-bottom:12px}}

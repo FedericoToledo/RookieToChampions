@@ -19,7 +19,7 @@
 .home .openRanks{display:none}
 @media(max-width:760px),(max-height:640px){
  .homeRanks{display:none}
- .home .openRanks{display:flex;position:absolute;right:4vw;top:76px;background:#090e19ea;border-color:#ffad5480;color:#ffbf66;padding:9px 13px;font-size:12px}
+ .home .openRanks{display:flex;position:absolute;left:4vw;top:76px;background:#090e19ea;border-color:#ffad5480;color:#ffbf66;padding:9px 13px;font-size:12px}
  .modal .rankPanel{padding:8px;border:none;box-shadow:none;background:none}
 }
 @media(max-width:700px){.home .openRanks{top:66px}}

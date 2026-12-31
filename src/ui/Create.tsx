@@ -19,7 +19,8 @@ export function Appearance({ p, change }: {
 }) {
     return <>{Object.entries(looks).map(([key, opts]) => <label key={key}>{{ face: 'Cara', skin: 'Piel', hair: 'Peinado', gear: 'Accesorio', shoes: 'Zapatillas' }[key]}<select value={p[key as keyof typeof looks]} onChange={e => change({ ...p, [key]: +e.target.value })}>{opts.map((o, i) => <option key={o} value={i} disabled={key === 'shoes' && i >= 3 && !localStorage.getItem('shoe' + i)}>{o}{key === 'shoes' && i >= 3 && !localStorage.getItem('shoe' + i) ? ' · Tienda' : ''}</option>)}</select></label>)}</>;
 }
-export default function Create({ story, done,quality,difficulty }: {
+export default function Create({ story, done,quality,difficulty,settingsOpen,openSettings }: {
+    settingsOpen:boolean;openSettings:()=>void;
     quality:string;difficulty:number;
     story: boolean;
     done: (p: Profile) => void;
@@ -32,7 +33,7 @@ export default function Create({ story, done,quality,difficulty }: {
     const options=useMemo(()=>trialClubs(total),[total])
     const n=results.length
     if(page===2){
-        if(playing&&n===4)return createPortal(<Suspense fallback={<p>Preparando la cancha…</p>}><Match quality={quality}
+        if(playing&&n===4)return createPortal(<Suspense fallback={<p>Preparando la cancha…</p>}><Match settingsOpen={settingsOpen} openSettings={openSettings} quality={quality}
           config={{...config(trial,1,difficulty),id:'tryout',team:'Aspirantes',foe:'Prueba de triples',archetype:1,seconds:75}}
           finish={r=>score(r.points)} quit={()=>play(false)}/></Suspense>,document.body)
         if(playing)return <Quick c={trial} kind={drills[n]} practice done={a=>{record([...results,a.won]);play(false)}}/>

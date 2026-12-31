@@ -5,7 +5,7 @@ import { World } from './world';
 import {loadAthlete,names} from './plantel'
 import {setup,takes} from './showcase'
 import { renderer, snapshot, type Frame } from './renderer';
-import {keyName} from './bindings'
+import {bindings,keyName} from './bindings'
 
 import { Controls } from './controls';
 import { STEP } from './physics';
@@ -15,10 +15,12 @@ import './arena.css';
 type Props = {
     config: MatchConfig;
     quality: string;
+    openSettings:()=>void;
+    settingsOpen:boolean;
     quit: () => void;
     finish: (r: MatchResult) => void;
 };
-export default function Match({ config, quality, quit, finish }: Props) {
+export default function Match({ config, quality, quit, finish,openSettings,settingsOpen }: Props) {
     const canvas = useRef<HTMLDivElement>(null), [w] = useState(() => new World(config)), [input] = useState(() => new Controls(()=>w.offense));
     const [status, set] = useState('intro'), [, redraw] = useState(0), [count, number] = useState(3), [error, fail] = useState('');
     const [audio]=useState(courtAudio)
@@ -46,6 +48,13 @@ export default function Match({ config, quality, quit, finish }: Props) {
             else await document.documentElement.requestFullscreen()
         }catch{w.msg('Pantalla completa no disponible en este navegador')}
     }
+    useEffect(()=>{
+        input.clear()
+        if(settingsOpen)input.unbind()
+        else input.keys=bindings()
+        if(!settingsOpen&&model)input.bind()
+        return ()=>input.unbind()
+    },[input,settingsOpen,model])
     const key=(action:string)=>keyName(input.keys[action])
     function change(s: string) { pressed.current.clear();input.clear(); state.current = s; set(s); }
     function pause() { if (state.current === 'playing')
@@ -68,7 +77,7 @@ export default function Match({ config, quality, quit, finish }: Props) {
                 return;
             bounce = w.elapsed;
         } if(s==="win")audio.score(w.excitement,w.dunk,w.matchPlay&&w.side===1);else sound(s); };
-        input.bind();
+
         function blur() { if (state.current === 'playing')
             change('paused'); input.clear(); }
         window.addEventListener('blur', blur);
@@ -153,7 +162,7 @@ export default function Match({ config, quality, quit, finish }: Props) {
         }
         view.draw(w, 1);
         raf = requestAnimationFrame(loop);
-        return () => { cancelAnimationFrame(raf); window.removeEventListener('blur', blur); input.unbind(); view.dispose(); };
+        return () => { cancelAnimationFrame(raf); window.removeEventListener('blur', blur); view.dispose(); };
     }, [input, quality, w,model]);
     function release(e:PointerEvent<HTMLButtonElement>){
         const action=pressed.current.get(e.pointerId)
@@ -187,8 +196,10 @@ export default function Match({ config, quality, quit, finish }: Props) {
  <time className={w.time<=5?'urgent':''}>{w.time.toFixed(1)}<small>{m?'RELOJ':'4° CUARTO'}</small></time>
  <div className="ribbon">{m?modes[m]+' · '+w.points+' PTS '+(m===1?w.attempts+'/25':m===2?w.attempts+'/3':m===4?w.attempts+'/5':m===5?w.index+'/5':''):'2 VS 2  /  '+(w.owner<0?'EN JUEGO':(defending?'DEFENDÉ':'ATACÁ →')+'  ·  '+Math.ceil(12-w.possession)+' s')}</div>
  </header>
+ {!showcase&&(ongoing||paused||status==='intro')&&<>
+ <button className="gameSettings square" aria-label="Ajustes" title="Ajustes" onClick={()=>{if(ongoing)pause();openSettings()}}><Icon name="settings"/></button>
+ <button className="gameFull square" title={full?'Volver al navegador':'Pantalla completa'} aria-label={full?'Salir de pantalla completa':'Pantalla completa'} onClick={fullscreen}><Icon name={full?'min':'max'}/></button></>}
  {ongoing && <>
- {!showcase&&<button className="gameFull square" aria-label={full?'Salir de pantalla completa':'Pantalla completa'} onClick={fullscreen}><Icon name={full?'min':'max'}/></button>}
  {!showcase&&<div className="aimHud">
  <label>Estamina <b>{Math.round(w.me.energy)}%</b></label><progress max="100" value={w.me.energy}/>
  <label>Precisión <b>{w.precision}%</b></label><progress max="100" value={w.precision}/>

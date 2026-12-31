@@ -34,7 +34,7 @@ function uniform(source:T.Texture,shorts:boolean,cfg:MatchConfig,i:number,low:bo
  const team=teams.find(t=>t.name===club)
  const home=teams.find(t=>t.name===cfg.team)
  const clash=away&&home&&new T.Color(home.color).getHSL({h:0,s:0,l:0}).l>.8
- const color=cfg.id==='tryout'&&!away?'#85898e':away?clash?'#141e37':'#f7f6ef':team?.color??'#133c88'
+ const color=cfg.id==='tryout'?(away?'#952e22':'#85898e'):away?clash?'#141e37':'#f7f6ef':team?.color??'#133c88'
  const accent=cfg.id==='tryout'&&!away?'#444950':away?team?.color??'#b3232d':team?.trim??'#ff7b29'
  const light=new T.Color(color).getHSL({h:0,s:0,l:0}).l>.62||color==='#fdb927'||color==='#facd08'
  const ink=light?'#131d33':'#ffffff'
@@ -75,6 +75,21 @@ function uniform(source:T.Texture,shorts:boolean,cfg:MatchConfig,i:number,low:bo
 }
 
 // El sombreado se define en la pose de enlace. Sigue la piel sin un segundo esqueleto.
+// Repaint the cropped hair embedded in the head albedo, using bind-space contours.
+function bald(mat:T.MeshStandardMaterial,face:number){
+ mat.customProgramCacheKey=()=> 'scalp'+face
+ mat.onBeforeCompile=shader=>{
+  shader.vertexShader='varying vec3 scalp;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nscalp=position;')
+  shader.fragmentShader='varying vec3 scalp;\n'+shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+   float front=smoothstep(0.012,0.092,scalp.z);
+   float edge=1.579+0.109*front+0.045*smoothstep(-0.06,0.01,scalp.z)*(1.0-front);
+   float cover=smoothstep(edge-0.015,edge+0.01,scalp.y);
+   float grain=fract(sin(dot(floor(scalp*1850.0),vec3(12.98,78.23,31.92)))*43758.55);
+   vec3 skin=diffuse*${face===2?'vec3(0.50,0.285,0.18)':'vec3(0.43,0.215,0.12)'};
+   diffuseColor.rgb=mix(diffuseColor.rgb,skin*(0.97+0.06*grain),cover);
+  `)
+ }
+}
 function accessory(mat:T.MeshStandardMaterial,part:string){
  mat.customProgramCacheKey=()=>part
  mat.onBeforeCompile=shader=>{
@@ -127,7 +142,17 @@ export function dress(asset:Plantel,cfg:MatchConfig,i:number){
    obj.morphTargetInfluences![index]=clamp(values[key]??0,0,1)
   }
   if(obj.name==='Cabello'){
-   obj.visible=hair===1||hair===0&&face===0
+   obj.visible=hair===1||hair===0
+   if(hair===1){
+    const geo=obj.geometry=obj.geometry.clone()
+    const pos=geo.attributes.position
+    for(let n=0;n<pos.count;n++){
+     const y=pos.getY(n),k=T.MathUtils.smoothstep(y,1.69,1.779)
+     pos.setXYZ(n,pos.getX(n)*(1+.16*k),y+.032*k,pos.getZ(n)*(1+.14*k))
+    }
+    geo.computeVertexNormals()
+    geo.computeBoundingSphere()
+   }
    }
   if(obj.name==='Cabeza'||obj.name==='Cuerpo'){
    mat.color.setRGB(tone[0],tone[1],tone[2])
@@ -135,6 +160,7 @@ export function dress(asset:Plantel,cfg:MatchConfig,i:number){
     if(identity>=3)sculptHead(obj,identity)
     if(face)mat.map=asset.maps['Cara'+face]
     if(hair===3)accessory(mat,'vincha')
+    if(hair===4)bald(mat,face)
    }else{
     if(face===2)mat.color.multiply(new T.Color(1.23,1.32,1.26))
     if(gear)accessory(mat,gear===1?'manga':'puño')

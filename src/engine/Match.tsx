@@ -76,7 +76,7 @@ export default function Match({ config, quality, quit, finish,openSettings,setti
             if (w.elapsed - bounce < .25)
                 return;
             bounce = w.elapsed;
-        } if(s==="win")audio.score(w.excitement,w.dunk,w.matchPlay&&w.side===1);else sound(s); };
+        } if(s==="win")audio.score(w.excitement,w.dunk,w.matchPlay&&w.shot<2);else sound(s); };
 
         function blur() { if (state.current === 'playing')
             change('paused'); input.clear(); }
@@ -193,8 +193,8 @@ export default function Match({ config, quality, quit, finish,openSettings,setti
  <span><i>{(team?config.foe:config.team).slice(0,2)}</i>{team?config.foe:config.team}</span>
  <b key={w.score[team]}>{w.score[team]}</b>
  {(w.owner>>1)===team&&<em/>}</div>)}
- <time className={w.time<=5?'urgent':''}>{w.time.toFixed(1)}<small>{m?'RELOJ':'4° CUARTO'}</small></time>
- <div className="ribbon">{m?modes[m]+' · '+w.points+' PTS '+(m===1?w.attempts+'/25':m===2?w.attempts+'/3':m===4?w.attempts+'/5':m===5?w.index+'/5':''):'2 VS 2  /  '+(w.owner<0?'EN JUEGO':(defending?'DEFENDÉ':'ATACÁ →')+'  ·  '+Math.ceil(12-w.possession)+' s')}</div>
+ <time className={w.time<=5?'urgent':''}>{w.time.toFixed(1)}<small>{w.halfCourt?'PRUEBA':m?'RELOJ':'4° CUARTO'}</small></time>
+ <div className="ribbon">{m?modes[m]+' · '+w.points+' PTS '+(m===1?w.attempts+'/25':m===2?w.attempts+'/3':m===4?w.attempts+'/5':m===5?w.index+'/5':''):(w.halfCourt?'2 VS 2 · UN ARO / ':'2 VS 2  /  ')+(w.owner<0?'EN JUEGO':(defending?'DEFENDÉ':'ATACÁ →')+'  ·  '+Math.ceil(12-w.possession)+' s')}</div>
  </header>
  {!showcase&&(ongoing||paused||status==='intro')&&<>
  <button className="gameSettings square" aria-label="Ajustes" title="Ajustes" onClick={()=>{if(ongoing)pause();openSettings()}}><Icon name="settings"/></button>
@@ -219,8 +219,8 @@ export default function Match({ config, quality, quit, finish,openSettings,setti
  {status === 'replay' && <button className="call" onClick={() => change(resume.current)}>Repetición · Saltar</button>}
  {(status === 'intro' || paused || end) && <div className="cover"><section className="panel">
  <small>{config.team} &nbsp; VS &nbsp; {config.foe}</small>
- <h1>{paused ? 'Pausa' : end ? (m && ![3, 7, 10].includes(m) ? 'Fin del desafío' : won ? '¡Ganaste!' : 'Esta vez no se dio') : modes[m]}</h1>
- {error ? <p>{error}</p> : end ? <><h2>{[1, 2, 4, 5, 6, 8, 9].includes(m) ? w.points + ' PTS' : w.score.join(' – ')}</h2><p>{w.points} {w.points === 1 ? 'punto' : 'puntos'} de desafío · +{Math.min(100, w.points * 3)} fichas</p><p>{w.stats[1]} PTS · {w.stats[2]} REB · {w.stats[3]} AST · {w.stats[4]} ROB · {w.stats[5]} TAP</p></> : <><p>{hints[m]}</p><p className="mobileHelp">Mantené Lanzar y soltá en verde. {w.matchPlay?'Doble toque en Lanzar para fintar al costado y tirar.':''} {m===2?'Tocá Truco para cambiar de volcada.':''} Mantené Correr para acelerar o tocá dos veces y sostené para activar el turbo. Sin pelota, mantené Marcar para seguir al rival. Girá el teléfono para ver más cancha.</p><p className="keyboardHelp">Movete con {['w','a','s','d'].map(key).join(' ')} o las flechas. Para tirar, mantené {key('j')} y soltá en verde. {w.matchPlay?'Doble toque para finta lateral y tiro.':''}</p><p className="keyboardHelp">{key('j')} lanzar / quitar · {key(' ')} saltar / tapar · {key('k')} pasar / marcar</p><p className="keyboardHelp">{key('shift')} correr · doble toque y mantener para turbo · {key('escape')} pausa{m===2?' · '+key('l')+' cambiar truco':''}</p></>}
+ <h1>{paused ? 'Pausa' : end ? (m && ![3, 7, 10].includes(m) ? 'Fin del desafío' : won ? '¡Ganaste!' : 'Esta vez no se dio') : w.halfCourt?'2 vs 2 · Cancha del barrio':modes[m]}</h1>
+ {error ? <p>{error}</p> : end ? <><h2>{[1, 2, 4, 5, 6, 8, 9].includes(m) ? w.points + ' PTS' : w.score.join(' – ')}</h2><p>{w.points} {w.points === 1 ? 'punto' : 'puntos'} de desafío · +{Math.min(100, w.points * 3)} fichas</p><p>{w.stats[1]} PTS · {w.stats[2]} REB · {w.stats[3]} AST · {w.stats[4]} ROB · {w.stats[5]} TAP</p></> : <><p>{w.halfCourt?'Los dos equipos atacan el mismo aro. Después de cada canasta, el rival saca desde el fondo.':hints[m]}</p><p className="mobileHelp">Mantené Lanzar y soltá en verde. {w.matchPlay?'Doble toque en Lanzar para fintar al costado y tirar.':''} {m===2?'Tocá Truco para cambiar de volcada.':''} Mantené Correr para acelerar o tocá dos veces y sostené para activar el turbo. Sin pelota, mantené Marcar para seguir al rival. Girá el teléfono para ver más cancha.</p><p className="keyboardHelp">Movete con {['w','a','s','d'].map(key).join(' ')} o las flechas. Para tirar, mantené {key('j')} y soltá en verde. {w.matchPlay?'Doble toque para finta lateral y tiro.':''}</p><p className="keyboardHelp">{key('j')} lanzar / quitar · {key(' ')} saltar / tapar · {key('k')} pasar / marcar</p><p className="keyboardHelp">{key('shift')} correr · doble toque y mantener para turbo · {key('escape')} pausa{m===2?' · '+key('l')+' cambiar truco':''}</p></>}
  <div className="actions">{!error && <button disabled={!loaded} className="primary" onClick={() => end ? quit() : change(paused || document.body.dataset.motion === 'Instantánea' ? 'playing' : 'count')}>{end ? 'Continuar' : paused ? 'Reanudar' : 'A la cancha'}<Icon name="play"/></button>}
  {(end || paused) && frames.current.length > 1 && <button onClick={() => { resume.current = status; change('replay'); }}>Repetición</button>}
  {!end && <button onClick={quit}>Volver</button>}</div>

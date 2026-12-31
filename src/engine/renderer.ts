@@ -40,10 +40,10 @@ export function renderer(container: HTMLElement, w: World, quality: string,templ
     const fill=new T.DirectionalLight('#aecfff',1.35);fill.position.set(-4,3,-6)
     scene.add(light,light.target,fill,new T.HemisphereLight('#eeeefa','#ae7755',.86))
     const team=teams[w.cfg.profile.team].color
-    const {rims,boards,markers,ring,crowd,tickClock}=court(scene,w.mode,low,w.cfg.team===w.cfg.profile.country,w.cfg.team,team)
+    const {rims,boards,markers,ring,crowd,tickClock}=court(scene,w.mode,low,w.cfg.team===w.cfg.profile.country,w.cfg.team,team,w.halfCourt)
     const actors=w.players.map(a=>player(scene,template,a.i,w.cfg))
     container.dataset.model=template.low?'Plantel 06 Lite':'Plantel 06'
-    const mirror=!profile.reflection?null:new Reflector(new T.PlaneGeometry(28,15),{textureWidth:640,textureHeight:360,clipBias:.002,multisample:0})
+    const mirror=w.halfCourt||!profile.reflection?null:new Reflector(new T.PlaneGeometry(28,15),{textureWidth:640,textureHeight:360,clipBias:.002,multisample:0})
     if(mirror){
        mirror.rotation.x=-Math.PI/2;mirror.position.y=.006
        const mat=mirror.material as T.ShaderMaterial
@@ -56,7 +56,7 @@ export function renderer(container: HTMLElement, w: World, quality: string,templ
     const shadow = new T.Mesh(new T.CircleGeometry(.118, 16), new T.MeshBasicMaterial({ color: 'black', transparent: true, opacity: .45 }));
     shadow.rotation.x = -pi / 2;
     scene.add(shadow);
-    const update=broadcast(cam,w.mode)
+    const update=broadcast(cam,w.mode,w.halfCourt)
     const energy=new T.PointLight(0xff6300,0,3.4)
     scene.add(energy)
     const pin=new T.Vector3()
@@ -102,7 +102,7 @@ export function renderer(container: HTMLElement, w: World, quality: string,templ
             const pulse=Math.sign(board.position.x)===f.side?Math.max(f.net,f.rimHit):0
             board.rotation.z=Math.sin(pulse*68)*pulse*(f.trick===29?.065:.025)
         })
-        rims.forEach((r, i) => { const n = (i ? 1 : -1) === f.side ? Math.max(f.net,f.rimHit) : 0; r.rotation.x=Math.sin(n*56)*n*.35; r.scale.y=1+(f.net>0?n*(1.22+.4*Math.cos((.5-n)*44)):0); });
+        rims.forEach((r, i) => { const n = Math.sign(r.position.x) === f.side ? Math.max(f.net,f.rimHit) : 0; r.rotation.x=Math.sin(n*56)*n*.35; r.scale.y=1+(f.net>0?n*(1.22+.4*Math.cos((.5-n)*44)):0); });
         energy.position.copy(b.position);energy.intensity=f.hot?3:0
         if(f.net>0){energy.position.set(f.side*12.4,2.92,0);energy.intensity=36*f.net*f.net}
         const state=update(f,delta,replay,focus)

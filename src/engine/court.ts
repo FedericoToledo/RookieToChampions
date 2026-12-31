@@ -17,14 +17,22 @@ export function texture(w: number, h: number, paint: (ctx: CanvasRenderingContex
 export function label(text: string, bg: string, fg = 'white', size = 74) {
     return texture(512, 128, c => { c.fillStyle = bg; c.fillRect(0, 0, 512, 128); c.fillStyle = fg; c.font = size + 'px Impact, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, 256, 67, 500); });
 }
-function courtTexture(street: boolean, international: boolean,team:string,club:string) {
+function courtTexture(street: boolean, international: boolean,team:string,club:string,half=false) {
     return texture(2048, 1024, c => {
         const paint = street ? '#234858' : international ? '#075ebd' : '#242638', accent = street ? '#36ebda' : international ? '#78dcff' : club;
         c.fillStyle = paint;
         c.fillRect(0, 0, 2048, 1024);
         c.translate(1024, 512);
         c.scale(62, 62);
-        for (let j = -30; j < 30; j++)
+        if(half){
+            c.fillStyle='#465867';c.fillRect(-17,-9,34,18)
+            for(let n=0;n<50000;n++){
+                c.fillStyle=n%2?'#10273835':'#d1dfd329'
+                c.fillRect(Math.random()*18-1,Math.random()*17-8.5,.028,.026)
+            }
+            c.fillStyle='#263b47';c.fillRect(-17,-9,17,18)
+            c.fillStyle='#ea7142';c.fillRect(0,-7.6,14,.13);c.fillRect(0,7.47,14,.13)
+        }else for (let j = -30; j < 30; j++)
             for (let i = -9; i < 9; i++) {
                 const x = i * 1.97 + (j % 2) * .96, z = j * .25, l = street ? 36 : 61;
                 c.fillStyle = 'hsl(' + (street ? 212 : 31) + ' ' + (street ? 10 : 57) + '% ' + (l + Math.random() * 10) + '%)';
@@ -40,10 +48,10 @@ function courtTexture(street: boolean, international: boolean,team:string,club:s
         c.lineWidth = .062;
         c.strokeStyle = 'white';
         function circle(x: number, y: number, r: number, start = 0, end = pi * 2) { c.beginPath(); c.arc(x, y, r, start, end); c.stroke(); }
-        c.strokeRect(-14, -7.5, 28, 15);
+        c.strokeRect(half?0:-14,-7.5,half?14:28,15);
         c.fillStyle = 'white';
         c.fillRect(-.03, -7.5, .06, 15);
-        for (const side of [1, -1]) {
+        for (const side of half?[1]:[1,-1]) {
             c.save();
             c.scale(side, 1);
             c.fillStyle = paint;
@@ -62,6 +70,7 @@ function courtTexture(street: boolean, international: boolean,team:string,club:s
             }
             c.restore();
         }
+        if(half)return
         c.fillStyle = paint;
         c.beginPath();
         c.arc(0, 0, 2.13, 0, 2 * pi);
@@ -86,14 +95,14 @@ function courtTexture(street: boolean, international: boolean,team:string,club:s
         c.fillRect(-14, -7.5, 28, 15);
     });
 }
-export function court(scene: T.Scene, mode: number, low: boolean, international: boolean, team:string,club:string) {
-    const street = mode === 10, orange = international ? '#58ceff' : street ? '#1de0c7' : '#ff6017';
+export function court(scene: T.Scene, mode: number, low: boolean, international: boolean, team:string,club:string,half=false) {
+    const street = half || mode === 10, orange = international ? '#58ceff' : street ? '#1de0c7' : '#ff6017';
     const grain=texture(512,512,c=>{
         c.fillStyle='#808080';c.fillRect(0,0,512,512)
         for(let i=0;i<1700;i++){c.fillStyle=i%2?'#fff2':'#0002';c.fillRect(Math.random()*512,Math.random()*512,Math.random()*116,1)}
     })
     grain.colorSpace=T.NoColorSpace;grain.wrapS=grain.wrapT=T.RepeatWrapping;grain.repeat.set(5,6)
-    const floor=new T.Mesh(new T.PlaneGeometry(33.03,16.52),new T.MeshPhysicalMaterial({map:courtTexture(street,international,team,club),roughness:.72,roughnessMap:grain,bumpMap:grain,bumpScale:.0015,clearcoat:.34,clearcoatRoughness:.27}))
+    const floor=new T.Mesh(new T.PlaneGeometry(33.03,16.52),new T.MeshPhysicalMaterial({map:courtTexture(street,international,team,club,half),roughness:half?.98:.72,roughnessMap:grain,bumpMap:grain,bumpScale:.0015,clearcoat:half?0:.34,clearcoatRoughness:.27}))
     floor.receiveShadow=true
     floor.rotation.x = -pi / 2;
     scene.add(floor);
@@ -132,7 +141,7 @@ export function court(scene: T.Scene, mode: number, low: boolean, international:
     }
     const leds = new T.MeshBasicMaterial({ color: orange });
     const panels = ['ROOKIE TO CHAMPION', 'VOLÁ MÁS ALTO', 'RTC   /   2 VS 2', 'BARRIO 23'].map((s, i) => new T.MeshBasicMaterial({ map: label(s, i % 2 ? '#121420' : orange, i % 2 ? '#fff' : '#18191d', 62) }));
-    for (const side of [-1, 1]) {
+    for (const side of half?[1]:[-1,1]) {
         const x = side * RIM;
         box(side * 15.3, 1.64, 0, .58, 3.28, .7, '#1c1c29');
         const padding=new T.Mesh(new RoundedBoxGeometry(1.04,1.81,1.21,2,.09),cushion)
@@ -169,10 +178,11 @@ export function court(scene: T.Scene, mode: number, low: boolean, international:
         for (let i = 0; i < 4; i++)
             box(16 * side, 4.3, -4 + i * .62, .2, .5, .52, new T.MeshBasicMaterial({ color: '#ffe7cf' }));
     }
-    for (let i = -3; i <= 3; i++)
+    if(!half)for (let i = -3; i <= 3; i++)
         box(i * 4.6, .4, -8.3, 4.56, .79, .26, panels[(i + 4) % 4]);
     const crowd=street?undefined:audience(scene,low,club)
-    if(street)for (let i=-10; i < 11; i++) {
+    if(half)neighborhood(scene,box)
+    else if(street)for (let i=-10; i < 11; i++) {
             box(i * 2.6, 2, -14, 2.5, 4 + Math.random() * 10, 3, '#192031');
             box(i * 2.6, 3 + Math.random() * 1.6, -12.43, 1.33, .32, .08, leds);
         }
@@ -181,4 +191,79 @@ export function court(scene: T.Scene, mode: number, low: boolean, international:
     ring.rotation.x = -pi / 2;
     scene.add(ring);
     return { rims, boards, markers, ring, crowd,tickClock };
+}
+
+// One illustrated facade and a repeating wire panel keep the street light on mobile.
+function neighborhood(scene:T.Scene,box:(x:number,y:number,z:number,w:number,h:number,d:number,m:string|T.Material)=>T.Mesh){
+ scene.background=new T.Color('#f6b78c')
+ scene.fog=new T.FogExp2('#b9847e',.018)
+ const metal='#263545'
+ box(6,-.14,-6,80,.18,60,'#353c49')
+ box(6,.01,-9,70,.14,1.5,'#a2a29a')
+ box(6,.01,-16,70,.16,2.4,'#afaca1')
+ for(let i=-5;i<=7;i++)box(i*4,-.04,-12.4,2,.015,.09,'#f5c65e')
+ const skyline=texture(2048,768,c=>{
+  const sky=c.createLinearGradient(0,0,0,768)
+  sky.addColorStop(0,'#637ea3');sky.addColorStop(.65,'#ffc08a');sky.addColorStop(1,'#ff9768')
+  c.fillStyle=sky;c.fillRect(0,0,2048,768)
+  for(let i=0;i<36;i++){
+   c.fillStyle='#977e89';c.fillRect(i*59,185+140*Math.sin(i*8),64,680)
+  }
+  const signs=['TALLER','CAFÉ 24','BARRIO 23','KIOSCO','LA ESQUINA','CLUB SOCIAL','GARAGE','PIZZA']
+  for(let i=0;i<8;i++){
+   const x=256*i,y=225+65*(i%4)
+   c.fillStyle=['#865044','#475869','#a36248','#496968'][i%4];c.fillRect(x,y,256,770-y)
+   c.fillStyle='#233140';c.fillRect(x,y,256,10);c.fillRect(x+30,y-32,55,32)
+   c.fillStyle='#ffffff20'
+   for(let r=y+14;r<640;r+=7)c.fillRect(x,r,256,1)
+   for(let j=0;j<4;j++)for(let k=0;y+78+k*82<639;k++){
+    const u=x+19+j*61,v=y+26+k*82
+    c.fillStyle='#242937';c.fillRect(u-3,v-2,40,53)
+    c.fillStyle=(i+j*3+k*5)%4?'#364355':'#ffd784';c.fillRect(u,v,34,45)
+    c.fillStyle='#192836';c.fillRect(u+15,v,3,46);c.fillRect(u,v+20,34,3);c.fillRect(u-6,v+45,46,5)
+   }
+   c.fillStyle='#172735';c.fillRect(x+9,645,237,123)
+   c.fillStyle=i%2?'#eb9355':'#38c2ae';c.fillRect(x+9,645,237,35)
+   c.fillStyle='#152332';c.font='italic bold 25px Arial';c.textAlign='center';c.fillText(signs[i],x+128,672,220)
+   for(let j=0;j<4;j++){c.fillStyle=j%2?'#405367':'#ba885b';c.fillRect(x+16+j*57,687,52,76)}
+  }
+ })
+ box(6,10,-19,56,20,3,new T.MeshBasicMaterial({map:skyline}))
+ const wire=texture(128,128,c=>{
+  c.strokeStyle='#263441ad';c.lineWidth=2
+  for(let i=-128;i<=256;i+=32){
+   c.beginPath();c.moveTo(i,0);c.lineTo(i+128,128);c.moveTo(i,0);c.lineTo(i-128,128);c.stroke()
+  }
+ })
+ wire.wrapS=wire.wrapT=T.RepeatWrapping;wire.repeat.set(28,4)
+ const fence=new T.Mesh(new T.PlaneGeometry(23,3.3),new T.MeshBasicMaterial({map:wire,transparent:true,depthWrite:false}))
+ fence.position.set(7,1.7,-8.21);scene.add(fence)
+ for(let i=-5;i<=19;i+=3)box(i,1.72,-8.25,.092,3.5,.092,metal)
+ for(const h of [.17,3.38])box(7,h,-8.25,24,.075,.075,metal)
+ for(const x of [-2,8,18]){
+  box(x,3.2,-9.2,.12,6.4,.12,metal)
+  box(x,6.38,-8.48,.12,.13,1.55,metal)
+  box(x,6.27,-7.8,.48,.14,.84,new T.MeshBasicMaterial({color:'#fff0b7'}))
+ }
+ const mural=texture(1024,192,c=>{
+  c.fillStyle='#122c40';c.fillRect(0,0,1024,192)
+  for(let i=0;i<28;i++){
+   c.fillStyle=['#ed6731','#ebad56','#158880','#246377'][i%4]
+   c.beginPath();c.moveTo(i*39-90,192);c.lineTo(i*39+90,0);c.lineTo(i*39+10,175);c.fill()
+  }
+  c.font='italic bold 134px Impact, sans-serif';c.textAlign='center';c.fillStyle='#081c2b';c.fillText('BARRIO 23',520,157,810)
+  c.fillStyle='#fff2d1';c.fillText('BARRIO 23',511,148,810)
+ })
+ box(7,.73,-8.05,8,1.46,.22,new T.MeshBasicMaterial({map:mural}))
+ for(const x of [1,13]){
+  box(x,.45,-7.89,2.5,.12,.48,'#b4673a')
+  for(const s of [-1,1])box(x+s,.22,-7.89,.11,.48,.4,metal)
+ }
+ for(const [x,color] of [[-1,'#227582'],[14,'#d85932']] as const){
+  box(x,.55,-14,4.3,.74,1.9,color);box(x,1.11,-14,2.52,.64,1.73,'#253949')
+  for(const s of [-1,1]){
+   const tire=new T.Mesh(new T.CylinderGeometry(.38,.38,.28,14),new T.MeshStandardMaterial({color:'#141922'}))
+   tire.rotation.x=pi/2;tire.position.set(x+s*1.37,.34,-13.09);scene.add(tire)
+  }
+ }
 }

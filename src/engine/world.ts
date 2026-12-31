@@ -94,12 +94,14 @@ export class World {
         this.players = lineup(cfg.mode).map(i=>actor(i,ratings(cfg,i)));
         this.players[0].hand = cfg.profile.hand === 'Derecha' ? 1 : -1;
         // Keep the opening toss reproducible without consuming the shot RNG.
-        const away=this.matchPlay && random({seed:Math.imul(cfg.seed,0x9e3779b1)})>=.5
+        const away=this.matchPlay && !this.halfCourt && random({seed:Math.imul(cfg.seed,0x9e3779b1)})>=.5
         this.reset(this.mode === 8 || away ? 2 : 0, true);
     }
     get offense(){
         return ![6,8].includes(this.mode)&&(this.owner===0||this.owner===1||[1,2,4,5,9].includes(this.mode))
     }
+    get halfCourt(){return this.cfg.id==='tryout'&&this.matchPlay}
+    private goal(team:number){return this.halfCourt?0:team}
     get matchPlay(){return this.mode===0||this.mode===3||this.mode===10}
     pursuing = false
     private scramble(){
@@ -174,7 +176,7 @@ export class World {
     private startRestart(team:number){
         const [passer,receiver]=this.players.filter(p=>p.team!==team)
             .sort((a,b)=>distance(a,this.b)-distance(b,this.b))
-        this.restart={passer,receiver,side:team?-1:1,phase:'fetch',z:0}
+        this.restart={passer,receiver,side:this.goal(team)?-1:1,phase:'fetch',z:0}
         this.owner=this.shot=this.passing=this.assist=-1
         this.pursuing=this.dunk=false
         this.charge=this.possession=this.hitStop=0
@@ -197,7 +199,7 @@ export class World {
             p.pose-=dt;p.cool-=dt;p.think=0
             this.integrate(p)
             if(p===passer)continue
-            const target=p===receiver?9.6:5.4
+            const target=p===receiver?(this.halfCourt?4.9:9.6):(this.halfCourt?8.5:5.4)
             walk(p,side*target,p===receiver?2.2:p.i%2?3:-2.5)
         }
         if(play.phase==='fetch'){
@@ -217,7 +219,7 @@ export class World {
             this.sync(passer)
             const blend=Math.min(1,dt*23)
             b.x=x+(b.x-x)*blend;b.y=y+(b.y-y)*blend;b.z=z+(b.z-z)*blend
-            if(ready&&(!receiver||distance(receiver,{x:9.6*side,z:2.2})<.1)){
+            if(ready&&(!receiver||distance(receiver,{x:(this.halfCourt?4.9:9.6)*side,z:2.2})<.1)){
                 this.msg('Saque de fondo',.65)
                 if(receiver){this.pass(passer);play.phase='throw'}
                 else play.phase='enter'
@@ -272,6 +274,16 @@ export class World {
                 p.x = p.i === 0 ? -4 : p.i === 1 ? 4 : 0;
                 p.z = p.i === 2 ? 0 : p.i === 3 ? -4 : 2;
             }
+        }
+        if(this.halfCourt){
+            for(const p of this.players){
+                const attack=p.team===(i>>1)
+                p.x=(p.i%2?7:4.5)+(attack?0:2.5)
+                p.z=p.i%2?-3.8:1.3
+                p.dir=attack?1:-1
+            }
+            this.give(i)
+            return
         }
         if (m === 1)
             Object.assign(this.me, stations[Math.min(4, Math.floor(this.attempts / 5))]);
@@ -361,7 +373,7 @@ export class World {
         }else this.fx.rewind(p.i)
         p.vx += (x / len * speed - p.vx) * smoothing;
         p.vz += (z / len * speed - p.vz) * smoothing;
-        p.x = clamp(p.x + dt * p.vx, -13.5, 13.5);
+        p.x = clamp(p.x + dt * p.vx, this.halfCourt?.25:-13.5, 13.5);
         p.z = clamp(p.z + dt * p.vz, -7, 7);
         if (Math.abs(p.vx) > .7&&!(p.action==="paso"&&p.pose>0))
             p.dir = Math.sign(p.vx);
@@ -404,7 +416,7 @@ export class World {
         this.owner = -1;
         p.delivery=style
         this.passBounce=undefined
-        if(aerial&&this.mode===0&&distance(q,basket(q.team))<2.8&&distance(p,q)<8&&q.y===0){
+        if(aerial&&this.mode===0&&distance(q,basket(this.goal(q.team)))<2.8&&distance(p,q)<8&&q.y===0){
             this.pose(p,'pase',.35)
             this.assist=p.i
             this.passFrom={x:p.x+p.dir*.35,y:p.y+1.55,z:p.z}
@@ -438,7 +450,7 @@ export class World {
     }
     shoot(p: Actor, accuracy: number, lob = false, rehearsal=false,style=0,turbo=false) {
         if(!lob)this.passFrom=undefined
-        const hoop = basket(p.team), d = distance(p, hoop), mine = p.i === 0, m = this.mode;
+        const hoop = basket(this.goal(p.team)), d = distance(p, hoop), mine = p.i === 0, m = this.mode;
         if (m === 5 && this.index < cones.length) {
             this.msg('Pasá por las marcas');
             this.charge = 0;
@@ -454,7 +466,7 @@ export class World {
         const byDistance=turbo&&d<=Math.min(6.5,3.4+p.ratings.dunk*.031+(p.pace===2?.5:0))&&mine&&!style&&!lob&&[0,2,3,7,10].includes(m)
         const dunk = !style&&(byDistance||d < (mine ? 1.35 + this.a[5] / 78 : 1.45+p.ratings.dunk*.015) || lob || (rehearsal&&m===2&&d<=6.51)) && m !== 4;
         this.dunk = dunk;
-        const triple = beyondArc(p,p.team) || m === 1;
+        const triple = beyondArc(p,this.goal(p.team)) || m === 1;
         this.value = m === 4 ? 1 : triple ? 3 : 2;
         const skill = mine ? this.a[m === 4 ? 3 : dunk ? 5 : triple ? 2 : d < 3 ? 4 : 1] : dunk?p.ratings.dunk:p.ratings.shooting;
         const speed = Math.hypot(p.vx, p.vz);
@@ -467,7 +479,7 @@ export class World {
         this.shot = p.i;
         this.passing = -1;
         this.charge = 0;
-        p.dir = p.team ? -1 : 1;
+        p.dir = this.goal(p.team) ? -1 : 1;
         if(!dunk)this.jump(p, 'tiro');
         else Object.assign(p,jumpState())
         this.b.x = p.x + p.dir * .32;
@@ -478,7 +490,7 @@ export class World {
             p.vy = 0;
             p.vx=p.vz=0;
             this.slow=0
-            this.trick=byDistance?distanceDunk(p,p.team):lob?(this.passFrom?28:7):mine&&this.hot?9:m===2?this.trick:Math.floor(this.rand()*7)
+            this.trick=byDistance?distanceDunk(p,this.goal(p.team)):lob?(this.passFrom?28:7):mine&&this.hot?9:m===2?this.trick:Math.floor(this.rand()*7)
             if(byDistance&&this.trick===28)this.passFrom={x:p.x+p.dir*.35,y:p.y+1.45,z:p.z+p.hand*.25}
             if(!byDistance&&!rehearsal&&this.trick===27&&(d<1.45||pressure>.7||p.x*p.dir>12.2))this.trick=10
             this.events.start(this.trick)
@@ -509,7 +521,7 @@ export class World {
         if (made) {
             if(this.dunk)this.events.history.push('score')
             this.net = .5;
-            const rim=basket(team)
+            const rim=basket(this.goal(team))
             const choices=this.dunk
                 ?['volcada_fuego','explosion_radial','explosion_humo_fuego','explosion_estrella_morada']
                 :this.value===3||this.hot?['enceste_aro_fuego','destello_radial_azul','explosion_estrella_morada']
@@ -537,7 +549,7 @@ export class World {
             }
             this.cheer=cheerSeconds;
             if(this.dunk)this.hitStop=.001;
-            this.side = team ? -1 : 1;
+            this.side = this.goal(team) ? -1 : 1;
             this.flash = .35;
             this.event('win');
             this.score[team] += this.value;
@@ -573,7 +585,7 @@ export class World {
         this.after(team ? 0 : 2, m === 2 ? 1.65 : .65);
     }
     private dunkPower(){
-        return Math.min(1,distance(this.origin,basket(this.shot>>1))/6+(this.trick>=10?.28:.06))
+        return Math.min(1,distance(this.origin,basket(this.goal(this.shot>>1)))/6+(this.trick>=10?.28:.06))
     }
     private dunkContact(){
         const b=this.b
@@ -645,6 +657,7 @@ export class World {
             return
         }
         const cross = flight(b);
+        if(this.halfCourt&&b.x<.13){b.x=.13;b.vx=Math.abs(b.vx)*.6}
         if(b.contact===1){
             this.fx.ball('chispas',b,1.22)
             this.rimHit=.27;this.side=Math.sign(b.x)
@@ -659,7 +672,7 @@ export class World {
         // Keep the shooter for a possible second crossing after a rim hit.
         if(this.shot>=0&&(b.contact===1||b.contact===3||
            (b.vy<0&&b.y<HEIGHT&&this.air>.32)))this.scramble()
-        if (this.shot >= 0 && cross === (this.shot < 2 ? 1 : -1)) {
+        if (this.shot >= 0 && cross === (this.goal(this.shot>>1) ? -1 : 1)) {
             this.resolve(true);
             return;
         }
@@ -693,7 +706,7 @@ export class World {
                     if ([8, 9].includes(this.mode))
                         this.after(0);
                 }
-                else if (distance(p, basket(p.team)) < 2.9)
+                else if (distance(p, basket(this.goal(p.team))) < 2.9)
                     this.shoot(p, .04, true);
                 return;
             }
@@ -769,7 +782,7 @@ export class World {
             startHandle(p,Math.floor(this.rand()*handles.length))
     }
     bot(p: Actor) {
-        const own = this.current, level = this.cfg.difficulty, hoop = basket(p.team), m = this.mode;
+        const own = this.current, level = this.cfg.difficulty, hoop = basket(this.goal(p.team)), m = this.mode;
         if(!own && this.matchPlay && (this.pursuing || this.shot<0)){
             // Track the live ball, including wall bounces. Lead it only while far away.
             const d=distance(p,this.b)
@@ -801,11 +814,11 @@ export class World {
                 target = { x: hoop.x, z: mark < 1.5 ? (p.z < 0 ? 1 : -1) * 2 : 0 };
             }
             else if (own && own.team === p.team) {
-                target = m === 9 ? { x: 5, z: Math.sin(this.elapsed * 1.6) * 5 } : { x: clamp(own.x + (p.team ? -5 : 5), -11.4, 11.4), z: own.z < 0 ? 3.2 : -3.2 };
+                target = m === 9 ? { x: 5, z: Math.sin(this.elapsed * 1.6) * 5 } : { x: clamp(own.x + (this.goal(p.team) ? -5 : 5), -11.4, 11.4), z: own.z < 0 ? 3.2 : -3.2 };
             }
             else if (own) {
                 const mark = this.players.find(q => q.team !== p.team && q.i % 2 === p.i % 2) ?? own;
-                const dir = mark.team ? -1 : 1;
+                const dir = this.goal(mark.team) ? -1 : 1;
                 target = { x: mark.x + dir * 1.12 + mark.vx * level * .05, z: mark.z + mark.vz * .09 };
                 if (m === 9)
                     target = { x: p.i === 2 ? 0 : 2, z: Math.sin(this.elapsed * 2 + p.i) * 4 };
@@ -815,7 +828,7 @@ export class World {
                     this.jump(p, 'tapa');
             }
             else if (this.shot >= 0) {
-                target = basket(this.shot >> 1);
+                target = basket(this.goal(this.shot >> 1));
                 if (distance(p, this.b) < 1.35 && this.b.y < 3.6 && this.rand() < .07+p.ratings.rebound*.0027)
                     this.jump(p, 'salto');
             }
@@ -910,7 +923,7 @@ export class World {
             let {x,z}=v
             if(input.down.has('mark')&&this.current&&this.current.team!==p.team){
                 const target=this.current
-                x=target.x-1.08-p.x;z=target.z-p.z
+                x=target.x+(this.halfCourt?1.08:-1.08)-p.x;z=target.z-p.z
             }
             this.run(p,x,z,!fake&&input.turbo,!fake&&input.down.has('shift'))
             if(this.owner===0&&p.pace)this.runUntil=this.elapsed+.24
@@ -998,7 +1011,7 @@ export class World {
                 this.bot(q);
             this.integrate(q)
             if (this.dunk && q.i===this.shot && this.air<releaseTime(this.trick)-dt/2) {
-                Object.assign(q,warp(this.origin,q.team,this.air+dt,this.trick))
+                Object.assign(q,warp(this.origin,this.goal(q.team),this.air+dt,this.trick))
                 q.vy=0
                 const duration=releaseTime(this.trick)
                 const at=(fraction:number)=>this.air<duration*fraction&&this.air+dt>=duration*fraction
@@ -1031,6 +1044,7 @@ export class World {
                     }
                 }
         }
+        if(this.halfCourt)for(const p of this.players)p.x=Math.max(.25,p.x)
         if (this.current) {
             this.sync(this.current);
             this.possession += dt;

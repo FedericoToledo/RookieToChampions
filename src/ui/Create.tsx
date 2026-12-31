@@ -12,7 +12,7 @@ import {ClubPicker} from './Clubs'
 import { Icon } from './common';
 const Match=lazy(()=>import('../engine/Match'))
 export const looks = {
-    face: faces, skin: ['Clara', 'Trigueña', 'Morena', 'Oscura'], hair: ['Natural', 'Rulos', 'Rapado', 'Vincha'], gear: ['Sin accesorios', 'Manga', 'Muñequera'], shoes: ['Blancas', 'Negras', 'Naranja', 'Violeta', 'Dorado', 'Celeste']
+    face: faces, skin: ['Clara', 'Trigueña', 'Morena', 'Oscura'], hair: ['Natural', 'Rulos', 'Rapado', 'Vincha', 'Calvo'], gear: ['Sin accesorios', 'Manga', 'Muñequera'], shoes: ['Blancas', 'Negras', 'Naranja', 'Violeta', 'Dorado', 'Celeste']
 };
 export function Appearance({ p, change }: {
     p: Profile;
@@ -35,14 +35,14 @@ export default function Create({ story, done,quality,difficulty,settingsOpen,ope
     const n=results.length
     if(page===2){
         if(playing&&n===4)return createPortal(<Suspense fallback={<p>Preparando la cancha…</p>}><Match settingsOpen={settingsOpen} openSettings={openSettings} quality={quality}
-          config={{...config(trial,1,difficulty),id:'tryout',team:'Aspirantes',foe:'Prueba de triples',archetype:1,seconds:75}}
-          finish={r=>score(r.points)} quit={()=>play(false)}/></Suspense>,document.body)
+          config={{...config(trial,0,difficulty),score:[0,0],id:'tryout',team:'Aspirantes',foe:'Barrio',archetype:1,seconds:75}}
+          finish={r=>score(Math.min(30,2*r.score[0]+(r.score[0]>r.score[1]?10:0)))} quit={()=>play(false)}/></Suspense>,document.body)
         if(playing)return <Quick c={trial} kind={drills[n]} practice done={a=>{record([...results,a.won]);play(false)}}/>
         return <section className="panel moment"><small>Nueva carrera · 03 de 04</small><h1>Prueba de ingreso</h1>
-        <p>Ganás 15 puntos por cada desafío web y hasta 40 en el entrenamiento de triples. Cuantos más sumes, más clubes te van a ofrecer un lugar.</p>
+        <p>Ganás 15 puntos por cada desafío web y hasta 40 en el partido callejero. Jugás 2 contra 2 a un aro durante 75 segundos. Suman los puntos del equipo y hay un bonus por ganar. Cuantos más sumes, más clubes te van a ofrecer un lugar.</p>
         <h2 className="gold">{total} / 100 puntos</h2>
         {drills.map((id,i)=><div className="row" key={id}><b>{i+1}. {games2d[id]}</b><span>{i<n?results[i]?'+15':'0 pts':i===n?'Ahora':'Pendiente'}</span></div>)}
-        <div className="row"><b>5. Entrenamiento 3D · Triples</b><span>{points!==undefined?'+'+trialScore(0,points):n===4?'Ahora':'Pendiente'}</span></div>
+        <div className="row"><b>5. Entrenamiento 3D · 2 vs 2 callejero</b><span>{points!==undefined?'+'+trialScore(0,points):n===4?'Ahora':'Pendiente'}</span></div>
         {points===undefined?<button className="primary" onClick={()=>play(true)}>{n<4?'Jugar '+games2d[drills[n]]:'Entrenar en 3D'}</button>:
         <button className="primary" onClick={()=>{set({...p,team:options[0][0]});go(3)}}>Ver {options.flat().length} clubes disponibles</button>}</section>
     }

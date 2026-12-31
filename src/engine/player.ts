@@ -233,7 +233,8 @@ export function player(scene:T.Scene,template:Plantel,i:number,cfg:MatchConfig){
   if(setting)setDepth=planted?smooth(charge/.48):0
   else if(!normalShot)setDepth=0
   const depth=setDepth*(setting?1:1-smooth((.67-a.pose)/.16))
-  const rim=basket(a.team)
+  const goalTeam=cfg.id==='tryout'?0:a.team
+  const rim=basket(goalTeam)
   const shotTime=.67-a.pose
   const extension=smooth((shotTime-.055)/.145)
   const handle=setting?null:handling(a)
@@ -554,7 +555,7 @@ export function player(scene:T.Scene,template:Plantel,i:number,cfg:MatchConfig){
    const blend=smooth(afterRelease/.1)
    for(const side of sides){
     if(!g?.two&&side!==primary)continue
-    const socket=rimGrip(a.team,(trick===20||trick===2)?(side==='Left'?'Right':'Left'):side)
+    const socket=rimGrip(goalTeam,(trick===20||trick===2)?(side==='Left'?'Right':'Left'):side)
     const goal=v(a.x+a.dir*slam.reach,slam.lift+1.92,socket.z*.71)
     goal.add(v(-a.dir*.07,-.065,0)).lerp(v(socket.x,socket.y,socket.z),blend)
     const chain=['Arm','ForeArm','Hand'].map(part=>bones[side+part])

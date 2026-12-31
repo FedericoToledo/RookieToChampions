@@ -265,3 +265,34 @@ test('turbo enciende fuego al arrancar y en cada paso',()=>{
  }
  assert.ok(w.fx.cues.filter(c=>c.id==='fuego_intenso').length>=2)
 })
+
+test('ingreso callejero: cuatro jugadores, un aro, saque de ambos equipos y regreso al club',()=>{
+ for(const shooter of [0,2]){
+  const w=new World({...world().cfg,id:'tryout'}),k=new Controls()
+  assert.equal(w.players.length,4)
+  assert.equal(w.halfCourt,true)
+  w.reset(shooter)
+  const p=w.players[shooter]
+  Object.assign(p,{x:9,z:0})
+  w.shoot(p,0)
+  assert.ok(w.aim.x>11)
+  assert.equal(p.dir,1)
+  w.air=.7
+  Object.assign(w.b,{x:12.45,y:HEIGHT+.01,z:0,vy:-4,vx:0,vz:0})
+  w.loose()
+  assert.equal(w.score[shooter>>1],2)
+  assert.equal(w.side,1)
+  for(let n=0;n<1200&&w.restart;n++)w.tick(k)
+  assert.equal(w.restart,undefined)
+  assert.equal(w.owner>>1,1-(shooter>>1))
+  assert.ok(w.current.x<5.7)
+  k.x=-1
+  for(let n=0;n<480;n++)w.tick(k)
+  assert.ok(w.players.every(a=>a.x>=0))
+ }
+ const club=world()
+ assert.equal(club.halfCourt,false)
+ club.reset(2)
+ club.shoot(club.players[2],0)
+ assert.ok(club.aim.x<0)
+})

@@ -86,31 +86,6 @@ function courtTexture(street: boolean, international: boolean,team:string,club:s
         c.fillRect(-14, -7.5, 28, 15);
     });
 }
-export function sphereMap() {
-    return texture(512, 256, c => {
-        c.fillStyle = '#ff7018';
-        c.fillRect(0, 0, 512, 256);
-        for (let i = 0; i < 15000; i++) {
-            c.fillStyle = '#2510012b';
-            c.fillRect(Math.random() * 512, Math.random() * 256, 1.8, 1.8);
-        }
-        c.strokeStyle = '#301816';
-        c.lineWidth = 5;
-        for (let i = 0; i < 4; i++) {
-            c.beginPath();
-            c.moveTo(i * 128, 0);
-            c.lineTo(i * 128, 256);
-            c.stroke();
-        }
-        for (const n of [0, 1]) {
-            c.beginPath();
-            for (let x = 0; x < 513; x += 2)
-                c.lineTo(x, 128 + n * 73 * Math.sin(x * pi / 128));
-            c.stroke();
-        }
-        c.fillStyle='#21140f';c.font='italic 900 18px Arial';c.fillText('VOLTA',157,93)
-    });
-}
 export function court(scene: T.Scene, mode: number, low: boolean, international: boolean, team:string,club:string) {
     const street = mode === 10, orange = international ? '#58ceff' : street ? '#1de0c7' : '#ff6017';
     const grain=texture(512,512,c=>{

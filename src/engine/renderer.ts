@@ -1,4 +1,5 @@
 import {profiles,resolution,tier} from './graphics'
+import {basketball} from './basketball'
 import {VFXManager} from '../vfx/manager'
 import * as T from 'three';
 import { court, pi } from './court';
@@ -50,12 +51,7 @@ export function renderer(container: HTMLElement, w: World, quality: string,templ
        mat.fragmentShader=mat.fragmentShader.replace('vec4 base = texture2DProj( tDiffuse, vUv );', 'vec2 uv=vUv.xy/vUv.w; vec4 base=texture2D(tDiffuse,uv)*0.4+(texture2D(tDiffuse,uv+vec2(0.,.006))+texture2D(tDiffuse,uv-vec2(0.,.006)))*.3;').replace('base.rgb, color ), 1.0','base.rgb, color ), 0.235')
        scene.add(mirror)
     }
-    const skinUrl=(globalThis as typeof globalThis & {ldbModels?:Record<string,string>}).ldbModels?.['balon.webp']??'/models/balon.webp'
-    const ballskin=new T.TextureLoader().load(skinUrl)
-    ballskin.colorSpace=T.SRGBColorSpace
-    ballskin.wrapS=T.MirroredRepeatWrapping
-    ballskin.repeat.x=2
-    const b=new T.Mesh(new T.SphereGeometry(.13,28,20),new T.MeshStandardMaterial({map:ballskin,bumpMap:ballskin,bumpScale:.0035,roughness:.49}))
+    const b=basketball(gl)
     b.castShadow=true;scene.add(b)
     const shadow = new T.Mesh(new T.CircleGeometry(.118, 16), new T.MeshBasicMaterial({ color: 'black', transparent: true, opacity: .45 }));
     shadow.rotation.x = -pi / 2;

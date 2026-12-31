@@ -4,7 +4,8 @@ import {library,releaseTime,rigOptions} from './acro'
 import {rimGrip} from './dunk'
 import * as T from 'three'
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
-import {court,sphereMap} from './court'
+import {basketball} from './basketball'
+import {court} from './court'
 import {player} from './player'
 import {loadAthlete} from './plantel'
 import {World} from './world'
@@ -34,7 +35,7 @@ async function start(){
  scene.add(new T.HemisphereLight(0xffffff,0xffdec7,1.8))
  const sun=new T.DirectionalLight(0xffffff,2);sun.position.set(4,8,5);scene.add(sun)
  const {rims}=court(scene,10,true,false,'','#156798')
- const ball=new T.Mesh(new T.SphereGeometry(.13,28,20),new T.MeshStandardMaterial({map:sphereMap()}))
+ const ball=basketball(renderer)
  scene.add(ball)
  const move=el('move') as unknown as HTMLSelectElement
  tricks.slice(0,7).forEach((name,i)=>move.add(new Option(name,String(i))))

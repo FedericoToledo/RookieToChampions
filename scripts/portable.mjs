@@ -21,7 +21,8 @@ for(const file of ['portada.png','cartas.png','cartas-12.png','camiseta.png','ma
  embedded[id]=asset(file,file.endsWith('.png')?'image/png':'image/svg+xml')
 }
 for(const name of ['plantel6.glb','plantel6-lite.glb','publico9.png'])embedded[name]=asset('models/'+name,name.endsWith('.png')?'image/png':'model/gltf-binary')
-embedded['balon.webp']=asset('models/balon.webp','image/webp')
+const ballFile='pelota_uv_limpia_1200x600.png'
+embedded[ballFile]=asset('models/'+ballFile,'image/png')
 for(const name of ['red','tribuna','ambiente']){
  const path='audio/'+name+'.mp3'
  embedded[path]=asset(path,'audio/mpeg')

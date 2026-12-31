@@ -8,6 +8,12 @@ import { clamp, random, zero, type MatchConfig, type MatchResult } from '../core
 import { stations, cones, tricks, judges, lineup, limit, target } from '../minigames/rules.ts';
 import { beyondArc, basket, ball, distance, flight, launch, STEP, HEIGHT, type Point } from './physics.ts';
 import type { Controls } from './controls.ts';
+// Keep the green window fixed. Only the rate at which it is reached changes.
+export function aimRate(p:Actor){
+ const range=distance(p,basket(p.team))
+ const deep=clamp((range-6.75)/(24.9-6.75),0,1)
+ return (1+3*deep)*(p.pace===2?1.18:p.pace===1?1.12:1)
+}
 export function actor(i: number,profile:ReturnType<typeof ratings>) { return { ...jumpState(),ratings:profile,i, team: i >> 1, x: 0, z: 0, y: 0, vx: 0, vz: 0, vy: 0, dir: i < 2 ? 1 : -1, energy: 100, exhausted:false, pace:0, feintAt:0, delay: 0, action: 'reposo', pose: 0, cool: 0, think: 0, tx: 0, tz: 0, run: 0, hand: 1, bounce:0, cross:0, delivery:0, recoilX:0, recoilZ:0 }; }
 export type Actor = ReturnType<typeof actor>;
 const dt = STEP;
@@ -906,7 +912,7 @@ export class World {
             else if (m !== 9) {
                 if(input.down.has('j')||input.released){
                     if(!this.charge)this.runningShot=this.runUntil>this.elapsed
-                    if(input.down.has('j'))this.charge+=dt
+                    if(input.down.has('j'))this.charge+=dt*aimRate(p)
                 }
                 if (input.released || this.charge >= 1.1)
                     this.shoot(p, this.timingError,false,false,style,p.pace>0||this.runningShot);

@@ -7,6 +7,7 @@ import * as T from 'three'
 import type {Actor} from './world'
 import {clamp,type MatchConfig} from '../core/model'
 import {texture} from './court'
+import {basket,distance as rimDistance} from './physics'
 import {dress,folds,type Plantel} from './plantel'
 
 
@@ -81,7 +82,7 @@ function plant(bones:Record<string,T.Bone>,side:string,target:T.Vector3,yaw:numb
  foot.quaternion.copy(knee.getWorldQuaternion(q()).invert().multiply(rotation))
  foot.updateMatrixWorld(true)
 }
-function reach(bones:Record<string,T.Bone>,side:string,goal:T.Vector3,yaw:number,exact=false,waiting=false){
+function reach(bones:Record<string,T.Bone>,side:string,goal:T.Vector3,yaw:number,exact=false,waiting=false,shot=false){
  const upper=bones[side+'Arm'],lower=bones[side+'ForeArm'],palm=bones[side+'Hand']
  const origin=upper.getWorldPosition(v()),wrist=palm.getWorldPosition(v())
  const joint=lower.getWorldPosition(v())
@@ -90,7 +91,7 @@ function reach(bones:Record<string,T.Bone>,side:string,goal:T.Vector3,yaw:number
  const palmLength=exact?wrist.distanceTo(bones[side+'HandMiddle1'].getWorldPosition(v())):.084
  const len=clamp(axis.length()-palmLength,Math.abs(a-b)+.005,a+b-.002)
  axis.normalize()
- const pole=v(sign(side)*(waiting?.83:.43),waiting?-.14:-.95,-.75).applyAxisAngle(v(0,1),yaw)
+ const pole=(shot?v(sign(side)*.12,-1,.58):v(sign(side)*(waiting?.83:.43),waiting?-.14:-.95,-.75)).applyAxisAngle(v(0,1),yaw)
  pole.addScaledVector(axis,-axis.dot(pole)).normalize()
  const along=(a*a-b*b+len*len)/(2*len)
  const elbow=origin.clone().addScaledVector(axis,along).addScaledVector(pole,Math.sqrt(Math.max(0,a*a-along*along)))
@@ -224,7 +225,13 @@ export function player(scene:T.Scene,template:Plantel,i:number,cfg:MatchConfig){
  return (a:Actor,time:number,has:boolean,trick:number,charge:number,ball:T.Vector3,owner:number)=>{
   const speed=Math.hypot(a.vx,a.vz),dt=clamp(time-last,0,.12);last=time
   const act=a.pose>0?a.action:'',dunk=act==='volcada'
-  const handle=handling(a)
+  const setting=has&&charge>0
+  const jumper=act==='tiro'||act==='triple'
+  const normalShot=jumper&&a.delivery<3
+  const rim=basket(a.team)
+  const shotTime=.67-a.pose
+  const extension=smooth((shotTime-.055)/.145)
+  const handle=setting?null:handling(a)
   const help=!has&&(owner<0?i===1:a.team===(owner>>1))
   const airborne=a.flight>0&&a.load<=0
   const defend=!has&&a.y<.03&&(!act||act==='robo')&&(!help||speed<1.2)
@@ -250,7 +257,9 @@ export function player(scene:T.Scene,template:Plantel,i:number,cfg:MatchConfig){
   mixer.update(dt)
   if(gait){actions[next].time=cycle;mixer.update(0)}
   let targetYaw=yaw
-  if((defend&&speed<4.8) || (help && speed<2)){
+  if(setting||normalShot){
+   targetYaw=Math.atan2(rim.x-a.x,-a.z)
+  }else if((defend&&speed<4.8) || (help && speed<2)){
    targetYaw=Math.atan2(ball.x-a.x,ball.z-a.z)
   }else if(airborne&&speed>1.5&&(act==='tapa'||act==='salto')){
    targetYaw=Math.atan2(a.vx,a.vz)
@@ -262,7 +271,7 @@ export function player(scene:T.Scene,template:Plantel,i:number,cfg:MatchConfig){
   const deltaYaw=Math.atan2(Math.sin(targetYaw-yaw),Math.cos(targetYaw-yaw))
   yaw+=deltaYaw*(1-Math.exp(-15*dt))
   const g=dunk?gesture(trick,releaseTime(trick)+.42-a.pose):null
-  root.rotation.set(0,yaw+(handle?.yaw??0)+(act==='cruce'?Math.sin(a.pose/.35*Math.PI)*a.hand*1.02:0),0)
+  root.rotation.set(0,yaw+(handle?.yaw??0)+(!setting&&act==='cruce'?Math.sin(a.pose/.35*Math.PI)*a.hand*1.02:0),0)
   root.position.set(a.x,a.y,a.z)
   const running=a.y<.04 && !charge && !act
   pace+=((running?clamp((speed-.45)/6,0,1):0)-pace)*(1-Math.exp(-12*dt))
@@ -281,7 +290,7 @@ export function player(scene:T.Scene,template:Plantel,i:number,cfg:MatchConfig){
   pitch+=(clamp((dx*Math.sin(yaw)+dz*Math.cos(yaw))*rate*.009,-.34,.25)-pitch)*damping
   bank+=(clamp((dz*Math.sin(yaw)-dx*Math.cos(yaw))*rate*.01,-.42,.42)-bank)*damping
   const load=a.load>0?1-a.load/a.loadTime:0
-  const crouch=Math.sin(load*Math.PI)
+  const crouch=normalShot?.57*(1-smooth(load)):Math.sin(load*Math.PI)
   const flight=airborne?a.elapsed/a.flight:0
   const fold=Math.sin(Math.PI*flight)**2
   const recover=a.landing>0?1-a.landing/a.landingTime:1
@@ -294,7 +303,7 @@ export function player(scene:T.Scene,template:Plantel,i:number,cfg:MatchConfig){
   const stance=has?.22:.14
   const posture=stance+(.25-stance)*pace+.48*boost*pace+.95*ready-.15*receive
   const prep=g&&trick>=10?Math.sin(Math.PI*clamp(g.t/.18,0,1)):0
-  const lean=(handle?(act==='amago'?-.17:.22)*handle.pulse:0)+.24*prep+posture+.34*crouch+.26*impact-.11*lift+(charge?.11:0)+(.022+.018*ready)*breath+pitch*.68+(g?g.lean*g.w:0)
+  const lean=setting?.16:normalShot?.16-.22*extension:(handle?(act==='amago'?-.17:.22)*handle.pulse:0)+.24*prep+posture+.34*crouch+.26*impact-.11*lift+(charge?.11:0)+(.022+.018*ready)*breath+pitch*.68+(g?g.lean*g.w:0)
   const style=a.delivery
   const shootingMotion=['tiro','triple','bandeja'].includes(act)
   const fade=shootingMotion&&style<=2&&style>0?-.34*smooth(a.pose/.36):0
@@ -322,6 +331,11 @@ export function player(scene:T.Scene,template:Plantel,i:number,cfg:MatchConfig){
     turn(side+'UpLeg',-.23-flex+scissor,0,s*g.spread*k)
     turn(side+'Leg',.46+flex*.98+.44*prep+Math.max(0,-scissor)*.47)
     turn(side+'Foot',-.23+.45*k-.44*prep)
+   }else if((setting||normalShot&&a.load>0)&&!airborne){
+    const bend=setting?.51:.51*(1-smooth(load))+.06*smooth(load)
+    turn(side+'UpLeg',-bend,0,s*.11)
+    turn(side+'Leg',2*bend)
+    turn(side+'Foot',-bend)
    }else if(a.load>0||airborne||a.landing>0){
     const leg=side+'UpLeg'
     const lead=s*a.lead
@@ -413,6 +427,13 @@ export function player(scene:T.Scene,template:Plantel,i:number,cfg:MatchConfig){
     const finish=smooth(a.pose/.46)
     swing=-.54-2.24*finish;wrist=.05+1.18*finish
    }
+   if(normalShot&&!shooting){
+    const follow=smooth(a.pose/.32)
+    swing=-.48-(side===primary?2.22:1.87)*follow
+    flex=-.38+follow*(side===primary?.32:.16)
+    wrist=side===primary?.1+1.06*follow:.12
+    out=side===primary?.1:.27
+   }
    const roll=-s*(Math.PI/2-out)
    const upper=q().setFromEuler(new T.Euler(swing,0,roll,'YXZ'))
    turn(side+'Arm',swing,0,roll)
@@ -451,7 +472,9 @@ export function player(scene:T.Scene,template:Plantel,i:number,cfg:MatchConfig){
   })
   // Keep the pelvis on its ballistic arc when the knees tuck.
   const floor=Math.min(...ankles.map(v=>v.floor))
-  const offset=Math.max(-floor,(a.y-floor)*(1-fold))
+  // Scale only the displayed vertical displacement. The simulation owns release and flight.
+  const hop=normalShot?.22+.65*clamp(rimDistance(a,rim)/9,0,1):1
+  const offset=Math.max(-floor,(a.y-floor)*(1-fold)-a.y*(1-hop))
   root.position.y+=offset
   feet.forEach((m,j)=>{
    const {center,floor}=ankles[j]
@@ -535,6 +558,42 @@ export function player(scene:T.Scene,template:Plantel,i:number,cfg:MatchConfig){
     chain.forEach((b,j)=>b.quaternion.slerp(rest[j],release))
     chain[0].updateMatrixWorld(true)
    }
+  }
+  if(normalShot&&!shooting){
+   constrainPose(bones,root,scale)
+   const forward=v(0,0,1).applyQuaternion(root.quaternion)
+   for(const side of sides){
+    const arm=bones[side+'Arm']
+    const goal=arm.getWorldPosition(v()).addScaledVector(forward,.44*scale)
+    goal.y+=(side===primary?.64:.46)*scale
+    const chain=[arm,bones[side+'ForeArm'],bones[side+'Hand']]
+    const rest=chain.map(b=>b.quaternion.clone())
+    reach(bones,side,goal,yaw,true,false,true)
+    chain.forEach((b,i)=>b.quaternion.slerp(rest[i],1-smooth(a.pose/.36)))
+    arm.updateMatrixWorld(true)
+   }
+   return
+  }
+  if(setting||normalShot&&shooting){
+   // Set above the chest, raise to the brow, then meet the simulated release point.
+   const lift=setting?smooth(charge/.28):1
+   const drive=setting?0:extension
+   const forward=v(0,0,1).applyQuaternion(root.quaternion)
+   const across=v(1,0,0).applyQuaternion(root.quaternion)
+   const setPoint=bones.LeftArm.getWorldPosition(v()).lerp(bones.RightArm.getWorldPosition(v()),.5)
+   setPoint.addScaledVector(forward,(.39-.075*lift)*scale)
+   setPoint.addScaledVector(across,sign(primary)*.065*scale)
+   setPoint.y+=(.055+.205*lift)*scale
+   ball.lerp(setPoint,1-drive)
+   const under=ball.clone().addScaledVector(forward,-.06)
+   under.y-=.113
+   const guide=primary==='Left'?'Right':'Left'
+   const sideContact=ball.clone().addScaledVector(across,sign(guide)*.127)
+   sideContact.y-=.021
+   constrainPose(bones,root,scale)
+   reach(bones,primary,under,yaw,true,false,true)
+   reach(bones,guide,sideContact,yaw,true,false,true)
+   return
   }
   if(carry&&!(g&&trick===28&&g.t<.23)&&!(trick===26&&g&&g.t>.08&&g.t<.56)){
    if(g||passing||handle?.raised||shooting||charge||has&&act==='salto'){

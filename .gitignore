@@ -5,3 +5,6 @@ checks/
 .env*
 *.log
 /v0/
+.vercel
+.env*
+client_secret_*.json

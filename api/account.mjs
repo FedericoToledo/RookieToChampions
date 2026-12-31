@@ -61,7 +61,7 @@ export default async function handler(req,res){
   const existing=sessionPath?(await read(sessionPath))?.value:null
   const current=existing?.until>Date.now()?existing.id:null
   if(action==='session'&&!current)return send(200,{google})
-  if(action==='save'&&(!current||account!==current))return fail(401,'Sesión vencida o cambiada. Exportá tu partida antes de volver a ingresar.')
+  if(action==='save'&&(!current||account!==current))return fail(401,'La sesión venció o cambió de cuenta. Volvé a iniciar sesión para seguir guardando.')
   let id=current,name,salt,digest
   const login=['register','login','google'].includes(action)
   if(login){
@@ -103,11 +103,11 @@ export default async function handler(req,res){
    if(typeof career?.id!=='string'||career.id.length>100||!Number.isSafeInteger(career.rev)||!career.profile||career.version!==5)return fail(400,'Partida inválida.')
    const last=user.slots.find(s=>s.career.id===career.id)
    if(last?.operation===operation)return send(200,{version:last.version})
-   if((last?.version||null)!==previous||last&&last.career.rev>career.rev)return fail(409,'La partida cambió en otro dispositivo. Exportá esta copia antes de recargar.')
+   if((last?.version||null)!==previous||last&&last.career.rev>career.rev)return fail(409,'La partida cambió en otro dispositivo. No se guardaron los últimos cambios de este dispositivo.')
    const version=random()
    user.slots=[{version,career,operation},...user.slots.filter(s=>s!==last)]
    const body=JSON.stringify(user)
-   if(Buffer.byteLength(body)>3500000)return fail(413,'No queda espacio en la cuenta. Exportá la partida.')
+   if(Buffer.byteLength(body)>3500000)return fail(413,'No se pudo guardar la partida porque tu cuenta se quedó sin espacio.')
    await put(path,body,{...privateBlob,ifMatch:entry.etag,allowOverwrite:true})
    return send(200,{version})
   }

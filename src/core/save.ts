@@ -113,10 +113,3 @@ export async function slots() {
         d.close();
     }
 }
-export function exportSave(c: Career) {
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(c)], { type: 'application/json' }));
-    a.download = 'Rookie-To-Champion-' + c.profile.last + '-' + c.year + '.json';
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-}

@@ -1,12 +1,12 @@
 import { createElement, type ReactNode, useEffect, useState } from 'react';
-import { UserRound, ClipboardList, BriefcaseBusiness, Gamepad2, CalendarDays, BookOpen, Trophy, ShoppingBag, Volume2, VolumeX, Settings, ChevronRight, ArrowLeft, X, Download, Upload, Save, Maximize, Minimize, Star, Shirt, Play, SkipForward, Pause, Activity, Users, ChartColumn, Flame, Target, Dumbbell, ArrowRightLeft, Handshake, Clock, Medal, ChevronLeft, History, NotebookPen, Dices, Shield, Zap, Coins, Check, Lock, FolderOpen } from 'lucide';
+import { UserRound, ClipboardList, BriefcaseBusiness, Gamepad2, CalendarDays, BookOpen, Trophy, ShoppingBag, Volume2, VolumeX, Settings, ChevronRight, ArrowLeft, X, Maximize, Minimize, Star, Shirt, Play, SkipForward, Pause, Activity, Users, ChartColumn, Flame, Target, Dumbbell, ArrowRightLeft, Handshake, Clock, Medal, ChevronLeft, History, NotebookPen, Dices, Shield, Zap, Coins, Check, Lock, FolderOpen } from 'lucide';
 import { type Card, rarity, colors, skills } from '../data/catalog';
 import { deckArt } from './cardArt';
 
 import {Streak,dialogArt} from './Streak'
 import { sound } from './audio';
 const icons = {
-    user: UserRound, coach: ClipboardList, manager: BriefcaseBusiness, pad: Gamepad2, day: CalendarDays, book: BookOpen, trophy: Trophy, shop: ShoppingBag, on: Volume2, off: VolumeX, settings: Settings, next: ChevronRight, back: ArrowLeft, x: X, download: Download, upload: Upload, save: Save, max: Maximize, min: Minimize, star: Star, shirt: Shirt, play: Play, skip: SkipForward, pause: Pause, pulse: Activity, users: Users, chart: ChartColumn, fire: Flame, target: Target, gym: Dumbbell, trade: ArrowRightLeft, agent: Handshake, clock: Clock, medal: Medal, prev: ChevronLeft, history: History, note: NotebookPen, dice: Dices, shield: Shield, zap: Zap, coin: Coins, check: Check, lock: Lock, folder: FolderOpen
+    user: UserRound, coach: ClipboardList, manager: BriefcaseBusiness, pad: Gamepad2, day: CalendarDays, book: BookOpen, trophy: Trophy, shop: ShoppingBag, on: Volume2, off: VolumeX, settings: Settings, next: ChevronRight, back: ArrowLeft, x: X, max: Maximize, min: Minimize, star: Star, shirt: Shirt, play: Play, skip: SkipForward, pause: Pause, pulse: Activity, users: Users, chart: ChartColumn, fire: Flame, target: Target, gym: Dumbbell, trade: ArrowRightLeft, agent: Handshake, clock: Clock, medal: Medal, prev: ChevronLeft, history: History, note: NotebookPen, dice: Dices, shield: Shield, zap: Zap, coin: Coins, check: Check, lock: Lock, folder: FolderOpen
 };
 export type IconName = keyof typeof icons;
 export function Icon({ name, size = 22 }: {

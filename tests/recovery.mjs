@@ -1,5 +1,5 @@
 import {chromium} from 'playwright'
-import {visit} from './site.mjs'
+import {visit,storeCareer} from './site.mjs'
 import assert from 'node:assert/strict'
 import {create,advance} from '../src/core/career.ts'
 import {defaultProfile} from '../src/core/model.ts'
@@ -12,8 +12,18 @@ try {
  const click=label=>p.getByRole('button',{name:label,exact:true}).first().click()
  const fixture=advance(create(defaultProfile,'antigua',44))
  const file={...fixture,version:3,flow:undefined}
+ await storeCareer(p,file)
+ await p.reload()
  await click('Partidas')
- await p.locator('input[type=file]').setInputFiles({name:'partida-v3.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(file))})
+ assert.equal(await p.locator('input[type=file]').count(),0)
+ const fileActions=p.getByRole('button',{name:/Importar|Exportar/i})
+ assert.equal(await fileActions.count(),0)
+ await click('Continuar')
+ await click('Info')
+ assert.equal(await fileActions.count(),0)
+ await click('Retirarme')
+ await p.getByRole('button',{name:'Preparar despedida'}).waitFor()
+ await click('Cerrar')
  const text=await p.locator('.flowTrack').innerText()
  await click('Ir a pretemporada')
  await p.locator('.deck').waitFor()
@@ -37,5 +47,5 @@ try {
  await p.reload()
  await p.locator('.deck').waitFor()
  assert.deepEqual(errors,[])
- console.log('Chrome · importación v3, recuperación desde el respaldo y escritura posterior correctas.')
+ console.log('Chrome · lectura local v3, menús sin archivos, recuperación desde el respaldo y escritura posterior correctas.')
 }finally{await browser.close()}

@@ -1,6 +1,6 @@
 import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
-import {visit} from './site.mjs'
+import {visit,storeCareer} from './site.mjs'
 import {create} from '../src/core/career.ts'
 import {defaultProfile} from '../src/core/model.ts'
 import {recordRank} from '../src/core/ranking.ts'
@@ -14,9 +14,7 @@ try{
   const c=create({...defaultProfile,first:'Prueba '+i,team:i},String(i),31)
   recordRank(c,'player',i*28,0)
   recordRank(c,'coach',20-i,0)
-  await click('Partidas')
-  await p.locator('input[type=file]').setInputFiles({name:'rank.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(c))})
-  await click('Menú')
+  await storeCareer(p,c)
  }
  await p.reload()
  await p.locator('.homeRanks strong').first().waitFor()

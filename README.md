@@ -4,7 +4,7 @@ Juego local, con interfaz rioplatense, simulación de carrera y cancha 3D. Versi
 
 ## Jugar sin servidor
 
-Abrí **Rookie To Champion.html** en Chrome. Contiene el juego, las ilustraciones y el motor 3D. El almacenamiento de archivos locales depende del navegador y de la ubicación del archivo. Exportá tu carrera antes de moverlo o cambiar de navegador. Para regenerar el HTML ejecutá `npm run build` y después `npm run portable`.
+Abrí **Rookie To Champion.html** en Chrome. Contiene el juego, las ilustraciones y el motor 3D. El almacenamiento de archivos locales depende del navegador y de la ubicación del archivo. Para continuar una carrera local, usá el mismo navegador y mantené el archivo en su ubicación original. Para regenerar el HTML ejecutá `npm run build` y después `npm run portable`.
 
 ## Jugar en Windows con servidor local
 
@@ -31,7 +31,7 @@ Entrá en **Clubes** desde la portada. Elegí una liga, un equipo y un jugador p
 - Movete con WASD o flechas. J lanza o quita, Espacio salta o tapa y K pasa, pide la pelota o marca al rival. Mantené Shift izquierdo para correr. Para el turbo, tocá dos veces y mantené la segunda pulsación. Soltá J en verde para tirar. Escape pausa.
 - En pantalla táctil usá el joystick y los botones de la derecha. En mando estándar usá palanca izquierda, A para tiro, B para pase, X para amague, Y para salto y gatillos superiores para robo y turbo.
 - En la carrera, abrí Info para acceder a las herramientas del jugador. En Entrenar podés recuperar una lesión. En Representante se hacen inversiones y se pide un traspaso.
-- El autoguardado usa IndexedDB. Desde Partidas podés exportar un JSON o importar en otra ranura. Recargar una partida en curso restaura la última decisión confirmada. Si recargás durante un partido antes de la bocina, volvés al paso que lo lanzó.
+- El juego guarda las carreras de invitados en el navegador y las de usuarios registrados en su cuenta. Desde Partidas podés continuar una carrera guardada. Recargar una partida en curso restaura la última decisión confirmada. Si recargás durante un partido antes de la bocina, volvés al paso que lo lanzó.
 
 ## Desarrollo
 

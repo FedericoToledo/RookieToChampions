@@ -12,7 +12,7 @@ import {Icon,Modal,Embers,type IconName} from './ui/common'
 import {Ball} from './ui/Ball'
 import {sound} from './ui/audio'
 import {advance,create,legacyName} from './core/career'
-import {save,slots,exportSave,readSave} from './core/save'
+import {save,slots} from './core/save'
 import {defaultProfile,type Career,type Profile,type MatchConfig,type MatchResult} from './core/model'
 import {modes,hints,teams} from './data/catalog'
 import Create,{looks} from './ui/Create'
@@ -61,7 +61,6 @@ function App(){
  const [demo]=useState(()=>create(defaultProfile,'libre',55310))
  const [page,view]=useState('home'),[dialog,show]=useState(''),[career,setCareer]=useState<Career>(),[list,load]=useState<Career[]>([])
  const [match,start]=useState<MatchConfig|undefined>(location.pathname==='/dev/graphics-showcase'||location.hash==='#cancha'?exhibitConfig:undefined),[error,warn]=useState(''),[motion,motionSet]=useState(localStorage.motion||'Completa'),[quality,setQuality]=useState(initialTier),[difficulty,level]=useState(+(localStorage.diff||1)),[audio,toggle]=useState(localStorage.sound!=='off'),[full,expand]=useState(!!document.fullscreenElement),[coins,cash]=useState(+(localStorage.coins||0)),[shoes,wear]=useState(+(localStorage.shoes||0))
- const input=useRef<HTMLInputElement>(null)
  const [account,identify]=useState<Account>(),[google,client]=useState(''),[checking,check]=useState(!portable),[pending,queueSize]=useState(0)
  const versions=useRef(new Map<string,string>()),queue=useRef(Promise.resolve())
  const restore=(rows:Career[])=>{
@@ -103,7 +102,7 @@ function App(){
      await new Promise(resolve=>setTimeout(resolve,500*2**attempt))
     }
    }
-  }).catch(e=>warn((e instanceof Error?e.message:'No se pudo guardar.')+' Exportá tu partida como respaldo.')).finally(()=>queueSize(n=>n-1))
+  }).catch(e=>warn(e instanceof Error?e.message:'No se pudo guardar el último avance en tu cuenta.')).finally(()=>queueSize(n=>n-1))
  }
  useEffect(()=>{
   if(!pending)return
@@ -129,7 +128,7 @@ function App(){
  setCareer(c);sessionStorage.activeCareer=c.id
  load(prev=>[c,...prev.filter(s=>s.id!==c.id)])
  if(account)sync(c,account)
- else save(c).catch(()=>warn('Falló el guardado. Exportá la partida antes de salir.'))
+ else save(c).catch(()=>warn('No se pudo guardar el último avance en este dispositivo. Revisá el espacio disponible.'))
  }
  const open=(c:Career)=>{setCareer(c);sessionStorage.activeCareer=c.id;view('hub');show('')}
  function make(p:Profile,mode:Career['mode']){const c=create(p,keyId(),Math.floor(Math.random()*4294967296),mode);update(c);open(c)}
@@ -181,8 +180,8 @@ function App(){
  {list.filter(c=>c.mode==='Historia'||c.mode==='Jugador').map(c=><div key={c.id} className="row"><span>{c.profile.first} {c.profile.last} · #{c.profile.number}<br/>{teams[c.profile.team].name} · {c.year}</span><button onClick={()=>open(c)}>Continuar</button></div>)}
  <div className="actions"><button disabled={pending>0} onClick={logout}>Cerrar sesión</button></div>
  </>}
- {library&&<><div className="actions"><button className="primary" onClick={()=>{view(dialog==='story'?'story':'player');show('')}}>Nueva carrera</button><button onClick={()=>input.current?.click()}><Icon name="upload"/>Importar</button></div><input hidden ref={input} type="file" accept=".json" onChange={async e=>{const file=e.target.files?.[0];if(file)try{const c=readSave(JSON.parse(await file.text()));c.id=keyId();update(c);open(c)}catch{warn('No pudimos abrir esa partida. Revisá el archivo.')}}}/>
- {list.length===0&&<p>Todavía no tenés partidas guardadas.</p>}{list.map(c=><div key={c.id} className="row"><span>{c.profile.first} {c.profile.last} · {c.mode}<br/>{teams[c.profile.team].name} · {c.year}</span><button onClick={()=>open(c)}>Continuar</button><button aria-label="Exportar" onClick={()=>exportSave(c)}><Icon name="download"/></button></div>)}</>}
+ {library&&<><div className="actions"><button className="primary" onClick={()=>{view(dialog==='story'?'story':'player');show('')}}>Nueva carrera</button></div>
+ {list.length===0&&<p>Todavía no tenés partidas guardadas.</p>}{list.map(c=><div key={c.id} className="row"><span>{c.profile.first} {c.profile.last} · {c.mode}<br/>{teams[c.profile.team].name} · {c.year}</span><button onClick={()=>open(c)}>Continuar</button></div>)}</>}
  {dialog==='Ajustes'&&<>{<button onClick={()=>{localStorage.sound=audio?'off':'on';toggle(!audio)}}><Icon name={audio?'on':'off'}/>{audio?'Silenciar':'Activar sonido'}</button>}<label>Animación<select value={motion} onChange={e=>motionSet(e.target.value)}><option>Completa</option><option>Reducida</option><option>Instantánea</option></select></label><label>Hardware · gráficos 3D<select value={quality} onChange={e=>setQuality(tier(e.target.value))}><option value="Alta">Gama alta · Detalle</option><option value="Media">Gama media · Equilibrio</option><option value="Baja">Gama baja · Rendimiento</option></select></label><p>{profiles[quality].description}</p><label>Dificultad{match?" (próximo partido)":""}<select value={difficulty} onChange={e=>level(+e.target.value)}>{['Barrio','Profesional','Leyenda'].map((x,i)=><option key={x} value={i}>{x}</option>)}</select></label><KeySettings/><p>Los cambios se guardan en este dispositivo.</p></>}
  {['Entrenador','Manager general'].includes(dialog)&&<><p>{dialog==='Entrenador'?'Armá la rotación, elegí la táctica y desarrollá juveniles.':'Administrá el presupuesto y los fichajes del club.'}</p>{dialog==='Entrenador'&&<label>Nombre del técnico<input value={coachName} maxLength={20} placeholder={defaultProfile.first+' '+defaultProfile.last} onChange={e=>setCoachName(e.target.value)}/></label>}<ClubPicker id={club} select={chooseClub}/><div className="formation"><Crest id={club}/><button className="primary" onClick={()=>make({...defaultProfile,team:club,...(dialog==='Entrenador'&&coachName.trim()?{first:coachName.trim(),last:''}:{})},dialog as Career['mode'])}>Empezar en {teams[club].name}</button></div>{list.filter(c=>c.mode===dialog).map(c=><button className="decision" key={c.id} onClick={()=>open(c)}>Continuar · {c.profile.first} {c.profile.last} · {teams[c.profile.team].name} · {c.year}</button>)}</>}
  {dialog==='Práctica rápida'&&(drill<0?<PracticeList select={setDrill}/>:<Quick c={demo} practice kind={drill} done={()=>setDrill(-1)}/>)}

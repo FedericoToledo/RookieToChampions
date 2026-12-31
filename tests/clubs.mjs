@@ -1,5 +1,5 @@
 import {chromium} from 'playwright'
-import {visit} from './site.mjs'
+import {visit,storeCareer} from './site.mjs'
 import assert from 'node:assert/strict'
 import {create,advance} from '../src/core/career.ts'
 import {defaultProfile} from '../src/core/model.ts'
@@ -52,9 +52,11 @@ try{
  await p.keyboard.press('Enter')
  await p.getByText('Modo historia',{exact:false}).first().waitFor()
  await click('Menú')
- await click('Partidas')
  const fixture=advance(create({...defaultProfile,team:teamAt(1,2)},'club-test',44))
- await p.locator('input[type=file]').setInputFiles({name:'club.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(fixture))})
+ await storeCareer(p,fixture)
+ await p.reload()
+ await click('Partidas')
+ await click('Continuar')
  await p.locator('.profile').waitFor()
  assert.match(await p.locator('.profile').innerText(),/Chicago Bulls/i)
  await p.reload()

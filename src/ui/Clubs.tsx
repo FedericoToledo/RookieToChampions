@@ -3,7 +3,6 @@ import {leagues,teams,leagueIds} from '../data/clubs'
 import {squad} from '../core/squads'
 import {codes} from '../data/catalog'
 import {Wardrobe,Crest} from './Uniform'
-import {badgeState,switchBadges,useBadges} from './badges'
 
 export function ClubPicker({id,select,options=leagueIds}:{id:number,select:(id:number)=>void,options?:number[][]}){
  const l=teams[id].l
@@ -24,7 +23,6 @@ export function ClubPicker({id,select,options=leagueIds}:{id:number,select:(id:n
 export function Clubs({start=0}:{start?:number}){
  const [id,select]=useState(start),[idx,pick]=useState(0)
  const t=teams[id],group=leagueIds[t.l],team=useMemo(()=>squad(id),[id]),p=team[idx]
- const online=useBadges()
  const change=(next:number)=>{pick(0);select(next)}
  const jump=(d:number)=>change(group[(group.indexOf(id)+d+group.length)%group.length])
  return <div className="clubBook">
@@ -35,8 +33,6 @@ export function Clubs({start=0}:{start?:number}){
  <h2>{t.name}</h2><small>{t.country} · MED {t.power}</small>
  {t.l===3&&<div>{t.ref} · {t.wins} G / {t.losses} P</div>}
  <Wardrobe p={{team:id,last:p.name.replace(/ (?:Jr\.?|Sr\.?|II|III|IV)$/,'').split(' ').at(-1)!,number:p.number}}/>
- <p className="source">{badgeState(id)}</p>
- <button className="connect" aria-pressed={online} onClick={switchBadges}>{online?'Usar escudos locales':'Activar escudos en línea'}</button>
  </section>
  <section className="boxScore"><small>{group.length} equipos · Temporada 2025/26</small>
  <h3>Plantel de referencia</h3>

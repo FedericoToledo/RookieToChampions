@@ -1,6 +1,8 @@
 import {chromium} from 'playwright'
 import {visit} from './site.mjs'
 import assert from 'node:assert/strict'
+import {create,advance} from '../src/core/career.ts'
+import {defaultProfile} from '../src/core/model.ts'
 import {teamAt} from '../src/data/clubs.ts'
 import {pathToFileURL} from 'node:url'
 const browser=await chromium.launch({channel:'chrome'})
@@ -25,10 +27,7 @@ try{
  await p.locator('.lineScroll button').filter({hasText:'Dončić'}).click()
  assert.match(await p.locator('tr.chosen').innerText(),/33.5/)
  await shot('clubs-lakers')
- await p.route('https://cdn.nba.com/**',r=>r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="blue"/></svg>'}))
- await click('Activar escudos en línea')
- await p.locator('.crest image').waitFor()
- await click('Usar escudos locales')
+ assert.equal(await p.getByText(/Distintivo recreado|Activar escudos en línea/).count(),0)
  await league.selectOption('3')
  await p.locator('.searchCollege input').fill('Duke')
  assert.match(await p.locator('.clubHero h2').innerText(),/Duke/i)
@@ -39,14 +38,23 @@ try{
  assert.ok(await p.locator('.modal').evaluate(el=>el.scrollWidth<=el.clientWidth+1))
  await click('Cerrar')
  await click('Jugador')
- await click('Siguiente')
- await click('Siguiente')
- await league.selectOption('1')
- await club.selectOption(String(teamAt(1,2)))
+ const jersey=p.getByRole('img',{name:/Camiseta gris/})
+ await jersey.waitFor()
+ await p.getByLabel('Apellido').fill('Luna')
+ await p.getByLabel('Dorsal').fill('42')
+ assert.match(await jersey.innerText(),/LUNA\s*42/)
  await shot('create-mobile')
  await p.setViewportSize({width:1366,height:900})
- await shot('create-bulls')
- await click('Empezar carrera')
+ await shot('create-grey')
+ await click('Siguiente')
+ await jersey.waitFor()
+ await click('Menú')
+ await p.keyboard.press('Enter')
+ await p.getByText('Modo historia',{exact:false}).first().waitFor()
+ await click('Menú')
+ await click('Partidas')
+ const fixture=advance(create({...defaultProfile,team:teamAt(1,2)},'club-test',44))
+ await p.locator('input[type=file]').setInputFiles({name:'club.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(fixture))})
  await p.locator('.profile').waitFor()
  assert.match(await p.locator('.profile').innerText(),/Chicago Bulls/i)
  await p.reload()

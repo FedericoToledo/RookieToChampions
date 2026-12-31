@@ -7,7 +7,7 @@ import Quick,{games2d} from './Quick'
 import {lazy,Suspense,useMemo,useState} from 'react';
 import { defaultProfile, type Profile } from '../core/model';
 import { codes, positions, roles, styles, teams } from '../data/catalog';
-import {Wardrobe,Crest} from './Uniform'
+import {Jersey,Wardrobe,Crest} from './Uniform'
 import {ClubPicker} from './Clubs'
 import { Icon } from './common';
 const Match=lazy(()=>import('../engine/Match'))
@@ -34,7 +34,7 @@ export default function Create({ story, done,quality,difficulty,settingsOpen,ope
     const options=useMemo(()=>trialClubs(total),[total])
     const n=results.length
     if(page===2){
-        if(playing&&n===4)return createPortal(<Suspense fallback={<p>Preparando la cancha…</p>}><Match settingsOpen={settingsOpen} openSettings={openSettings} quality={quality}
+        if(playing&&n===4)return createPortal(<Suspense fallback={<div className="loading">Preparando la cancha…</div>}><Match settingsOpen={settingsOpen} openSettings={openSettings} quality={quality}
           config={{...config(trial,0,difficulty),score:[0,0],id:'tryout',team:'Aspirantes',foe:'Barrio',archetype:1,seconds:75}}
           finish={r=>score(Math.min(30,2*r.score[0]+(r.score[0]>r.score[1]?10:0)))} quit={()=>play(false)}/></Suspense>,document.body)
         if(playing)return <Quick c={trial} kind={drills[n]} practice done={a=>{record([...results,a.won]);play(false)}}/>
@@ -60,5 +60,5 @@ export default function Create({ story, done,quality,difficulty,settingsOpen,ope
         ][p.style]}</p>
  <label>Duración<select value={p.length} onChange={e => set({ ...p, length: +e.target.value })}><option value={23}>Completa · hasta los 39 años</option><option value={10}>10 temporadas</option><option value={3}>3 temporadas</option><option value={1}>1 temporada</option></select></label></>}
  <div className="actions">{page > 0 && <button type="button" onClick={() => go(page - 1)}><Icon name="prev"/>Atrás</button>}<button className="primary" key={page} type="submit">{page === 3 ? 'Empezar carrera' : 'Siguiente'}<Icon name="next"/></button></div></form>
- <aside className={page===3?"showKit":""}>{page===3&&<Wardrobe p={p}/>}<h2>{p.first} {p.last}</h2><small>{positions[p.pos]} · {page===3?teams[p.team].name:'Sin club'}</small></aside></div></div>;
+ <aside className="showKit">{page===3?<Wardrobe p={p}/>:<Jersey p={p} grey/>}<h2>{p.first} {p.last}</h2><small>{positions[p.pos]} · {page===3?teams[p.team].name:'Sin club'}</small></aside></div></div>;
 }

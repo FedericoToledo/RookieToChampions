@@ -189,3 +189,8 @@ body[data-motion="Instantánea"] *,body[data-motion="Instantánea"] *::before{an
 }
 @media(max-width:390px){.top .saves svg{display:none}.top .saves{padding:0 5px}}
 @media(max-height:640px){.menu .motto{margin-bottom:12px}}
+
+.loading{margin:0;text-align:center;background:radial-gradient(ellipse at top,#49291d,#0d1627 70%);color:#fff;padding:5vw}
+.loading:after,.cover [role=status]:after{content:'';display:block;position:absolute;left:38%;width:24%;height:3px;background:#ff7628;animation:loadPulse 1s ease-in-out infinite alternate}
+.loading:after{top:62%}
+@keyframes loadPulse{from{scale:.15 1;opacity:.4}to{scale:1 1;opacity:1}}

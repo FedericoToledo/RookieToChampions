@@ -6,7 +6,7 @@ import {Crest} from './ui/Uniform'
 import {exhibitConfig} from './engine/showcase'
 import Quick,{games2d} from './ui/Quick'
 import {createRoot} from 'react-dom/client'
-import {lazy,Suspense,useState,useEffect,useRef} from 'react'
+import {Component,type ReactNode,lazy,Suspense,useState,useEffect,useRef} from 'react'
 import {Icon,Modal,Embers,type IconName} from './ui/common'
 import {Ball} from './ui/Ball'
 import {sound} from './ui/audio'
@@ -18,7 +18,7 @@ import Create,{looks} from './ui/Create'
 import Hub from './ui/Career'
 import './ui/style.css'
 const Match=lazy(()=>import('./engine/Match'))
-const entries:[IconName,string][]=[['user','Jugador'],['coach','Entrenador'],['manager','Manager general'],['pad','Partido arcade'],['day','Desafío diario'],['book','Modo historia'],['trophy','Salón de la fama'],['shop','Tienda de personalización']]
+const entries:[IconName,string][]=[['book','Modo historia'],['user','Jugador'],['coach','Entrenador'],['manager','Manager general'],['pad','Partido arcade'],['day','Desafío diario'],['trophy','Salón de la fama'],['shop','Tienda de personalización']]
 const day=()=>new Date().toLocaleDateString('sv-SE')
 const daily=()=>Number(day().replaceAll('-',''))%10+1
 const keyId=()=>crypto.randomUUID()
@@ -35,7 +35,7 @@ function Menu({choose,list}:{list:Career[],choose:(i:number)=>void}){
  <section className="menu"><h1 className="logo" aria-label="Rookie To Champion"><span>ROOKIE</span><span><i>TO</i>CHAMPION</span></h1>
  <p className="motto">Demuestra que eres el IDOLO!</p>
  <nav aria-label="Modos de juego">{entries.map(([icon,label],i)=><div className="entry" style={{animationDelay:120+i*55+'ms'}} key={i}>
- <button className={i===selected?'selected':''} onMouseEnter={()=>set(i)} onFocus={()=>set(i)} onClick={()=>choose(i)}><Icon name={icon} size={24}/><span>{label}</span>{i===4&&<time><Icon name="clock" size={14}/>{time}</time>}{i===selected&&<Icon name="next" size={25}/>}</button></div>)}</nav></section>
+ <button className={i===selected?'selected':''} onMouseEnter={()=>set(i)} onFocus={()=>set(i)} onClick={()=>choose(i)}><Icon name={icon} size={24}/><span>{label}</span>{icon==='day'&&<time><Icon name="clock" size={14}/>{time}</time>}{i===selected&&<Icon name="next" size={25}/>}</button></div>)}</nav></section>
  <Ranking list={list} now={now}/>
  <footer className="homefoot"><div><kbd>↑</kbd><kbd>↓</kbd> Navegar <kbd>Enter</kbd> Seleccionar</div><div className="version">V. 0.3.0 <i>///</i></div></footer>
  </main>
@@ -61,9 +61,12 @@ function App(){
  function make(p:Profile,mode:Career['mode']){const c=create(p,keyId(),Math.floor(Math.random()*4294967296),mode);update(c);open(c)}
  function choose(i:number){
  sound()
- if(i===0||i===5){const next=i===0?'player':'story';if(list.some(c=>c.mode===(i===0?'Jugador':'Historia')))show(next);else view(next)}
- else if(i===1||i===2)show(entries[i][1])
- else show(entries[i][1])
+ const [icon,label]=entries[i]
+ if(icon==='book'||icon==='user'){
+  const next=icon==='book'?'story':'player'
+  if(list.some(c=>c.mode===(icon==='book'?'Historia':'Jugador')))show(next)
+  else view(next)
+ }else show(label)
  }
  function arcade(i:number){
  const isDay=dialog==='Desafío diario'
@@ -100,4 +103,11 @@ function App(){
  {error&&<button className="error" onClick={()=>warn('')}>{error} ×</button>}
  </div>
 }
-createRoot(document.getElementById('root')!).render(<App/>)
+class Recovery extends Component<{children:ReactNode}>{
+ state={failed:false}
+ static getDerivedStateFromError(){return {failed:true}}
+ render(){
+  return this.state.failed?<div className="loading" role="alert"><section>No se pudo abrir esta pantalla.<br/><button onClick={()=>location.reload()}>Volver a cargar</button></section></div>:this.props.children
+ }
+}
+createRoot(document.getElementById('root')!).render(<Recovery><App/></Recovery>)

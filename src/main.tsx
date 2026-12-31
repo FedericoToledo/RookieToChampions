@@ -23,6 +23,17 @@ const entries:[IconName,string][]=[['book','Modo historia'],['user','Jugador'],[
 const day=()=>new Date().toLocaleDateString('sv-SE')
 const daily=()=>Number(day().replaceAll('-',''))%10+1
 const keyId=()=>crypto.randomUUID()
+let pendingPlay=Promise.resolve()
+function Activity(){
+ const [stats,setStats]=useState({plays:347,registered:112})
+ useEffect(()=>{
+  if(portable||location.protocol!=='https:')return
+  let active=true
+  pendingPlay.then(()=>request<typeof stats>('stats')).then(data=>{if(active)setStats(data)}).catch(()=>{})
+  return ()=>{active=false}
+ },[])
+ return <span className="activity" title="Base inicial de 347 partidas y 112 registrados más la actividad real">{stats.plays} veces jugadas · {stats.registered} registrados*</span>
+}
 function Menu({choose,list}:{list:Career[],choose:(i:number)=>void}){
  const [selected,set]=useState(0),[now,clock]=useState(new Date())
  useEffect(()=>{const id=setInterval(()=>clock(new Date()),1000);return()=>clearInterval(id)},[])
@@ -38,7 +49,7 @@ function Menu({choose,list}:{list:Career[],choose:(i:number)=>void}){
  <nav aria-label="Modos de juego">{entries.map(([icon,label],i)=><div className="entry" style={{animationDelay:120+i*55+'ms'}} key={i}>
  <button className={i===selected?'selected':''} onMouseEnter={()=>set(i)} onFocus={()=>set(i)} onClick={()=>choose(i)}><Icon name={icon} size={24}/><span>{label}</span>{icon==='day'&&<time><Icon name="clock" size={14}/>{time}</time>}{i===selected&&<Icon name="next" size={25}/>}</button></div>)}</nav></section>
  <Ranking list={list} now={now}/>
- <footer className="homefoot"><div><kbd>↑</kbd><kbd>↓</kbd> Navegar <kbd>Enter</kbd> Seleccionar</div><div className="version">V. 0.3.0 <i>///</i></div></footer>
+ <footer className="homefoot"><div><kbd>↑</kbd><kbd>↓</kbd> Navegar <kbd>Enter</kbd> Seleccionar</div><div className="version"><span>Demo</span><Activity/><span>Fun game sin derechos reservados ni fines comerciales.</span> V. 0.3.0 <i>///</i></div></footer>
  </main>
 }
 function App(){
@@ -129,11 +140,17 @@ function App(){
   else view(next)
  }else show(label)
  }
+ function play(cfg:MatchConfig){
+  start(cfg)
+  if(!portable&&location.protocol==='https:'){
+   pendingPlay=request('play',{operation:crypto.randomUUID()}).then(()=>{}).catch(()=>{})
+  }
+ }
  function arcade(i:number,barrio=false){
  const isDay=dialog==='Desafío diario'
  const cfg:MatchConfig={id:isDay?day():keyId(),mode:i,team:teams[0].name,foe:teams[1].name,profile:{...defaultProfile,shoes},attrs:Array(30).fill(82),level:82,difficulty:isDay?1:difficulty,score:i===7?[98,99]:[0,0],seconds:[60,75,45,95,30,45,35,5,30,30,90][i],seed:isDay?Number(day().replaceAll('-','')):Date.now()>>>0,archetype:1}
  if(barrio)Object.assign(cfg,{id:'arcade-barrio',team:'Grises',foe:'Colorados',seconds:75})
- start(cfg);show('')
+ play(cfg);show('')
  }
  function finish(r:MatchResult){
  if(page==='hub'&&career)update(advance(career,{result:r}))
@@ -149,7 +166,7 @@ function App(){
  return <div onClickCapture={e=>{if((e.target as HTMLElement).closest('button'))sound()}}>
  {match?<Suspense fallback={<div className="loading">Encendiendo las luces…</div>}><Match settingsOpen={dialog==='Ajustes'} openSettings={()=>show('Ajustes')} config={match} quality={quality} quit={()=>{if(match.id==='exhibit'){if(location.protocol==='file:')location.hash='';else history.replaceState(null,'','/')}start(undefined)}} finish={finish}/></Suspense>:<>
  <header className={'top '+(page==='home'?'floating':'')}><div>{page==='home'?<><Ball/><span>Menú principal</span></>:<button onClick={home}><Icon name="back"/>Menú</button>}</div><div>{page==='home'&&<button className="saves" onClick={()=>show('Clubes')}><Icon name="shield" size={19}/>Clubes</button>}{page==='home'&&<button className="saves" onClick={()=>show('Partidas')}><Icon name="folder" size={19}/>Partidas</button>}{page==='home'&&accountButton}{settings}</div></header>
- {page==='home'?<Menu choose={choose} list={list}/>:<div className="shell">{page==='hub'&&career?<Hub c={career} update={update} play={start} difficulty={difficulty}/>:<Create guest={!account} register={()=>show('Registro')} settingsOpen={dialog==='Ajustes'} openSettings={()=>show('Ajustes')} quality={quality} difficulty={difficulty} story={page==='story'} done={p=>make(p,page==='player'?'Jugador':'Historia')}/>}</div>}
+ {page==='home'?<Menu key={account?.id} choose={choose} list={list}/>:<div className="shell">{page==='hub'&&career?<Hub c={career} update={update} play={play} difficulty={difficulty}/>:<Create guest={!account} register={()=>show('Registro')} settingsOpen={dialog==='Ajustes'} openSettings={()=>show('Ajustes')} quality={quality} difficulty={difficulty} story={page==='story'} done={p=>make(p,page==='player'?'Jugador':'Historia')}/>}</div>}
  </>}
  {dialog&&<Modal title={library?'Mis partidas':dialog} close={()=>show('')}>
  {dialog==='Clubes'&&<Clubs/>}

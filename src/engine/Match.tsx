@@ -67,7 +67,7 @@ export default function Match({ config, quality, quit, finish }: Props) {
             if (w.elapsed - bounce < .25)
                 return;
             bounce = w.elapsed;
-        } if(s==="win")audio.score(w.excitement,w.dunk);else sound(s); };
+        } if(s==="win")audio.score(w.excitement,w.dunk,w.matchPlay&&w.side===1);else sound(s); };
         input.bind();
         function blur() { if (state.current === 'playing')
             change('paused'); input.clear(); }
@@ -112,7 +112,7 @@ export default function Match({ config, quality, quit, finish }: Props) {
             if (state.current === 'playing') {
                 const pause = document.body.dataset.motion === 'Completa' ? Math.min(w.hitStop,delta) : 0;
                 w.hitStop=Math.max(0,w.hitStop-delta);
-                audio.tick(delta,w.finale,w.owner>=2)
+                audio.tick(delta,w.finale,w.owner>=2,w.owner===0||w.owner===1)
                 remaining += delta-pause;
                 while (!w.done) {
                     const cost=STEP/w.playbackRate

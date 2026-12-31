@@ -177,3 +177,7 @@ body[data-motion="Instantánea"] *,body[data-motion="Instantánea"] *::before{an
 .keySettings .row{display:flex;justify-content:space-between;width:100%;align-items:center;padding:7px 10px;margin:4px 0;text-transform:none}
 .keySettings kbd{color:#fff;background:#10121b;border:1px solid #ffffff50;border-radius:5px;padding:5px 9px}
 .keySettings .active{outline:2px solid var(--orange)}
+
+.menu .logo{margin-bottom:0}
+.menu .motto{position:relative;margin:.8vh 0 2vh .24em;font:italic 800 clamp(14px,min(1.55vw,2.5vh),25px)/1.2 var(--display);letter-spacing:.055em;color:#fff4dc;text-shadow:0 2px 5px #000;transform:rotate(-3deg);transform-origin:left}
+@media(max-height:650px){.menu .motto{margin:.3vh 0 1vh}}

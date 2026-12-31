@@ -33,6 +33,7 @@ function Menu({choose,list}:{list:Career[],choose:(i:number)=>void}){
  return <main className="home">
  <div className="keyart"/><Embers/>
  <section className="menu"><h1 className="logo" aria-label="Rookie To Champion"><span>ROOKIE</span><span><i>TO</i>CHAMPION</span></h1>
+ <p className="motto">Demuestra que eres el IDOLO!</p>
  <nav aria-label="Modos de juego">{entries.map(([icon,label],i)=><div className="entry" style={{animationDelay:120+i*55+'ms'}} key={i}>
  <button className={i===selected?'selected':''} onMouseEnter={()=>set(i)} onFocus={()=>set(i)} onClick={()=>choose(i)}><Icon name={icon} size={24}/><span>{label}</span>{i===4&&<time><Icon name="clock" size={14}/>{time}</time>}{i===selected&&<Icon name="next" size={25}/>}</button></div>)}</nav></section>
  <Ranking list={list} now={now}/>

@@ -1,6 +1,7 @@
 import * as T from 'three'
 
-export const ballFile='pelota_uv_limpia_1200x600.png'
+import {ballFile} from './ballFile'
+export {ballFile}
 export function basketball(gl:T.WebGLRenderer){
  const url=(globalThis as typeof globalThis & {ldbModels?:Record<string,string>}).ldbModels?.[ballFile]??'/models/'+ballFile
  const map=new T.TextureLoader().load(url)

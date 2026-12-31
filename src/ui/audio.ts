@@ -11,7 +11,7 @@ export function courtAudio(){
  const defense=clip('defense',.24),clap=clip('palmas',.14)
  const whistle=clip('silbato',.14),blast=clip('bocina',.105)
  const all=[...beds,net,...fans,camera,horn,defense,clap,whistle,blast]
- let chantAt=0,replyAt=Infinity,started=false
+ let chantAt=Infinity,replyAt=Infinity,started=false,chants=0,afterBasket=false,wasDefending=false
  let active=false,age=0,swap=0,idx=0,hornAt=0,shutterAt=Infinity,last=0
  function play(a:HTMLAudioElement,volume:number,start=0){
   if(!active||localStorage.sound==='off')return
@@ -25,20 +25,30 @@ export function courtAudio(){
   active(on:boolean){
    active=on
    if(!on){for(const a of all)a.pause();return}
-   age=swap=0;hornAt=15+Math.random()*12;shutterAt=replyAt=Infinity;chantAt=3+Math.random()*4
+   swap=age;hornAt=age+7+Math.random()*7;shutterAt=Infinity
   },
-  tick(dt:number,finale:number,defending:boolean){
+  tick(dt:number,finale:number,defending:boolean,attacking:boolean){
    if(!active)return
    if(!started){started=true;play(whistle,.14)}
    age+=dt
-   if(!defending)replyAt=Infinity
-   if(defending&&age>=chantAt){
-    play(defense,.24+.08*finale)
-    replyAt=age+1.35
-    chantAt=age+14+Math.random()*12
-    hornAt=Math.max(hornAt,age+5)
+   if(attacking){
+    if(wasDefending)play(clap,.17)
+    afterBasket=false
+    replyAt=Infinity
    }
-   if(age>=replyAt){play(clap,.15);replyAt=Infinity}
+   if(defending||attacking)wasDefending=defending
+   // Prioritize the inbound after scoring, then make up missed chants on defense.
+   if((afterBasket||defending)&&(age>=chantAt||(!afterBasket&&chants===0&&age>9))){
+    play(defense,.29+.08*finale)
+    chants++
+    replyAt=age+1.34
+    chantAt=age+(chants<2?2:11+Math.random()*7)
+    hornAt=Math.max(hornAt,age+4)
+   }
+   if(age>=replyAt){
+    play(clap,.17)
+    replyAt=Infinity
+   }
    if(age>=swap){
     idx=1-idx
     play(beds[idx],0,Math.random()*4)
@@ -49,14 +59,18 @@ export function courtAudio(){
     a.volume=Math.max(0,Math.min(volume,a.volume+(i===idx?1:-1)*dt*.09))
     if(i!==idx&&!a.volume&&!a.paused)a.pause()
    }
-   if(age>=hornAt&&!defending){
+   if(age>=hornAt&&attacking){
     play(horn,.1+.07*finale)
-    chantAt=Math.max(chantAt,age+2)
-    hornAt=age+19+Math.random()*20
+    hornAt=age+13+Math.random()*11
    }
    if(age>=shutterAt){play(camera,.15);shutterAt=Infinity}
   },
-  score(power:number,dunk:boolean){
+  score(power:number,dunk:boolean,ours:boolean){
+   afterBasket=ours
+   replyAt=Infinity
+   if(ours)chantAt=age+.92
+   else chantAt=age+(chants<2?2:9)
+
    play(net,.37)
    const choice=power<.4?0:last===1?2:1
    if(choice)last=choice

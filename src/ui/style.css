@@ -196,3 +196,23 @@ body[data-motion="Instantánea"] *,body[data-motion="Instantánea"] *::before{an
 @keyframes loadPulse{from{scale:.15 1;opacity:.4}to{scale:1 1;opacity:1}}
 
 .arcadelist .barrioMode{grid-column:span 2;grid-row:2;background:#15343c;border-color:#36d9c1;color:#fff}
+
+.top .loginBtn{background:#ff751f;color:#121317;border-color:#ff9d4c}
+.signupInvite{padding:0;background:none;border:0;color:#ff812e;font:bold 17px Arial;text-transform:none}
+.signupInvite:hover{background:none;text-decoration:underline}
+.access form,.access{display:grid;gap:14px}
+.access input{display:block;width:100%;margin-top:6px;text-transform:none}
+.access [role=alert]{color:#ffac7f}
+.access small{letter-spacing:.5px;color:#b4bfce;text-transform:none}
+.cloudSave{position:fixed;bottom:12px;right:12px;z-index:22;background:#111927;padding:8px;color:#ffa469}
+@media(max-width:730px){
+ .top.floating .saves svg{display:none}
+ .top.floating .saves{padding:0 6px}
+ .top.floating>div{gap:4px}
+}
+@media(max-width:380px){
+ .top.floating{padding-inline:2vw}
+ .top.floating .ballLogo{display:none}
+ .top.floating>div:last-child{width:100%;justify-content:space-between}
+ .top.floating>div:first-child{display:none}
+}

@@ -20,7 +20,8 @@ export function Appearance({ p, change }: {
 }) {
     return <>{Object.entries(looks).map(([key, opts]) => <label key={key}>{{ face: 'Cara', skin: 'Piel', hair: 'Peinado', gear: 'Accesorio', shoes: 'Zapatillas' }[key]}<select value={p[key as keyof typeof looks]} onChange={e => change({ ...p, [key]: +e.target.value })}>{opts.map((o, i) => <option key={o} value={i} disabled={key === 'shoes' && i >= 3 && !localStorage.getItem('shoe' + i)}>{o}{key === 'shoes' && i >= 3 && !localStorage.getItem('shoe' + i) ? ' · Tienda' : ''}</option>)}</select></label>)}</>;
 }
-export default function Create({ story, done,quality,difficulty,settingsOpen,openSettings }: {
+export default function Create({ guest,register,story, done,quality,difficulty,settingsOpen,openSettings }: {
+    guest:boolean;register:()=>void;
     settingsOpen:boolean;openSettings:()=>void;
     quality:string;difficulty:number;
     story: boolean;
@@ -47,7 +48,7 @@ export default function Create({ story, done,quality,difficulty,settingsOpen,ope
         <button className="primary" onClick={()=>{set({...p,team:options[0][0]});go(3)}}>Ver {options.flat().length} clubes disponibles</button>}</section>
     }
     function field(k: keyof Profile, label: string, min?: number, max?: number) { return <label>{label}<input required={k !== 'nick'} maxLength={20} min={min} max={max} type={min === undefined ? 'text' : 'number'} value={p[k]} onChange={e => set({ ...p, [k]: min === undefined ? e.target.value : e.target.value === '' ? '' : +e.target.value })}/></label>; }
-    return <div className="creation"><section className="intro"><small>{story ? 'Modo historia' : 'Nueva carrera'} &nbsp; / &nbsp; 0{page + 1} de 04</small><h1>{['Creá tu jugador', 'Elegí tu puesto', 'Prueba de ingreso', 'Tu primer club'][page]}</h1></section>
+    return <div className="creation"><section className="intro"><small>{story ? 'Modo historia' : 'Nueva carrera'} &nbsp; / &nbsp; 0{page + 1} de 04</small><h1>{['Creá tu jugador', 'Elegí tu puesto', 'Prueba de ingreso', 'Tu primer club'][page]}</h1>{guest&&page===0&&<button className="signupInvite" onClick={register}>registrate y guarda el nuevo idolo!</button>}</section>
  <div className="split"><form className="panel" onSubmit={e => { e.preventDefault(); if (page === 3)
         done(p);
     else

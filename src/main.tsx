@@ -1,3 +1,4 @@
+import {Login,request,libraryOf,portable,type Account,type Session} from './ui/Login'
 import {Ranking} from './ui/Ranking'
 import {initialTier,profiles,tier} from './engine/graphics'
 import {KeySettings} from './ui/KeySettings'
@@ -48,14 +49,74 @@ function App(){
  const [page,view]=useState('home'),[dialog,show]=useState(''),[career,setCareer]=useState<Career>(),[list,load]=useState<Career[]>([])
  const [match,start]=useState<MatchConfig|undefined>(location.pathname==='/dev/graphics-showcase'||location.hash==='#cancha'?exhibitConfig:undefined),[error,warn]=useState(''),[motion,motionSet]=useState(localStorage.motion||'Completa'),[quality,setQuality]=useState(initialTier),[difficulty,level]=useState(+(localStorage.diff||1)),[audio,toggle]=useState(localStorage.sound!=='off'),[full,expand]=useState(!!document.fullscreenElement),[coins,cash]=useState(+(localStorage.coins||0)),[shoes,wear]=useState(+(localStorage.shoes||0))
  const input=useRef<HTMLInputElement>(null)
- const reload=()=>slots().then(rows=>{load(rows);const previous=rows.find(c=>c.id===sessionStorage.activeCareer);if(previous)open(previous)}).catch(()=>warn('No se pudo leer IndexedDB. Podés importar un archivo.'))
+ const [account,identify]=useState<Account>(),[google,client]=useState(''),[checking,check]=useState(!portable),[pending,queueSize]=useState(0)
+ const versions=useRef(new Map<string,string>()),queue=useRef(Promise.resolve())
+ const restore=(rows:Career[])=>{
+  load(rows)
+  const previous=rows.find(c=>c.id===sessionStorage.activeCareer)
+  if(previous)open(previous)
+ }
+ function connected(session:Session,initial=false){
+  const library=libraryOf(session)
+  versions.current=library.versions
+  identify(session.user);client(session.google)
+  if(initial)restore(library.rows)
+  else{
+   sessionStorage.removeItem('activeCareer')
+   load(library.rows)
+   show(page==='home'?'Mi cuenta':'')
+  }
+ }
+ async function logout(){
+  try{
+   await queue.current
+   await request('logout')
+   identify(undefined);load([]);versions.current.clear();home()
+   load(await slots())
+  }catch{warn('No se pudo completar el cierre de sesión. Volvé a intentar.')}
+ }
+ function sync(c:Career,owner:Account){
+  queueSize(n=>n+1)
+  queue.current=queue.current.then(async()=>{
+   const previous=versions.current.get(c.id)??null
+   const operation=keyId()
+   for(let attempt=0;attempt<4;attempt++){
+    try{
+     const saved=await request<{version:string}>('save',{account:owner.id,career:c,previous,operation})
+     versions.current.set(c.id,saved.version)
+     return
+    }catch(e){
+     if(attempt===3||(e instanceof Error&&e.name==='Rejected'))throw e
+     await new Promise(resolve=>setTimeout(resolve,500*2**attempt))
+    }
+   }
+  }).catch(e=>warn((e instanceof Error?e.message:'No se pudo guardar.')+' Exportá tu partida como respaldo.')).finally(()=>queueSize(n=>n-1))
+ }
+ useEffect(()=>{
+  if(!pending)return
+  const wait=(e:BeforeUnloadEvent)=>{e.preventDefault();e.returnValue=true}
+  window.addEventListener('beforeunload',wait)
+  return ()=>window.removeEventListener('beforeunload',wait)
+ },[pending])
+ async function reload(){
+  try{
+   if(!portable){
+    const s=await request('session').catch(()=>null)
+    if(s?.user){connected(s,true);return}
+    client(s?.google||'')
+   }
+   restore(await slots())
+  }catch{warn('No se pudieron cargar las partidas. Volvé a intentar.')}
+  finally{check(false)}
+ }
  useEffect(()=>{void reload();const handle=()=>expand(!!document.fullscreenElement);document.addEventListener('fullscreenchange',handle);return()=>document.removeEventListener('fullscreenchange',handle)},[])
  useEffect(()=>{document.body.dataset.motion=motion;localStorage.motion=motion;localStorage.quality=quality;localStorage.diff=difficulty},[motion,quality,difficulty])
  useEffect(()=>{if(!document.querySelector('.rapid'))window.scrollTo(0,0)},[page,career?.step])
  function update(c:Career){
  setCareer(c);sessionStorage.activeCareer=c.id
  load(prev=>[c,...prev.filter(s=>s.id!==c.id)])
- save(c).catch(()=>warn('Falló el guardado. Exportá la partida antes de salir.'))
+ if(account)sync(c,account)
+ else save(c).catch(()=>warn('Falló el guardado. Exportá la partida antes de salir.'))
  }
  const open=(c:Career)=>{setCareer(c);sessionStorage.activeCareer=c.id;view('hub');show('')}
  function make(p:Profile,mode:Career['mode']){const c=create(p,keyId(),Math.floor(Math.random()*4294967296),mode);update(c);open(c)}
@@ -83,14 +144,24 @@ function App(){
  }
  const home=()=>{view('home');show('');setCareer(undefined);sessionStorage.removeItem('activeCareer')}
  const library=['Partidas','player','story'].includes(dialog)
+ const accountButton=<button className="saves loginBtn" onClick={()=>show(account?'Mi cuenta':'Login')}><Icon name="user" size={17}/>{account?'Cuenta':'Login'}</button>
  const settings=<><button className="square" aria-label={audio?'Silenciar':'Activar sonido'} title="Sonido" onClick={()=>{localStorage.sound=audio?'off':'on';toggle(!audio);sound()}}><Icon name={audio?'on':'off'}/></button><button className="square" aria-label="Ajustes" onClick={()=>show('Ajustes')}><Icon name="settings"/></button><button aria-label={full?'Salir de pantalla completa':'Pantalla completa'} title={full?'Volver al navegador':'Pantalla completa'} className="square fullscreen" onClick={()=>{if(document.fullscreenElement)void document.exitFullscreen();else if(!document.documentElement.requestFullscreen)warn('Pantalla completa no disponible.');else document.documentElement.requestFullscreen().catch(()=>warn('Pantalla completa no disponible.'))}}><Icon name={full?'min':'max'}/></button></>
  return <div onClickCapture={e=>{if((e.target as HTMLElement).closest('button'))sound()}}>
  {match?<Suspense fallback={<div className="loading">Encendiendo las luces…</div>}><Match settingsOpen={dialog==='Ajustes'} openSettings={()=>show('Ajustes')} config={match} quality={quality} quit={()=>{if(match.id==='exhibit'){if(location.protocol==='file:')location.hash='';else history.replaceState(null,'','/')}start(undefined)}} finish={finish}/></Suspense>:<>
- <header className={'top '+(page==='home'?'floating':'')}><div>{page==='home'?<><Ball/><span>Menú principal</span></>:<button onClick={home}><Icon name="back"/>Menú</button>}</div><div>{page==='home'&&<button className="saves" onClick={()=>show('Clubes')}><Icon name="shield" size={19}/>Clubes</button>}{page==='home'&&<button className="saves" onClick={()=>show('Partidas')}><Icon name="folder" size={19}/>Partidas</button>}{settings}</div></header>
- {page==='home'?<Menu choose={choose} list={list}/>:<div className="shell">{page==='hub'&&career?<Hub c={career} update={update} play={start} difficulty={difficulty}/>:<Create settingsOpen={dialog==='Ajustes'} openSettings={()=>show('Ajustes')} quality={quality} difficulty={difficulty} story={page==='story'} done={p=>make(p,page==='player'?'Jugador':'Historia')}/>}</div>}
+ <header className={'top '+(page==='home'?'floating':'')}><div>{page==='home'?<><Ball/><span>Menú principal</span></>:<button onClick={home}><Icon name="back"/>Menú</button>}</div><div>{page==='home'&&<button className="saves" onClick={()=>show('Clubes')}><Icon name="shield" size={19}/>Clubes</button>}{page==='home'&&<button className="saves" onClick={()=>show('Partidas')}><Icon name="folder" size={19}/>Partidas</button>}{page==='home'&&accountButton}{settings}</div></header>
+ {page==='home'?<Menu choose={choose} list={list}/>:<div className="shell">{page==='hub'&&career?<Hub c={career} update={update} play={start} difficulty={difficulty}/>:<Create guest={!account} register={()=>show('Registro')} settingsOpen={dialog==='Ajustes'} openSettings={()=>show('Ajustes')} quality={quality} difficulty={difficulty} story={page==='story'} done={p=>make(p,page==='player'?'Jugador':'Historia')}/>}</div>}
  </>}
  {dialog&&<Modal title={library?'Mis partidas':dialog} close={()=>show('')}>
  {dialog==='Clubes'&&<Clubs/>}
+ {(dialog==='Login'||dialog==='Registro')&&<Login signup={dialog==='Registro'} google={google} done={connected}/>}
+ {dialog==='Mi cuenta'&&account&&<>
+ <small>Sesión de {account.name}</small>
+ <div className="actions"><button className="primary" onClick={()=>{view('story');show('')}}>Nuevo jugador</button><button onClick={()=>show('Partidas')}>Mis partidas</button></div>
+ <h3>Continuar historia</h3>
+ {!list.some(c=>c.mode==='Historia'||c.mode==='Jugador')&&<p>Todavía no hay jugadores en esta cuenta.</p>}
+ {list.filter(c=>c.mode==='Historia'||c.mode==='Jugador').map(c=><div key={c.id} className="row"><span>{c.profile.first} {c.profile.last} · #{c.profile.number}<br/>{teams[c.profile.team].name} · {c.year}</span><button onClick={()=>open(c)}>Continuar</button></div>)}
+ <div className="actions"><button disabled={pending>0} onClick={logout}>Cerrar sesión</button></div>
+ </>}
  {library&&<><div className="actions"><button className="primary" onClick={()=>{view(dialog==='story'?'story':'player');show('')}}>Nueva carrera</button><button onClick={()=>input.current?.click()}><Icon name="upload"/>Importar</button></div><input hidden ref={input} type="file" accept=".json" onChange={async e=>{const file=e.target.files?.[0];if(file)try{const c=readSave(JSON.parse(await file.text()));c.id=keyId();update(c);open(c)}catch{warn('No pudimos abrir esa partida. Revisá el archivo.')}}}/>
  {list.length===0&&<p>Todavía no tenés partidas guardadas.</p>}{list.map(c=><div key={c.id} className="row"><span>{c.profile.first} {c.profile.last} · {c.mode}<br/>{teams[c.profile.team].name} · {c.year}</span><button onClick={()=>open(c)}>Continuar</button><button aria-label="Exportar" onClick={()=>exportSave(c)}><Icon name="download"/></button></div>)}</>}
  {dialog==='Ajustes'&&<>{<button onClick={()=>{localStorage.sound=audio?'off':'on';toggle(!audio)}}><Icon name={audio?'on':'off'}/>{audio?'Silenciar':'Activar sonido'}</button>}<label>Animación<select value={motion} onChange={e=>motionSet(e.target.value)}><option>Completa</option><option>Reducida</option><option>Instantánea</option></select></label><label>Hardware · gráficos 3D<select value={quality} onChange={e=>setQuality(tier(e.target.value))}><option value="Alta">Gama alta · Detalle</option><option value="Media">Gama media · Equilibrio</option><option value="Baja">Gama baja · Rendimiento</option></select></label><p>{profiles[quality].description}</p><label>Dificultad{match?" (próximo partido)":""}<select value={difficulty} onChange={e=>level(+e.target.value)}>{['Barrio','Profesional','Leyenda'].map((x,i)=><option key={x} value={i}>{x}</option>)}</select></label><KeySettings/><p>Los cambios se guardan en este dispositivo.</p></>}
@@ -101,6 +172,8 @@ function App(){
  {dialog==='Salón de la fama'&&<><p>Clasificación local por legado</p>{list.length?[...list].sort((a,b)=>b.legacy-a.legacy).map((c,i)=><div className="row" key={i}><b>{i+1}. {c.profile.first} {c.profile.last}</b>{legacyName(c.legacy)} · {c.legacy}</div>):<p>Tu primera carrera va a inaugurar el salón.</p>}<h3>Récords de arcade</h3>{modes.map((x,i)=><div className="row" key={x}>{x}<b>{localStorage['record'+i]||0}</b></div>)}</>}
  {dialog==='Tienda de personalización'&&<><small>{coins} fichas</small><p>Ganás fichas en la cancha. El modelo equipado se usa en arcade y al crear tu próximo jugador.</p>{looks.shoes.map((x,i)=>{const price=i<3||localStorage['shoe'+i]?0:(i-2)*30;return <div className="row" key={x}><span style={{color:['white','#999','orange','#c591ff','gold','cyan'][i]}}>◢ &nbsp; {x}</span><button disabled={shoes===i||price>coins} onClick={()=>{localStorage['shoe'+i]=1;localStorage.shoes=i;localStorage.coins=coins-price;cash(coins-price);wear(i)}}>{shoes===i?'Equipadas':price?price+' fichas':'Equipar'}</button></div>})}</>}
  </Modal>}
+ {pending>0&&!match&&<small role="status" className="cloudSave">Guardando…</small>}
+ {checking&&<div className="loading" role="status">Cargando partidas…</div>}
  {error&&<button className="error" onClick={()=>warn('')}>{error} ×</button>}
  </div>
 }

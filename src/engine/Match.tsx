@@ -23,7 +23,8 @@ export default function Match({ config, quality, quit, finish }: Props) {
     const [status, set] = useState('intro'), [, redraw] = useState(0), [count, number] = useState(3), [error, fail] = useState('');
     const [audio]=useState(courtAudio)
     useEffect(()=>{
-        audio.active(['playing','count'].includes(status))
+        audio.active(['playing','count','end'].includes(status))
+        if(status==='end'&&w.matchPlay)audio.finish()
         return ()=>audio.active(false)
     },[status,audio])
     const state = useRef('intro'), frames = useRef<Frame[]>([]), resume = useRef('playing');
@@ -66,7 +67,7 @@ export default function Match({ config, quality, quit, finish }: Props) {
             if (w.elapsed - bounce < .25)
                 return;
             bounce = w.elapsed;
-        } if(s==="win")audio.score();else sound(s); };
+        } if(s==="win")audio.score(w.excitement,w.dunk);else sound(s); };
         input.bind();
         function blur() { if (state.current === 'playing')
             change('paused'); input.clear(); }
@@ -111,6 +112,7 @@ export default function Match({ config, quality, quit, finish }: Props) {
             if (state.current === 'playing') {
                 const pause = document.body.dataset.motion === 'Completa' ? Math.min(w.hitStop,delta) : 0;
                 w.hitStop=Math.max(0,w.hitStop-delta);
+                audio.tick(delta,w.finale,w.owner>=2)
                 remaining += delta-pause;
                 while (!w.done) {
                     const cost=STEP/w.playbackRate

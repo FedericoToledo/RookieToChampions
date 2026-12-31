@@ -210,6 +210,7 @@ export function player(scene:T.Scene,template:Plantel,i:number,cfg:MatchConfig){
  const locks=sides.map(()=>({point:v(),weight:0,active:false}))
  let pace=0,prevX=0,prevZ=0,pitch=0,bank=0,cycle=0,ready=0,boost=0
  const passive=joints.filter(name=>/Shoulder|ToeBase/.test(name)).map(name=>({bone:bones[name],rest:bones[name].quaternion.clone()}))
+ let setDepth=0
  let gaitWeight=0,sideWeight=0
  const hipsRest=bones.Hips.quaternion.clone()
  let current=-1,last=0,yaw=i<2?1.12:-1.18
@@ -228,6 +229,10 @@ export function player(scene:T.Scene,template:Plantel,i:number,cfg:MatchConfig){
   const setting=has&&charge>0
   const jumper=act==='tiro'||act==='triple'
   const normalShot=jumper&&a.delivery<3
+  const planted=setting&&speed<.65&&!a.pace
+  if(setting)setDepth=planted?smooth(charge/.48):0
+  else if(!normalShot)setDepth=0
+  const depth=setDepth*(setting?1:1-smooth((.67-a.pose)/.16))
   const rim=basket(a.team)
   const shotTime=.67-a.pose
   const extension=smooth((shotTime-.055)/.145)
@@ -298,12 +303,12 @@ export function player(scene:T.Scene,template:Plantel,i:number,cfg:MatchConfig){
   const lift=airborne?smooth(flight/.24)*(1-smooth((flight-.57)/.43)):0
   const twist=.22*pace*Math.cos(phase+.28)
   bones.Hips.quaternion.copy(bind('Hips',0,twist))
-  if(!pace)bones.Hips.quaternion.copy(hipsRest)
+  if(!pace||planted)bones.Hips.quaternion.copy(hipsRest)
   const strideSwing=Math.cos(phase)*pace
   const stance=has?.22:.14
   const posture=stance+(.25-stance)*pace+.48*boost*pace+.95*ready-.15*receive
   const prep=g&&trick>=10?Math.sin(Math.PI*clamp(g.t/.18,0,1)):0
-  const lean=setting?.16:normalShot?.16-.22*extension:(handle?(act==='amago'?-.17:.22)*handle.pulse:0)+.24*prep+posture+.34*crouch+.26*impact-.11*lift+(charge?.11:0)+(.022+.018*ready)*breath+pitch*.68+(g?g.lean*g.w:0)
+  const lean=setting?.16+.19*depth:normalShot?.16+.19*depth-.22*extension:(handle?(act==='amago'?-.17:.22)*handle.pulse:0)+.24*prep+posture+.34*crouch+.26*impact-.11*lift+(charge?.11:0)+(.022+.018*ready)*breath+pitch*.68+(g?g.lean*g.w:0)
   const style=a.delivery
   const shootingMotion=['tiro','triple','bandeja'].includes(act)
   const fade=shootingMotion&&style<=2&&style>0?-.34*smooth(a.pose/.36):0
@@ -332,7 +337,7 @@ export function player(scene:T.Scene,template:Plantel,i:number,cfg:MatchConfig){
     turn(side+'Leg',.46+flex*.98+.44*prep+Math.max(0,-scissor)*.47)
     turn(side+'Foot',-.23+.45*k-.44*prep)
    }else if((setting||normalShot&&a.load>0)&&!airborne){
-    const bend=setting?.51:.51*(1-smooth(load))+.06*smooth(load)
+    const bend=.35*depth+(setting?.51:.51*(1-smooth(load))+.06*smooth(load))
     turn(side+'UpLeg',-bend,0,s*.11)
     turn(side+'Leg',2*bend)
     turn(side+'Foot',-bend)
@@ -347,7 +352,7 @@ export function player(scene:T.Scene,template:Plantel,i:number,cfg:MatchConfig){
     for(const [key,x,z] of [[leg,hip,s*(.11+.09*crouch)],[side+'Leg',knee,0],[side+'Foot',-hip-knee+.53*fold,0]] as const)
      bones[key].quaternion.slerp(bind(key,x,0,z),amount)
    }
-   if(ready>.001&&!g&&!airborne&&!a.load&&!a.landing){
+   if(!planted&&ready>.001&&!g&&!airborne&&!a.load&&!a.landing){
     const bend=.87-.16*receive+.022*breath+s*.025*shift
     bones[side+'UpLeg'].quaternion.slerp(bind(side+'UpLeg',-bend-.31,s*.21,s*.22),ready)
     bones[side+'Leg'].quaternion.slerp(bind(side+'Leg',2*bend),ready)
@@ -484,7 +489,7 @@ export function player(scene:T.Scene,template:Plantel,i:number,cfg:MatchConfig){
   sides.forEach((side,j)=>{
    const lock=locks[j],foot=bones[side+'Foot'],toe=bones[side+'ToeBase']
    const point=toe.getWorldPosition(v())
-   const grounded=rigOptions.feet&&rigOptions.ik&&a.y===0&&a.vy===0&&dt<.1
+   const grounded=!planted&&!(normalShot&&setDepth>0)&&rigOptions.feet&&rigOptions.ik&&a.y===0&&a.vy===0&&dt<.1
    const support=grounded&&ankles[j].floor+offset<.046&&(!gait||ankles[j].floor<=floor+.015)
    if(!grounded){lock.active=false;lock.weight=0;return}
    if(support&&!lock.active){lock.point.copy(point);lock.point.y=.008*scale}

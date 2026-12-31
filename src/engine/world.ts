@@ -303,6 +303,8 @@ export class World {
         this.next = this.mode === 8 ? 2 : [1, 2, 4, 5, 6, 9].includes(this.mode) ? 0 : i;
         this.owner = this.shot = this.passing = -1;
     }
+    get finale(){return this.matchPlay?clamp(1-this.time/20,0,1):0}
+    get excitement(){return Math.min(1,(this.dunk?.65+.26*this.dunkPower():this.value===3?.58:.16)+this.finale*.41)}
     private stride=new Map<number,number>()
     private cameras(x:number,power:number){
         // Cosmetic variation must leave the simulation RNG untouched.
@@ -505,10 +507,26 @@ export class World {
                 :this.value===3||this.hot?['enceste_aro_fuego','destello_radial_azul','explosion_estrella_morada']
                 :['enceste_aro','destello_diamante','destello_radial_azul']
             const effect=this.fx.variant('rim',choices,this.dunk?this.trick:0)
-            this.fx.emit(effect,rim.x,HEIGHT,0,this.dunk?1:.86)
-            this.cameras(rim.x,this.dunk?this.dunkPower():0)
+            const energy=this.excitement
+            this.fx.emit(effect,rim.x,HEIGHT,0,1+energy*.36)
+            this.cameras(rim.x,energy)
             this.fx.emit(this.dunk?this.fx.variant('burst',['fuego_intenso','onda_azul','chispas_doradas','arco_morado'],this.trick):'chispas_doradas',rim.x,HEIGHT-.26,0,this.dunk?1.24:.68)
-            this.fx.emit('humo_denso',rim.x,HEIGHT-.44,0,this.dunk?.92:.52)
+            this.fx.emit('humo_denso',rim.x,HEIGHT-.44,0,.65+.55*energy)
+            this.fx.later(.09,'explosion_humo_fuego',rim.x,HEIGHT-.24,0,.43+.73*energy)
+            this.fx.later(.25,'fuego_intenso',rim.x,HEIGHT-.52,0,.36+.78*energy)
+            if(energy>.5){
+                this.fx.later(.32,'explosion_radial',rim.x,HEIGHT-.18,0,.64+.53*energy)
+                this.fx.later(.49,'humo_denso',rim.x,HEIGHT-.28,0,.95+.34*energy)
+            }
+            const waves=this.dunk?4:energy>.5?2:0
+            for(let wave=1;wave<=waves;wave++){
+                for(let j=0;j<3+Math.floor(energy*5);j++){
+                    const phase=this.elapsed*13+wave*9+j*2.3
+                    const y=2.4+4*Math.abs(Math.cos(phase))
+                    this.fx.later(.35*wave+j*.024,energy>.7&&j%3===0?'superflash':'camara',
+                        16*Math.sin(phase),y,-9.55-.68*y,.48+energy*.64+.15*Math.cos(phase))
+                }
+            }
             this.cheer=cheerSeconds;
             if(this.dunk)this.hitStop=.001;
             this.side = team ? -1 : 1;
@@ -912,9 +930,9 @@ export class World {
             else if (m !== 9) {
                 if(input.down.has('j')||input.released){
                     if(!this.charge)this.runningShot=this.runUntil>this.elapsed
-                    if(input.down.has('j'))this.charge+=dt*aimRate(p)
+                    if(input.down.has('j'))this.charge=Math.min(1.1,this.charge+dt*aimRate(p))
                 }
-                if (input.released || this.charge >= 1.1)
+                if (input.released || (this.charge >= 1.1 && (this.runningShot||p.pace>0)))
                     this.shoot(p, this.timingError,false,false,style,p.pace>0||this.runningShot);
             }
         }

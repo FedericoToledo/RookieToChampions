@@ -16,10 +16,22 @@ export class Effects{
   this.history.set(group,{last:id,count})
   return id
  }
+ private pending:Cue[]=[]
+ later(delay:number,id:string,x:number,y:number,z:number,size:number){
+  this.pending.push({time:this.time+delay,id,x,y,z,size,angle:0})
+ }
  time=0
- reset(){this.cues.length=0;this.next.clear()}
+ reset(){this.pending.length=0;this.cues.length=0;this.next.clear()}
  tick(time:number){
   this.time=time
+  for(let i=this.pending.length-1;i>=0;i--){
+   const c=this.pending[i]
+   if(c.time<=time){
+    this.pending.splice(i,1)
+    if(this.cues.length>=limit)this.cues.shift()
+    this.cues.push(c)
+   }
+  }
   for(let i=this.cues.length-1;i>=0;i--){
    const age=cueAge(this.cues[i],time)
    if(age<0||age>.61)this.cues.splice(i,1)

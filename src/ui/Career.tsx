@@ -65,7 +65,7 @@ export default function Hub({ c:current, update, play, difficulty }: {
     function content() {
         if(c.prep)return <>
           <p>{c.prep==='video'?'Estudiá la defensa antes del entretiempo. Si ganás, sumás 2 de inteligencia.':'Afiná los reflejos antes del clásico. Si ganás, sumás 2 de agilidad.'}</p>
-          <p>{c.injury?'Estás en recuperación. Podés simular esta etapa.':'El ganador se lleva un punto para el clásico. Simular deja el marcador igual.'}</p>
+          <p>{c.injury?'Estás en recuperación. Podés simular esta etapa.':'El ganador suma dos puntos para el clásico. Simular deja el marcador igual.'}</p>
           <div className="actions">{challenge()}{go('Simular preparación')}</div>
         </>
         if (decisive(c)) {

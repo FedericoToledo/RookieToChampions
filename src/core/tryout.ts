@@ -1,8 +1,14 @@
 import {leagueIds,teams} from '../data/clubs.ts'
 
 export const drills=[0,2,6,9]
+export const matchMax=30
+export const drillValue=(100-matchMax)/drills.length
+export function trialMatchPoints(final:number[],opening:number[]){
+ const scored=Math.max(0,final[0]-opening[0])
+ return Math.min(matchMax,2*scored+(final[0]>final[1]?10:0))
+}
 export function trialScore(wins:number,points:number){
- return wins*20+Math.min(20,Math.round(points*20/30))
+ return wins*drillValue+Math.min(matchMax,points)
 }
 // Rank clubs within each league. Ties share the same entry threshold.
 export function entryCost(id:number){

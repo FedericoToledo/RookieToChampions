@@ -25,8 +25,8 @@ Entrá en **Clubes** desde la portada. Elegí una liga, un equipo y un jugador p
 
 ## Controles
 
-- Elegí Jugador y completá las cuatro pantallas. En la prueba de ingreso, los cuatro minijuegos valen 20 puntos cada uno. El partido de barrio aporta hasta 20 puntos más.
-- En Lectura del rival y Circuito de cancha podés ganar inteligencia y agilidad. Cada minijuego previo al clásico suma un tanto al ganador para el marcador inicial. Simular no suma. La dificultad del rival 3D depende de la liga y del ajuste elegido. En el barrio se juega en fácil.
+- Elegí Jugador y completá las cuatro pantallas. En la prueba de ingreso, los cuatro minijuegos valen 17,5 puntos cada uno. El partido de barrio aporta hasta 30 puntos más. La nota de ingreso determina las ofertas de clubes. Para ganar el campeonato hay que ganar cuatro partidos de la serie final.
+- En Lectura del rival y Circuito de cancha podés ganar inteligencia y agilidad. Cada minijuego previo al clásico suma dos tantos al ganador para el marcador inicial. Simular no suma. La dificultad del rival 3D depende de la liga y del ajuste elegido. En el barrio se juega en fácil.
 - En Partido arcade, abrí Práctica rápida · 2D y elegí entre 30 minijuegos. El filtro Nuevos muestra los diez últimos.
 - Movete con WASD o flechas. J lanza o quita, Espacio salta o tapa y K pasa, pide la pelota o marca al rival. Mantené Shift izquierdo para correr. Para el turbo, tocá dos veces y mantené la segunda pulsación. Soltá J en verde para tirar. Escape pausa.
 - En pantalla táctil usá el joystick y los botones de la derecha. En mando estándar usá palanca izquierda, A para tiro, B para pase, X para amague, Y para salto y gatillos superiores para robo y turbo.

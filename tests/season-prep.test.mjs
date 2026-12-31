@@ -5,7 +5,7 @@ import {defaultProfile,zero} from '../src/core/model.ts'
 import {GameFlowDirector as Flow,skillFor} from '../src/core/GameFlowDirector.ts'
 import {readSave} from '../src/core/save.ts'
 import {config,openingScore,leagueDifficulty} from '../src/core/simulation.ts'
-import {trialScore} from '../src/core/tryout.ts'
+import {trialScore,trialMatchPoints} from '../src/core/tryout.ts'
 import {World} from '../src/engine/world.ts'
 import {games2d,help} from '../src/minigames/rapid/rules.ts'
 
@@ -33,14 +33,21 @@ test('dos preparaciones por temporada con resultado persistente, sin duplicar pu
   assert.equal(played,results.length)
   const world=new World(config(readSave(c)))
   const wins=results.filter(Boolean).length
-  assert.deepEqual(world.score,[61+wins,61+results.length-wins])
+  assert.deepEqual(world.score,[61+2*wins,61+2*(results.length-wins)])
   assert.deepEqual(config({...c,season:2}).score,[62,62])
  }
 })
 test('calle, ingreso, ligas y catálogo de prácticas',()=>{
- assert.deepEqual(openingScore([true,false,false,false]),[1,3])
- assert.equal(trialScore(0,30),20)
- assert.equal(trialScore(4,0),80)
+ assert.deepEqual(openingScore([true,false,false,false]),[2,6])
+ assert.deepEqual(openingScore([true,true,false,false]),[4,4])
+ const lead=openingScore([true,true,true,false])
+ assert.deepEqual(lead,[6,2])
+ assert.equal(trialMatchPoints([8,4],lead),14)
+ assert.equal(trialMatchPoints([8,10],lead),4)
+ assert.equal(trialMatchPoints([18,4],lead),30)
+ assert.equal(trialScore(3,14),66.5)
+ assert.equal(trialScore(0,30),30)
+ assert.equal(trialScore(4,0),70)
  assert.equal(trialScore(4,30),100)
  for(const setting of [0,1,2]){
   const levels=[3,0,4,1].map(l=>leagueDifficulty(l,setting))

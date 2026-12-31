@@ -32,7 +32,7 @@ export const matchId = (c: Career) => [c.id, c.season, c.step, c.games.length, c
 // The 3D training session resets the cycle, but not the season's scoreboard.
 export function openingScore(results:boolean[],base=0):[number,number]{
     const wins=results.filter(Boolean).length
-    return [base+wins,base+results.length-wins]
+    return [base+2*wins,base+2*(results.length-wins)]
 }
 export function seasonResults(c:Career){
     return c.flow.history.filter(x=>x.season===c.season&&x.format==='2D'&&x.step<8).map(x=>x.won)

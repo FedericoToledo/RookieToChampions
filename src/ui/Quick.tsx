@@ -1,6 +1,7 @@
 import {useState,useRef,useEffect,useMemo} from 'react'
 import {GameFlowDirector as Flow,skillFor,type Attempt} from '../core/GameFlowDirector'
 import type {Career} from '../core/model'
+import {drillValue} from '../core/tryout'
 import {skills,stages} from '../data/catalog'
 import {games2d,help} from '../minigames/rapid/rules'
 import {Shot,Tactics,FindPass,Dice,Four,Pachinko,type Challenge} from '../minigames/rapid/board'
@@ -45,7 +46,7 @@ export default function Quick({c,kind,done,practice=false,resolve}:{c:Career;kin
  <p>{context} <strong>{help[kind]}</strong></p>
  <div className={'qplay '+(out?out.won?'success':'miss':'')} ref={el=>{if(el)el.inert=!!out}}><Game s={d.seed} t={t} k={k} level={level} finish={finish}/></div>
  <footer><small>{skills[skillFor[kind]]} · {skill}</small><span>Nivel {level+1}</span></footer>
- {out&&<div className={'qresult '+(out.won?'success':'miss')}><h2 className="fxTitle"><Streak art={!out.won?'balon_roto':kind===19?'anillo_campeon':kind===18?'trofeo_estrella_mvp':'medalla'}/>{out.won?(kind===18?'★ ¡Premio del público!':kind===19?'¡Campeones!':out.msg.includes('Perfecto')?'¡Tiro perfecto!':'¡Bien ahí!'):'Esta vez no'}</h2><b>{out.msg}</b><p>{c.id==='tryout'?(out.won?'+20 puntos de ingreso':'0 puntos de ingreso'):practice?'Práctica sin impacto en la carrera.':(out.won?'+20 XP · Forma +3':'+4 XP · Forma −1')+(c.prep&&out.won?(c.prep==='video'?' · Inteligencia +2':' · Agilidad +2'):'')+(match?(out.won?' · Victoria':' · Derrota'):c.step===6?' · '+skills[skillFor[kind]]+' +'+(out.won?5:1):'')+(out.won&&kind===15?' · Química +5 · Liderazgo y confianza +1':'')+(out.won&&kind===18&&c.step===14?' · Legado +12':'')}</p>
+ {out&&<div className={'qresult '+(out.won?'success':'miss')}><h2 className="fxTitle"><Streak art={!out.won?'balon_roto':kind===19?'anillo_campeon':kind===18?'trofeo_estrella_mvp':'medalla'}/>{out.won?(kind===18?'★ ¡Premio del público!':kind===19?'¡Campeones!':out.msg.includes('Perfecto')?'¡Tiro perfecto!':'¡Bien ahí!'):'Esta vez no'}</h2><b>{out.msg}</b><p>{c.id==='tryout'?(out.won?'+'+drillValue.toLocaleString('es-AR')+' puntos de ingreso':'0 puntos de ingreso'):practice?'Práctica sin impacto en la carrera.':(out.won?'+20 XP · Forma +3':'+4 XP · Forma −1')+(c.prep&&out.won?(c.prep==='video'?' · Inteligencia +2':' · Agilidad +2'):'')+(match?(out.won?' · Victoria':' · Derrota'):c.step===6?' · '+skills[skillFor[kind]]+' +'+(out.won?5:1):'')+(out.won&&kind===15?' · Química +5 · Liderazgo y confianza +1':'')+(out.won&&kind===18&&c.step===14?' · Legado +12':'')}</p>
  <button className="primary" onClick={()=>done({id:d.token,kind,won:out.won})}>Continuar</button></div>}
  </section>
 }

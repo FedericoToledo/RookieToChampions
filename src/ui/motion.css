@@ -140,7 +140,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  animation: fxShine 3.6s .08s infinite both;
+  --shine-delay: .08s;
 }
 .webUI .entry button.selected>svg { margin-left: auto }
 .webUI .entry:last-child button.selected>svg { display: none }
@@ -236,28 +236,36 @@
 .webUI :is(.primary,.loginBtn,.arcadelist button:first-child)::after {
   z-index: -1;
   transform: translateX(-85%);
-  background: linear-gradient(113deg,
-    transparent 29%, #ffb53524 39%, #ffe69957 46%, #fff4c733 47%,
-    transparent 48% 50%, #fff7d995 50.5%, #ffe89766 52%, #ffc24c33 57%, transparent 66%);
+  --flash: linear-gradient(113deg,transparent 32%,#ffcd6438 46%,#fff7d9ab 50%,#ffe89752 52%,transparent 60%);
+  --echo: linear-gradient(113deg,transparent 26%,#ffd27133 33%,#fff4c787 36%,transparent 40%);
+  background-image: var(--flash);
 }
-.webUI :is(.primary,.loginBtn,.arcadelist button:first-child):enabled::after { animation: fxShine 4.5s .65s infinite both }
+.webUI .entry button.selected::before,
+.webUI :is(.primary,.loginBtn,.arcadelist button:first-child):enabled::after {
+  animation: fxShine 1.65s linear var(--shine-delay,.36s) infinite both,
+             fxPair 3.3s steps(1,end) var(--shine-delay,.36s) infinite both;
+}
 .webUI :is(.top,.modal,.panel,.tools,.rankPanel) button:enabled:is(:hover,:focus-visible):not(.qplay *, .card, .primary, .loginBtn, .active, .arcadelist button:first-child, [aria-pressed=true]) {
   border-color: #ffa456;
   box-shadow: inset 0 0 10px #ffb05524,0 0 15px #ff690032;
 }
-.webUI :is(.decision,.arcadelist button,.tools button,.signupInvite,.practiceList button,.offer):enabled:is(:hover,:focus-visible)::after,
+.webUI :is(.decision,.arcadelist button:not(:first-child),.tools button,.signupInvite,.practiceList button,.offer):enabled:is(:hover,:focus-visible)::after,
 .webUI .card:is(:hover,:focus-visible,.chosen) .face::after { animation: fxSwipe .4s both }
 .webUI :is(.primary,.loginBtn,.arcadelist button:first-child):enabled:is(:hover,:focus-visible)::after {
-  animation: fxSwipe .52s cubic-bezier(.25,.55,.45,1) both;
+  --shine-delay: 0s;
 }
 .webUI :is(.tools,.top) button:enabled:is(:hover,:focus-visible) svg { animation: fxSettle .24s }
 .webUI .row:has(button:enabled:is(:hover,:focus-visible)) { background-color: #ff811812 }
 .webUI :is(.primary,.decision,.saves,.arcadelist button,.tools button):enabled:active { scale: .97 }
 @keyframes fxShine {
-  0% { transform: translateX(-78%); opacity: 0; animation-timing-function: ease-in }
-  5% { transform: translateX(-38%); opacity: .95 }
-  13% { transform: translateX(38%); opacity: .95; animation-timing-function: ease-out }
-  18%,100% { transform: translateX(78%); opacity: 0 }
+  0% { transform: translateX(-72%); opacity: 0 }
+  4% { transform: translateX(-45%); opacity: .95 }
+  20% { transform: translateX(56%); opacity: .95 }
+  24%,100% { transform: translateX(80%); opacity: 0 }
+}
+@keyframes fxPair {
+  0%,100% { background-image: var(--flash) }
+  50% { background-image: var(--flash),var(--echo) }
 }
 @keyframes fxSwipe { from { transform: translateX(-115%) } to { transform: translateX(115%) } }
 

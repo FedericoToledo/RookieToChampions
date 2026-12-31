@@ -39,7 +39,6 @@ header,.row,.homefoot{justify-content:space-between}
 .entry:last-child button{border:0}
 .entry button.selected{background:linear-gradient(100deg,#ff7d24,#ff590c 90%,#ff7f28);color:#0b0907;clip-path:polygon(2.8% 0,100% 0,97.2% 100%,0 100%);transform:translateX(2%);padding-left:8%}
 .entry button.selected:active{transform:translateX(3%) scale(.97)}
-.entry button.selected:before{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffff39 50%,transparent 65%);animation:sweep .5s both}
 .entry time{display:flex;align-items:center;gap:6px;color:#ff853f;font:700 clamp(11px,1vw,14px) monospace;letter-spacing:.2px;margin-left:auto}
 .entry button.selected time{color:#261508}
 .entry time+svg{display:none}
@@ -154,7 +153,6 @@ hr{border:0;border-top:1px solid var(--edge);margin:20px 0}
 @keyframes signature{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @keyframes logo{from{opacity:0;translate:-30px 6px;scale:.92}}
 @keyframes flip{0%{transform:translateY(30px) rotateY(180deg);opacity:0}35%{transform:rotateY(180deg);opacity:1}100%{transform:rotateY(0)}}
-@keyframes sweep{from{translate:-75%}to{translate:78%}}
 @keyframes float{0%{opacity:0;translate:0 0}25%{opacity:.75}90%,100%{opacity:0;translate:10vw -97vh}}
 body[data-motion=Reducida] *{animation-duration:.14s!important;animation-delay:0s!important;animation-iteration-count:1!important}
 body[data-motion="Instantánea"] *,body[data-motion="Instantánea"] *::before{animation:none!important;transition:none!important}

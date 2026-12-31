@@ -14,7 +14,6 @@
 .leaders li div{min-width:0}
 .leaders li b,.leaders li span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .leaders li span{font-size:11px;color:#aeb7c6}
-.leaders li em{font:700 9px Arial;letter-spacing:.6px;text-transform:uppercase;color:#ffbc78;border-right:1px solid #ffffff45;margin-right:5px;padding-right:5px}
 .leaders li strong{margin-left:auto;font:italic 18px var(--display);color:#ffb876}
 .rankPanel p{margin:10px 0 0;color:#b7bdca;font-size:11px;line-height:1.4}
 .home .openRanks{display:none}

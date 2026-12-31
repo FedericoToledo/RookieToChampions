@@ -10,11 +10,19 @@ try{
  p.setDefaultTimeout(6000)
  await visit(p)
  const click=name=>p.getByRole('button',{name,exact:true}).first().click()
- await p.locator('.homeRanks .leaders em').first().waitFor()
- assert.equal(await p.locator('.homeRanks .leaders em').count(),6)
- await p.screenshot({path:'checks/top3-week.jpg'})
- await click('Este mes')
- assert.equal(await p.locator('.homeRanks .leaders em').count(),0)
+ const board=p.locator('.homeRanks')
+ const names=board.locator('.leaders b'),scores=board.locator('strong')
+ await names.first().waitFor()
+ const weekly=await names.allTextContents()
+ assert.equal(weekly.length,6)
+ for(const period of ['Esta semana','Este mes']){
+  await click(period)
+  assert.deepEqual(await names.allTextContents(),weekly)
+  assert.deepEqual(await scores.allTextContents(),['8','5','2','3','2','1'])
+  assert.doesNotMatch(await board.innerText(),/demo/i)
+ }
+ await p.waitForTimeout(750)
+ await board.screenshot({path:'checks/top3-month.jpg'})
  for(let i=1;i<=3;i++){
   const c=create({...defaultProfile,first:'Prueba '+i,team:i},String(i),31)
   recordRank(c,'player',i*28,0)
@@ -23,9 +31,11 @@ try{
  }
  await p.reload()
  await p.locator('.homeRanks .leaders b').filter({hasText:'Prueba 3'}).first().waitFor()
- assert.equal(await p.locator('.homeRanks .leaders em').count(),0)
- assert.deepEqual(await p.locator('.homeRanks strong').allTextContents(),['84','56','28','19','18','17'])
- await click('Este mes')
+ for(const period of ['Esta semana','Este mes']){
+  await click(period)
+  assert.deepEqual(await scores.allTextContents(),['84','56','28','19','18','17'])
+  assert.ok((await names.allTextContents()).every(name=>name.startsWith('Prueba')))
+ }
  await p.waitForTimeout(700)
  await p.screenshot({path:'checks/top3.jpg'})
  await p.setViewportSize({width:360,height:690})

@@ -13,11 +13,12 @@ export function Ranking({list,now}:{list:Career[],now:Date}){
   const rows=rankingRows(list,role,period,now)
   return <section className="leaders">
    <h3>{role==='player'?'Jugadores':'Técnicos'}<span>{role==='player'?'Puntos':'Victorias'}</span></h3>
-   <ol key={period}>{[0,1,2].map(i=>{
-    const row=rows[i]
-    return <li key={i}><i>{i+1}</i>{row?<><div><b title={row.name}>{row.name}</b><span>{row.demo&&<em title="Participante ficticio">Demo</em>}{teams[row.team].name}</span></div>
-     <strong>{row.score.toLocaleString('es-AR')}</strong></>:<span>{i===0?'Sin resultados':'—'}</span>}</li>
-   })}</ol>
+   <ol key={period}>{rows.map((row,i)=>
+    <li key={i}><i>{i+1}</i><div>
+     <b title={row.example?row.name+' · Participante ficticio':row.name}>{row.name}</b>
+     <span>{teams[row.team].name}</span>
+    </div><strong>{row.score.toLocaleString('es-AR')}</strong></li>
+   )}</ol>
   </section>
  }
  const panel=<div className="rankPanel">

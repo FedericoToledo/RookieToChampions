@@ -30,7 +30,7 @@ export function validRankings(r:Rankings,teamCount:number){
     !!row&&[row.score,row.tie,row.team].every(n=>Number.isSafeInteger(n)&&n>=0)&&row.team<teamCount)
  })
 }
-const weeklyExamples = {
+const rankingExamples = {
  player: [
   {name:'Nico Luján',team:11,score:8},
   {name:'Tomi Vera',team:3,score:5},
@@ -45,9 +45,9 @@ const weeklyExamples = {
 
 // Only the display gets example rows. Real results keep all three places and win ties.
 export function rankingRows(list:Career[],role:Role,period:Period,date:Date){
- const real=leaders(list,role,period,date).map(row=>({...row,demo:false}))
- if(period==='month'||real.length===3)return real
- const extra=weeklyExamples[role].slice(0,3-real.length).map(row=>({...row,demo:true}))
+ const real=leaders(list,role,period,date).map(row=>({...row,example:false}))
+ if(real.length===3)return real
+ const extra=rankingExamples[role].slice(0,3-real.length).map(row=>({...row,example:true}))
  return [...real,...extra].sort((a,b)=>b.score-a.score)
 }
 

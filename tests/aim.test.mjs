@@ -41,3 +41,16 @@ test('el tirador quieto mantiene la postura hasta soltar y los flashes continúa
  for(let n=0;n<180;n++)w.tick(k)
  assert.ok(w.fx.cues.some(c=>c.time>start+1&&['superflash','camara'].includes(c.id)))
 })
+
+for(const twice of [false,true])test(twice?'doble toque desplaza al tirador y lanza una sola vez':'un toque breve lanza sin finta',()=>{
+ const w=new World({id:'test',mode:0,profile:defaultProfile,attrs:Array(30).fill(84),score:[0,0],level:84,archetype:1,seed:42,difficulty:1,seconds:60})
+ w.reset(0);Object.assign(w.me,{x:5,z:0});w.players.slice(2).forEach(p=>p.x=-10)
+ const k=new Controls(),step=n=>{for(let i=0;i<n;i++)w.tick(k)}
+ const tap=()=>{k.press('j');step(4);k.lift('j');step(1)}
+ tap();step(10)
+ if(twice){
+  tap();assert.equal(w.me.action,'lateral');assert.equal(w.attempts,0)
+  step(49);assert.ok(Math.abs(w.me.z)>.25)
+ }else{step(22);assert.equal(w.me.z,0)}
+ assert.equal(w.shot,0);assert.equal(w.attempts,1)
+})

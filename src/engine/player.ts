@@ -314,7 +314,8 @@ export function player(scene:T.Scene,template:Plantel,i:number,cfg:MatchConfig){
   const fade=shootingMotion&&style<=2&&style>0?-.34*smooth(a.pose/.36):0
   const hook=shootingMotion&&style===3?.33*a.hand*smooth(a.pose/.43):0
   const recoil=fade+a.recoilX*Math.sin(yaw)+a.recoilZ*Math.cos(yaw)
-  const lateral=hook+a.recoilZ*Math.sin(yaw)-a.recoilX*Math.cos(yaw)
+  const fakeLean=act==='lateral'?Math.sin((1-a.pose/.42)*2*Math.PI)*.34*a.dir*a.fakeSide:0
+  const lateral=hook+fakeLean+a.recoilZ*Math.sin(yaw)-a.recoilX*Math.cos(yaw)
   turn('Spine',lean*(.48+.20*ready)+recoil*.7,-twist,bank*.6+lateral*.7-.046*shift)
   turn('Spine1',lean*(.32-.1*ready)+recoil*.3,-.11*strideSwing,bank*.4+lateral*.3)
   turn('Spine2',lean*(.2-.1*ready),-.09*strideSwing,.025*breath)
@@ -581,7 +582,7 @@ export function player(scene:T.Scene,template:Plantel,i:number,cfg:MatchConfig){
   }
   if(setting||normalShot&&shooting){
    // Set above the chest, raise to the brow, then meet the simulated release point.
-   const lift=setting?smooth(charge/.28):1
+   const lift=act==='lateral'?1-.84*Math.sin(Math.PI*a.pose/.42):setting?smooth(charge/.28):1
    const drive=setting?0:extension
    const forward=v(0,0,1).applyQuaternion(root.quaternion)
    const across=v(1,0,0).applyQuaternion(root.quaternion)

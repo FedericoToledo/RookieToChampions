@@ -84,10 +84,32 @@ function accessory(mat:T.MeshStandardMaterial,part:string){
  }
 }
 
+// Shape the lower face in bind space, leaving the scalp and neck attachment intact.
+function sculptHead(mesh:T.SkinnedMesh,id:number){
+ const [jaw,cheek,chin,profile]=[
+  [.22,.04,0,.003],[-.08,.15,-.003,.006],[-.17,-.06,-.012,.002],
+  [.12,.14,.009,-.004],[-.09,.04,-.016,.009],[-.18,.11,-.005,.008]
+ ][id-3]
+ const geo=mesh.geometry=mesh.geometry.clone()
+ const pos=geo.attributes.position
+ const zone=(y:number,mid:number,width:number)=>Math.exp(-(((y-mid)/width)**2))
+ for(let i=0;i<pos.count;i++){
+  const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i)
+  const front=T.MathUtils.smoothstep(z,-.018,.065)
+  const lower=zone(y,1.578,.032),mid=zone(y,1.636,.025)
+  pos.setXYZ(i,x*(1+front*(jaw*lower+cheek*mid)),
+   y+front*chin*zone(y,1.553,.032),
+   z+front*profile*(lower+mid*zone(x,0,.021)))
+ }
+ geo.computeVertexNormals()
+ geo.computeBoundingSphere()
+}
+
 export function dress(asset:Plantel,cfg:MatchConfig,i:number){
  const p=cfg.profile,model=clone(asset.scene)
  const height=i?[0,205,201,184][i]:p.height,weight=i?[0,105,99,79][i]:p.weight
- const face=i?[0,1,2,0][i]:p.face??0
+ const identity=i?[0,4,8,6][i]:p.face??0
+ const face=identity%3
  const build=weight/(height/100)**2-24
  const values:Record<string,number>={Robusto:build/6,Delgado:-build/4,Barba:+(face===1),Corto:+(face===2)}
  const skin=i?[0,2,0,3][i]:p.skin
@@ -110,6 +132,7 @@ export function dress(asset:Plantel,cfg:MatchConfig,i:number){
   if(obj.name==='Cabeza'||obj.name==='Cuerpo'){
    mat.color.setRGB(tone[0],tone[1],tone[2])
    if(obj.name==='Cabeza'){
+    if(identity>=3)sculptHead(obj,identity)
     if(face)mat.map=asset.maps['Cara'+face]
     if(hair===3)accessory(mat,'vincha')
    }else{

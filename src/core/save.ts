@@ -1,3 +1,4 @@
+import {faces} from './model.ts'
 import {validRankings} from './ranking.ts'
 import {migrateClubs} from './migrateClubs.ts'
 import {newFlow,validFlow} from './GameFlowDirector.ts'
@@ -26,7 +27,7 @@ export function readSave(data: unknown): Career {
     const isIndex = (i: number, n: number) => Number.isInteger(i) && i >= 0 && i < n;
     const validGame = (g: Career['games'][number]) => typeof g.id === 'string' && typeof g.foe === 'string' && typeof g.competition === 'string' && valid(g.stats, 11) && valid(g.score, 2);
     const invalid = () => { throw Error('Datos incompletos en la partida.'); };
-    if (!isIndex(c.profile.face,3) || !isIndex(c.contract.team, teams.length) || Object.keys(c.clubs).some(id=>!isIndex(+id,teams.length)) || !isIndex(c.profile.team, teams.length) || !isIndex(c.profile.style, 4) || !isIndex(c.profile.shoes, 6) ||
+    if (!isIndex(c.profile.face,faces.length) || !isIndex(c.contract.team, teams.length) || Object.keys(c.clubs).some(id=>!isIndex(+id,teams.length)) || !isIndex(c.profile.team, teams.length) || !isIndex(c.profile.style, 4) || !isIndex(c.profile.shoes, 6) ||
         ![c.age, c.year, c.season, c.money, c.legacy, c.contract.pay, c.profile.length, c.fans, c.fatigue, c.chem, c.fame, c.mood, c.form, c.adapt, c.injury, c.potential, c.trainer ? 1 : 0].every(Number.isFinite) ||
         ![c.profile.country, c.profile.city, c.profile.nick, c.profile.hand, ...c.log, ...c.news, ...c.awards, ...c.coachGames].every(x => typeof x === 'string') ||
         !c.roster.every(p => typeof p.name === 'string' && isIndex(p.pos, 5) && [p.minutes, p.level, p.bond, p.age].every(Number.isFinite)) ||

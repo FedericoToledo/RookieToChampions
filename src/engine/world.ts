@@ -14,7 +14,7 @@ export function aimRate(p:Actor){
  const deep=clamp((range-6.75)/(24.9-6.75),0,1)
  return (1+3*deep)*(p.pace===2?1.18:p.pace===1?1.12:1)
 }
-export function actor(i: number,profile:ReturnType<typeof ratings>) { return { ...jumpState(),ratings:profile,i, team: i >> 1, x: 0, z: 0, y: 0, vx: 0, vz: 0, vy: 0, dir: i < 2 ? 1 : -1, energy: 100, exhausted:false, pace:0, feintAt:0, delay: 0, action: 'reposo', pose: 0, cool: 0, think: 0, tx: 0, tz: 0, run: 0, hand: 1, bounce:0, cross:0, delivery:0, recoilX:0, recoilZ:0 }; }
+export function actor(i: number,profile:ReturnType<typeof ratings>) { return { ...jumpState(),ratings:profile,i, team: i >> 1, x: 0, z: 0, y: 0, vx: 0, vz: 0, vy: 0, dir: i < 2 ? 1 : -1, energy: 100, exhausted:false, pace:0, feintAt:0, delay: 0, action: 'reposo', pose: 0, cool: 0, think: 0, tx: 0, tz: 0, run: 0, hand: 1, fakeSide:1, bounce:0, cross:0, delivery:0, recoilX:0, recoilZ:0 }; }
 export type Actor = ReturnType<typeof actor>;
 const dt = STEP;
 export class World {
@@ -56,6 +56,12 @@ export class World {
     lastAim=0
     private runUntil=0
     private runningShot=false
+    private tapUntil=0
+    private fakeUntil=0
+    private pressTime=0
+    private clearShotInput(){
+        this.tapUntil=this.fakeUntil=this.pressTime=0
+    }
     get timingError(){return Math.min(1,Math.abs(this.charge-.54)*(2.48-this.a[26]*.0075))}
     get precision(){return this.charge?Math.round(100*(1-this.timingError)):this.lastAim}
     panel: number[] = [];
@@ -121,6 +127,7 @@ export class World {
         if(this.shot>=0)this.fx.rewind(10+this.shot)
         if(this.owner>=0&&this.owner!==i)this.fx.rewind(this.owner)
         this.pursuing=false
+        this.clearShotInput()
         this.runningShot=false;this.runUntil=0
         this.owner = i;
         this.passing = -1;
@@ -231,6 +238,7 @@ export class World {
     reset(i: number, baseline = false) {
         this.inbound = 0;
         this.restart=undefined;
+        this.clearShotInput()
         this.fx.reset()
         this.freeze = 0;
         this.passFrom=undefined;this.hitStop=0;this.events.reset();
@@ -889,6 +897,14 @@ export class World {
             }
         }
         const p = this.me, m = this.mode, v = input.move(), tap = input.tap;
+        if(this.owner!==0)this.clearShotInput()
+        const fake=this.fakeUntil>0
+        if(fake){
+            const phase=clamp(1-(this.fakeUntil-this.elapsed)/.42,0,1)
+            v.x=0
+            v.z=p.fakeSide*(phase<.32?-.65:phase<.78?1:0)
+            tap.delete(' ')
+        }
         if (![1, 4].includes(m)&&!(this.dunk&&this.shot===0))
         {
             let {x,z}=v
@@ -896,7 +912,7 @@ export class World {
                 const target=this.current
                 x=target.x-1.08-p.x;z=target.z-p.z
             }
-            this.run(p,x,z,input.turbo,input.down.has('shift'))
+            this.run(p,x,z,!fake&&input.turbo,!fake&&input.down.has('shift'))
             if(this.owner===0&&p.pace)this.runUntil=this.elapsed+.24
         }
         if(this.owner===0&&[0,3,7,10].includes(m)&&!p.y&&p.cool<=0&&!this.charge&&!p.pace&&!input.down.has("j")&&!tap.has("k")){
@@ -925,15 +941,48 @@ export class World {
         }
         if (this.owner === 0) {
             const style=[0,3,7,10].includes(m)?['z','x','c','v','b','n'].findIndex(key=>input.down.has(key))+1:0
-            if (tap.has('k'))
-                this.pass(p,input.down.has('shift'),style===6?0:style);
+            if (tap.has('k')){
+                this.clearShotInput()
+                this.pass(p,input.down.has('shift'),style===6?0:style)
+            }
             else if (m !== 9) {
-                if(input.down.has('j')||input.released){
-                    if(!this.charge)this.runningShot=this.runUntil>this.elapsed
-                    if(input.down.has('j'))this.charge=Math.min(1.1,this.charge+dt*aimRate(p))
+                const held=input.down.has('j')
+                if(this.tapUntil&&tap.has('j')&&!p.pace&&!p.y){
+                    this.tapUntil=0
+                    this.fakeUntil=this.elapsed+.42
+                    p.fakeSide=Math.abs(p.z)>5.8?-Math.sign(p.z):Math.sign(v.z)||p.hand
+                    this.pose(p,'lateral',.42)
+                    this.charge=.04
+                }else if(this.fakeUntil){
+                    this.charge=Math.min(1.1,this.charge+dt*aimRate(p))
+                    if(this.elapsed>=this.fakeUntil){
+                        this.clearShotInput()
+                        if(!held)this.shoot(p,this.timingError)
+                    }
+                }else if(this.tapUntil){
+                    if(this.elapsed>=this.tapUntil||p.pace){
+                        this.clearShotInput()
+                        this.shoot(p,this.timingError)
+                    }
+                }else{
+                    if(held||input.released){
+                        if(!this.charge)this.runningShot=this.runUntil>this.elapsed
+                        if(held){
+                            this.pressTime+=dt
+                            this.charge=Math.min(1.1,this.charge+dt*aimRate(p))
+                        }
+                    }
+                    const running=p.pace>0||this.runningShot
+                    if(input.released||this.charge>=1.1&&running){
+                        if(!running&&!style&&this.pressTime<.16&&this.charge<.34&&!p.y&&[0,3,7,10].includes(m)&&this.time>.25){
+                            this.tapUntil=this.elapsed+.22
+                            this.charge=Math.max(.01,this.charge)
+                        }else{
+                            this.clearShotInput()
+                            this.shoot(p,this.timingError,false,false,style,running)
+                        }
+                    }
                 }
-                if (input.released || (this.charge >= 1.1 && (this.runningShot||p.pace>0)))
-                    this.shoot(p, this.timingError,false,false,style,p.pace>0||this.runningShot);
             }
         }
         else if (this.owner === 1 && tap.has('k'))

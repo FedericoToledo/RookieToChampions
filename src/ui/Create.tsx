@@ -1,3 +1,4 @@
+import {faces} from '../core/model'
 import {createPortal} from 'react-dom'
 import {create} from '../core/career'
 import {config} from '../core/simulation'
@@ -11,7 +12,7 @@ import {ClubPicker} from './Clubs'
 import { Icon } from './common';
 const Match=lazy(()=>import('../engine/Match'))
 export const looks = {
-    face: ['Clásica','Barba','Corte corto'], skin: ['Clara', 'Trigueña', 'Morena', 'Oscura'], hair: ['Natural', 'Rulos', 'Rapado', 'Vincha'], gear: ['Sin accesorios', 'Manga', 'Muñequera'], shoes: ['Blancas', 'Negras', 'Naranja', 'Violeta', 'Dorado', 'Celeste']
+    face: faces, skin: ['Clara', 'Trigueña', 'Morena', 'Oscura'], hair: ['Natural', 'Rulos', 'Rapado', 'Vincha'], gear: ['Sin accesorios', 'Manga', 'Muñequera'], shoes: ['Blancas', 'Negras', 'Naranja', 'Violeta', 'Dorado', 'Celeste']
 };
 export function Appearance({ p, change }: {
     p: Profile;

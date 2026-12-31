@@ -21,7 +21,7 @@ try{
  await tap('A la cancha')
  for(const [width,height] of [[390,844],[320,568],[844,390],[568,320]]){
   await p.setViewportSize({width,height})
-   await p.locator('.aimHud').waitFor()
+   await p.locator('.aimPercent').waitFor()
    const buttons=p.locator('.touch button,.stop,.gameFull')
    assert.equal(await buttons.count(),6)
    await p.screenshot({path:'checks/pad-'+width+'.jpg'})

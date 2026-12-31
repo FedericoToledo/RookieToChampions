@@ -200,14 +200,10 @@ export default function Match({ config, quality, quit, finish,openSettings,setti
  <button className="gameSettings square" aria-label="Ajustes" title="Ajustes" onClick={()=>{if(ongoing)pause();openSettings()}}><Icon name="settings"/></button>
  <button className="gameFull square" title={full?'Volver al navegador':'Pantalla completa'} aria-label={full?'Salir de pantalla completa':'Pantalla completa'} onClick={fullscreen}><Icon name={full?'min':'max'}/></button></>}
  {ongoing && <>
- {!showcase&&<div className="aimHud">
- <label>Estamina <b>{Math.round(w.me.energy)}%</b></label><progress max="100" value={w.me.energy}/>
- <label>Precisión <b>{w.precision}%</b></label><progress max="100" value={w.precision}/>
- </div>}
  {!showcase&&<button className="stop square" aria-label="Pausa" onClick={pause}><Icon name="pause"/></button>}
  {[0,1].map(side=><div key={side} className={'rosterHUD squad'+side}>
  {w.players.filter(a=>a.team===side).map(a=><div key={a.i} className={a.i===0&&w.hot?'onfire':''}>
- <span>{a.i?'CPU':'VOS'}</span> {names(config)[a.i]} {a.i===w.owner&&'●'}
+ {a.i===0&&<b className="aimPercent" aria-label={'Precisión '+w.precision+'%'}>{w.precision}%</b>}<span>{a.i?'CPU':'VOS'}</span> {names(config)[a.i]} {a.i===w.owner&&'●'}
  <i style={{width:a.energy+'%'}}/></div>)}
  {side===0&&<section><span>{w.hot?'IMPARABLE '+Math.ceil(w.hot)+' s':'RACHA'}</span><progress max={100} value={w.hot?100:w.heat}/></section>}
  </div>)}
@@ -224,7 +220,7 @@ export default function Match({ config, quality, quit, finish,openSettings,setti
  {(status === 'intro' || paused || end) && <div className="cover"><section className="panel">
  <small>{config.team} &nbsp; VS &nbsp; {config.foe}</small>
  <h1>{paused ? 'Pausa' : end ? (m && ![3, 7, 10].includes(m) ? 'Fin del desafío' : won ? '¡Ganaste!' : 'Esta vez no se dio') : modes[m]}</h1>
- {error ? <p>{error}</p> : end ? <><h2>{[1, 2, 4, 5, 6, 8, 9].includes(m) ? w.points + ' PTS' : w.score.join(' – ')}</h2><p>{w.points} {w.points === 1 ? 'punto' : 'puntos'} de desafío · +{Math.min(100, w.points * 3)} fichas</p><p>{w.stats[1]} PTS · {w.stats[2]} REB · {w.stats[3]} AST · {w.stats[4]} ROB · {w.stats[5]} TAP</p></> : <><p>{hints[m]}</p><p className="mobileHelp">Mantené Lanzar y soltá en verde. {m===2?'Tocá Truco para cambiar de volcada.':''} Mantené Correr para acelerar o tocá dos veces y sostené para activar el turbo. Sin pelota, mantené Marcar para seguir al rival. Girá el teléfono para ver más cancha.</p><p className="keyboardHelp">Movete con {['w','a','s','d'].map(key).join(' ')} o las flechas. Para tirar, mantené {key('j')} y soltá en verde.</p><p className="keyboardHelp">{key('j')} lanzar / quitar · {key(' ')} saltar / tapar · {key('k')} pasar / marcar</p><p className="keyboardHelp">{key('shift')} correr · doble toque y mantener para turbo · {key('escape')} pausa{m===2?' · '+key('l')+' cambiar truco':''}</p></>}
+ {error ? <p>{error}</p> : end ? <><h2>{[1, 2, 4, 5, 6, 8, 9].includes(m) ? w.points + ' PTS' : w.score.join(' – ')}</h2><p>{w.points} {w.points === 1 ? 'punto' : 'puntos'} de desafío · +{Math.min(100, w.points * 3)} fichas</p><p>{w.stats[1]} PTS · {w.stats[2]} REB · {w.stats[3]} AST · {w.stats[4]} ROB · {w.stats[5]} TAP</p></> : <><p>{hints[m]}</p><p className="mobileHelp">Mantené Lanzar y soltá en verde. {w.matchPlay?'Doble toque en Lanzar para fintar al costado y tirar.':''} {m===2?'Tocá Truco para cambiar de volcada.':''} Mantené Correr para acelerar o tocá dos veces y sostené para activar el turbo. Sin pelota, mantené Marcar para seguir al rival. Girá el teléfono para ver más cancha.</p><p className="keyboardHelp">Movete con {['w','a','s','d'].map(key).join(' ')} o las flechas. Para tirar, mantené {key('j')} y soltá en verde. {w.matchPlay?'Doble toque para finta lateral y tiro.':''}</p><p className="keyboardHelp">{key('j')} lanzar / quitar · {key(' ')} saltar / tapar · {key('k')} pasar / marcar</p><p className="keyboardHelp">{key('shift')} correr · doble toque y mantener para turbo · {key('escape')} pausa{m===2?' · '+key('l')+' cambiar truco':''}</p></>}
  <div className="actions">{!error && <button disabled={!loaded} className="primary" onClick={() => end ? quit() : change(paused || document.body.dataset.motion === 'Instantánea' ? 'playing' : 'count')}>{end ? 'Continuar' : paused ? 'Reanudar' : 'A la cancha'}<Icon name="play"/></button>}
  {(end || paused) && frames.current.length > 1 && <button onClick={() => { resume.current = status; change('replay'); }}>Repetición</button>}
  {!end && <button onClick={quit}>Volver</button>}</div>

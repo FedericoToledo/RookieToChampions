@@ -1,4 +1,5 @@
 import type {Effect} from '../data/events.ts'
+export const faces=['Clásica','Barba','Corte corto','Cuadrada','Barba y pómulos altos','Ovalada','Redonda','Barba y mentón largo','Angular']
 export const defaultProfile={first:'Mateo',last:'Ríos',nick:'El Rayo',country:'Argentina',city:'Córdoba',age:16,height:188,weight:81,number:23,hand:'Derecha',face:0,skin:1,hair:0,gear:0,shoes:0,pos:1,team:0,style:1,length:23}
 export type Profile=typeof defaultProfile
 export type Member={number?:string,real?:boolean,measured?:boolean,line?:number[],name:string,age:number,level:number,bond:number,minutes:number,pos:number}

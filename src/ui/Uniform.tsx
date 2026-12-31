@@ -1,4 +1,5 @@
 import {Insignia} from './Insignia'
+import {Streak} from './Streak'
 import {useId,useState} from 'react'
 import {teams} from '../data/clubs'
 import './clubs.css'
@@ -67,5 +68,5 @@ export function Jersey({p,away=false,grey=false}:{p:Wearer,away?:boolean,grey?:b
 }
 export function Wardrobe({p}:{p:Wearer}){
  const [away,change]=useState(false)
- return <div className="wardrobe"><Jersey p={p} away={away}/><div className="variants">{['Local','Visitante'].map((label,i)=><button type="button" key={label} aria-pressed={away===!!i} onClick={()=>change(!!i)}>{label}</button>)}</div></div>
+ return <div className="wardrobe"><Jersey p={p} away={away}/><div className="variants fxTitle"><Streak art={away?'medias':'munequeras'}/>{['Local','Visitante'].map((label,i)=><button type="button" key={label} aria-pressed={away===!!i} onClick={()=>change(!!i)}>{label}</button>)}</div></div>
 }

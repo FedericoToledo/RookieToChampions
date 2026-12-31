@@ -1,3 +1,4 @@
+import {Streak} from './Streak'
 import {useEffect,useRef,useState} from 'react'
 import type {Career} from '../core/model'
 import {readSave} from '../core/save'
@@ -55,7 +56,7 @@ export function Login({signup,google,done}:{signup:boolean,google:string,done:(s
  },[google])
  if(portable)return <p>La versión portátil guarda las partidas en este dispositivo. Para iniciar sesión, abrí <a href="https://rookie-to-champions.vercel.app">el juego en línea</a>.</p>
  return <div className="access">
- <p>Guardá tus jugadores y seguí tu historia desde otro dispositivo.</p>
+ <p className="fxTitle"><Streak art={register?'munequeras':'medalla'}/>Guardá tus jugadores y seguí tu historia desde otro dispositivo.</p>
  <form key={String(register)} onSubmit={e=>{
   e.preventDefault()
   const fields=new FormData(e.currentTarget)

@@ -3,6 +3,7 @@ import { UserRound, ClipboardList, BriefcaseBusiness, Gamepad2, CalendarDays, Bo
 import { type Card, rarity, colors, skills } from '../data/catalog';
 import { deckArt } from './cardArt';
 
+import {Streak,dialogArt} from './Streak'
 import { sound } from './audio';
 const icons = {
     user: UserRound, coach: ClipboardList, manager: BriefcaseBusiness, pad: Gamepad2, day: CalendarDays, book: BookOpen, trophy: Trophy, shop: ShoppingBag, on: Volume2, off: VolumeX, settings: Settings, next: ChevronRight, back: ArrowLeft, x: X, download: Download, upload: Upload, save: Save, max: Maximize, min: Minimize, star: Star, shirt: Shirt, play: Play, skip: SkipForward, pause: Pause, pulse: Activity, users: Users, chart: ChartColumn, fire: Flame, target: Target, gym: Dumbbell, trade: ArrowRightLeft, agent: Handshake, clock: Clock, medal: Medal, prev: ChevronLeft, history: History, note: NotebookPen, dice: Dices, shield: Shield, zap: Zap, coin: Coins, check: Check, lock: Lock, folder: FolderOpen
@@ -28,7 +29,7 @@ export function Modal({ title, close, children }: {
     useEffect(() => { const key = (e: KeyboardEvent) => { if (e.key === 'Escape')
         close(); }; window.addEventListener('keydown', key); return () => window.removeEventListener('keydown', key); }, [close]);
     return <div className="veil" onClick={e => { if (e.target === e.currentTarget)
-        close(); }}><section role="dialog" aria-label={title} className="modal panel"><header><h2>{title}</h2><button className="square" aria-label="Cerrar" onClick={close}><Icon name="x"/></button></header>{children}</section></div>;
+        close(); }}><section role="dialog" aria-label={title} className="modal panel"><header className="fxTitle"><Streak art={dialogArt(title)}/><h2>{title}</h2><button className="square" aria-label="Cerrar" onClick={close}><Icon name="x"/></button></header>{children}</section></div>;
 }
 function Illustration({ art }: { art: ReturnType<typeof deckArt>[number] }) {
     return <div className="illustration" style={{'--crop': art.crop + '%'} as React.CSSProperties}>

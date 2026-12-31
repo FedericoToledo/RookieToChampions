@@ -1,3 +1,4 @@
+import {Streak} from './Streak'
 import {useState} from 'react'
 import {leaders,type Period,type Role} from '../core/ranking'
 import type {Career} from '../core/model'
@@ -12,7 +13,7 @@ export function Ranking({list,now}:{list:Career[],now:Date}){
   const rows=leaders(list,role,period,now)
   return <section className="leaders">
    <h3>{role==='player'?'Jugadores':'Técnicos'}<span>{role==='player'?'Puntos':'Victorias'}</span></h3>
-   <ol>{[0,1,2].map(i=>{
+   <ol key={period}>{[0,1,2].map(i=>{
     const row=rows[i]
     return <li key={i}><i>{i+1}</i>{row?<><div><b title={row.name}>{row.name}</b><span>{teams[row.team].name}</span></div>
      <strong>{row.score.toLocaleString('es-AR')}</strong></>:<span>{i===0?'Sin resultados':'—'}</span>}</li>
@@ -20,7 +21,7 @@ export function Ranking({list,now}:{list:Career[],now:Date}){
   </section>
  }
  const panel=<div className="rankPanel">
-  <div className="rankHeading"><Icon name="trophy" size={19}/> Top 3 <span>Ranking local</span></div>
+  <div className="rankHeading fxTitle"><Streak art={period==='week'?'trofeo_copa_cintas':'trofeo_balon_oro'}/> Top 3 <span>Ranking local</span></div>
   <div className="rankPeriod">{(['week','month'] as const).map(p=>
    <button key={p} aria-pressed={p===period} onClick={()=>setPeriod(p)}>{p==='week'?'Esta semana':'Este mes'}</button>)}</div>
   {table('player')}{table('coach')}

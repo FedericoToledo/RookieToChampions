@@ -216,3 +216,6 @@ body[data-motion="Instantánea"] *,body[data-motion="Instantánea"] *::before{an
  .top.floating>div:last-child{width:100%;justify-content:space-between}
  .top.floating>div:first-child{display:none}
 }
+
+.activity{font-size:10px;letter-spacing:.5px;margin-right:8px}
+@media(max-width:800px){.activity{font-size:9px;letter-spacing:0;margin-right:2px}.homefoot>div:first-child{display:none}.homefoot{justify-content:flex-end}}

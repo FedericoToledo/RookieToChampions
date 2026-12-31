@@ -1,0 +1,239 @@
+/* The artwork lands in a reserved space. Only the light trail crosses the text. */
+.fxTitle {
+  --size: 52px;
+  position: relative;
+  min-height: var(--size);
+  padding-inline-start: calc(var(--size) + 10px);
+  align-content: center;
+}
+.fxTrack {
+  --light: #ff852b;
+  --time: 420ms;
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: 1;
+}
+.fxTrack[data-tone="gold"] { --light: #ffce50; --time: 520ms }
+.fxTrack[data-tone="ice"] { --light: #74dcff }
+.fxTrack[data-tone="tactics"] { --light: #4df2cc; --time: 340ms }
+.fxTrack[data-tone="miss"] { --light: #ff594a }
+.fxTrack:has(img:not([data-ready])) .fxFlight,
+.fxTrack:has(img:not([data-ready])) .fxFlight * { animation-play-state: paused }
+.fxFlight {
+  display: block;
+  position: absolute;
+  inset: 0;
+  animation: fxArrive var(--time) cubic-bezier(.16,.72,.21,1) both;
+}
+.fxFlight img {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  translate: 0 -50%;
+  width: var(--size);
+  height: var(--size);
+  object-fit: contain;
+  filter: drop-shadow(0 0 5px color-mix(in srgb,var(--light) 52%,transparent));
+  animation: fxSettle var(--time) ease-out backwards;
+}
+.fxTrack[data-tone="fire"] img { animation-name: fxSpin }
+.fxTrack[data-tone="gold"] img { animation-name: fxLift }
+.fxTail,.fxTrack::before {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  top: 50%;
+  background: linear-gradient(90deg,white,var(--light) 25%,transparent);
+  box-shadow: 0 0 9px var(--light);
+  animation: fxDissolve var(--time) both;
+}
+.fxTrack::before {
+  opacity: 0;
+  content: "";
+  top: auto;
+  bottom: 1px;
+  background: linear-gradient(90deg,transparent,var(--light) 18%,#fff 51%,var(--light) 75%,transparent);
+  transform-origin: right;
+  animation: fxUnderline calc(var(--time) + 140ms) both;
+}
+.fxTail::before,.fxTail::after {
+  content: "";
+  position: absolute;
+  inset: -7px 9% auto 2%;
+  height: 1px;
+  background: inherit;
+  box-shadow: 11px 11px var(--light), 42px -4px var(--light);
+  transform: skewX(-45deg);
+}
+.fxTail::after { inset: 10px 25% auto 5%; opacity: .55 }
+.fxSpark {
+  position: absolute;
+  width: 38px;
+  aspect-ratio: 1;
+  top: 28%;
+  left: calc(var(--size) * .78);
+  translate: -50% -50%;
+  background: radial-gradient(white 3%,var(--light) 45%,transparent 72%);
+  clip-path: polygon(50% 0,55% 43%,100% 50%,55% 57%,50% 100%,45% 57%,0 50%,45% 43%);
+  animation: fxGlint 320ms calc(var(--time) * .55) both;
+}
+.fxTrack[data-tone="gold"] .fxSpark { animation: fxGlint 3.8s .2s infinite both }
+@keyframes fxArrive {
+  0% { transform: translateX(100%); opacity: 0 }
+  25% { opacity: .78 }
+  100% { transform: translateX(0); opacity: 1 }
+}
+@keyframes fxSpin { from { transform: rotate(155deg) scale(.65) } 76% { transform: rotate(-12deg) scale(1.09) } }
+@keyframes fxLift { from { transform: translateY(50%) scale(.35) } 76% { transform: translateY(-5%) scale(1.08) } }
+@keyframes fxSettle { from { transform: skewX(-22deg) scale(.65) } 75% { transform: skewX(6deg) scale(1.06) } }
+@keyframes fxDissolve { 0%,100% { opacity: 0 } 35% { opacity: .88 } }
+@keyframes fxUnderline { 0% { transform: scaleX(0); opacity: 0 } 46% { transform: scaleX(1); opacity: .96 } 100% { opacity: 0 } }
+@keyframes fxGlint { 0%,18%,100% { opacity: 0; transform: scale(.1) rotate(0) } 8% { opacity: 1; transform: scale(1.1) rotate(32deg) } }
+
+/* Home navigation */
+.webUI .entry { animation-duration: .26s }
+.webUI .menu .logo::after {
+  opacity: 0;
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 51%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent,#ff9b44 22%,#fff 49%,#ff9b44 78%,transparent);
+  box-shadow: 0 0 9px #ff7829;
+  animation: fxUnderline .65s .26s both;
+  pointer-events: none;
+}
+.webUI .entry button { transition: transform .16s ease-out; overflow: hidden }
+.webUI .entry button.selected {
+  --size: clamp(36px,5.7vh,66px);
+  padding-left: calc(var(--size) + 6%);
+  gap: 8px;
+  background: linear-gradient(104deg,#ffb340 0%,#ff7821 27%,#ff5f12 87%,#ff9c32);
+  box-shadow: inset 0 1px #ffdf8a,inset 0 -2px #ff8033;
+}
+.entry .fxTrack { left: 4%; --time: 300ms }
+.entry .fxFlight img { filter: drop-shadow(1px 2px 2px #42170199) }
+.entry:has(.selected) { filter: drop-shadow(0 3px 9px #ff5f102e) }
+.webUI .entry button.selected::before {
+  transform: translateX(-115%);
+  pointer-events: none;
+  background: linear-gradient(108deg,transparent 36%,#fff5 48%,#fff9 50%,transparent 54%);
+  animation: fxShine 3.9s .22s infinite both;
+}
+.webUI .entry button.selected>svg { margin-left: auto }
+.webUI .entry:last-child button.selected>svg { display: none }
+.webUI .entry:last-child button { letter-spacing: .5px }
+@media(min-width:701px) and (max-height:640px), (min-width:701px) and (max-width:760px) {
+  .webUI .home .openRanks { left: auto; right: 4.2vw; top: 77px }
+}
+.webUI .entry button.selected time+svg { display: none }
+.rankHeading.fxTitle { --size: 39px; padding-left: 44px }
+.rankPanel .leaders ol { animation: fxRead .28s both }
+.webUI .rankPanel { animation: fxRead .38s .12s backwards }
+
+.homefoot .version { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; row-gap: 3px }
+.version b { color: #ffa450; white-space: nowrap }
+.version .notice { flex-basis: 100%; text-align: right; font: 11px/1.2 Arial,sans-serif; text-transform: none; letter-spacing: .25px }
+.webUI .homefoot { bottom: 1.6%; padding-top: 1vh }
+.homefoot>div:first-child { white-space: nowrap }
+@media(max-width:700px) {
+  .webUI .menu { bottom: max(54px,7svh) }
+  .webUI .homefoot { bottom: 9px; padding: 0 }
+  .version .notice { font-size: 10px; letter-spacing: 0 }
+  .webUI .entry button.selected { --size: clamp(34px,5.8svh,56px) }
+}
+@media(max-width:380px) {
+  .webUI .entry button { font-size: 16px }
+  .webUI .entry button.selected { padding-right: 4%; gap: 4px }
+  .webUI .entry:last-child button { letter-spacing: .25px }
+}
+@media(max-height:650px) and (min-width:701px) {
+  .webUI .homefoot { padding: 0; bottom: 3px }
+  .webUI .menu { top: 48% }
+  .version .notice { font-size: 10px }
+}
+
+/* Headings, feedback, and section changes */
+.webUI .modal>header.fxTitle {
+  --size: 62px;
+  margin: -5px 0 17px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #ffffff20;
+}
+.modal>header.fxTitle h2 { font-size: clamp(23px,4vw,31px); text-wrap: balance }
+.webUI .modal:has(>header [data-tone="gold"]) { border-top-color: #ffca56 }
+.webUI .modal:has(>header [data-tone="ice"]) { border-top-color: #71d9ff }
+.webUI .modal:has(>header [data-tone="tactics"]) { border-top-color: #4df2cc }
+.webUI .modal { animation: fxRead .2s backwards }
+.webUI .veil { animation-duration: .14s }
+.shell h1.fxTitle { --size: clamp(50px,5vw,76px) }
+.webUI .cut .fxTitle { --size: 1.5em }
+.webUI .fxTitle:is(p,.variants) { --size: 34px; padding-left: 40px }
+.webUI .variants.fxTitle { align-items: center }
+.webUI .clubHero .fxTitle,.webUI .rapid .fxTitle { --size: 42px; padding-left: 48px; text-align: left }
+.webUI .rapid .fxTitle { display: grid; align-content: center; text-wrap: balance }
+.qresult .fxTitle .fxFlight,.qresult .fxTitle .fxTrack::before { animation-delay: .65s }
+.webUI .shoeChoice { --size: 38px; padding-left: 0 }
+.webUI .shoeChoice:has(.fxTrack) { padding-left: 43px }
+.webUI .access form,.webUI .creation form,.webUI .practiceList,.webUI .news,
+.webUI .lineScroll,.webUI .qresult p,.webUI .access [role=alert] { animation: fxRead .24s backwards }
+.webUI .qresult p { animation-delay: .68s }
+.webUI .news { border-left: 3px solid #ff9c4c; padding-left: 12px }
+.webUI .bar i { transform-origin: left; animation: fxMeter .38s .1s backwards }
+.webUI .bar i,.webUI .qtime i { box-shadow: 0 0 9px #ff80204a }
+.webUI:has(.veil) :is(.entry,.homeRanks,.intro,.moment) .fxTrack,
+.webUI:has(.cut) .moment>.fxTitle .fxTrack { display: none }
+.webUI .modal .fxTrack { display: block }
+.webUI .rapid .qplay .primary::after { content: none }
+
+
+.webUI .access .fxTitle { margin: 0 }
+.webUI .intro .fxTitle { text-wrap: balance }
+@keyframes fxMeter { from { transform: scaleX(0) } }
+@keyframes fxRead { from { opacity: 0; transform: translateY(7px) } }
+
+/* Keep effect selectors away from the court, its controls and timed targets. */
+.webUI :is(.primary,.loginBtn,.decision,.arcadelist button,.tools button,.signupInvite,.practiceList button,.face,.offer) {
+  position: relative;
+  overflow: hidden;
+}
+.webUI :is(.primary,.loginBtn,.decision,.arcadelist button,.tools button,.signupInvite,.practiceList button,.face,.offer)::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg,transparent 36%,#ffffff1c 45%,#ffffff8a 49%,transparent 52%);
+  transform: translateX(-115%);
+}
+.webUI :is(.primary,.loginBtn):enabled::after { animation: fxShine 4.8s 1s infinite both }
+.webUI :is(.primary,.loginBtn):enabled { box-shadow: inset 0 1px #ffca83,0 3px 16px #ff711625 }
+.webUI :is(.top,.modal,.panel,.tools,.rankPanel) button:enabled:is(:hover,:focus-visible):not(.qplay *, .card) {
+  border-color: #ffa456;
+  box-shadow: inset 0 0 10px #ffb05524,0 0 15px #ff690032;
+}
+.webUI :is(.decision,.arcadelist button,.tools button,.signupInvite,.practiceList button,.offer):enabled:is(:hover,:focus-visible)::after,
+.webUI .card:is(:hover,:focus-visible,.chosen) .face::after { animation: fxSwipe .4s both }
+.webUI :is(.primary,.loginBtn):enabled:is(:hover,:focus-visible)::after { animation: fxSwipe .32s both }
+.webUI :is(.tools,.top) button:enabled:is(:hover,:focus-visible) svg { animation: fxSettle .24s }
+.webUI .row:has(button:enabled:is(:hover,:focus-visible)) { background-color: #ff811812 }
+.webUI :is(.primary,.decision,.saves,.arcadelist button,.tools button):enabled:active { scale: .97 }
+@keyframes fxShine { 0% { transform: translateX(-115%) } 19%,100% { transform: translateX(115%) } }
+@keyframes fxSwipe { from { transform: translateX(-115%) } to { transform: translateX(115%) } }
+
+body:is([data-motion="Reducida"],[data-motion="Instantánea"]) :is(.fxTrack,.fxTrack *),
+body:is([data-motion="Reducida"],[data-motion="Instantánea"]) .fxTrack::before,
+body:is([data-motion="Reducida"],[data-motion="Instantánea"]) .webUI *::after,
+body:is([data-motion="Reducida"],[data-motion="Instantánea"]) .webUI *::before { animation: none !important }
+body:is([data-motion="Reducida"],[data-motion="Instantánea"]) :is(.fxSpark,.fxTail) { display: none }
+@media(prefers-reduced-motion:reduce) {
+  .fxTrack::before, .fxTrack *, .webUI :is(.entry,.embers i,.keyart,.logo,.modal,.shell,.news,.moment,.rapid,.rankPanel,.leaders ol,.bar i,.creation form,.access form,.lineScroll,.practiceList),
+  .webUI *::after,.webUI *::before { animation: none !important }
+  :is(.fxSpark,.fxTail) { display: none }
+}

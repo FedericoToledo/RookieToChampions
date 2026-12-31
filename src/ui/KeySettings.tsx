@@ -1,3 +1,4 @@
+import {Streak} from './Streak'
 import {useEffect,useState} from 'react'
 import {actions,assign,bindings,defaults,keyName} from '../engine/bindings'
 
@@ -25,7 +26,7 @@ export function KeySettings(){
  },[target,keys])
  return <details className="keySettings" onToggle={e=>{if(!e.currentTarget.open)listen('')}}>
  <summary>Teclado de PC</summary>
- <p>Elegí una acción y presioná una tecla. Si ya está en uso, se intercambian. Las flechas siempre sirven para moverte.</p>
+ <p className="fxTitle"><Streak art="silbato_arbitro"/>Elegí una acción y presioná una tecla. Si ya está en uso, se intercambian. Las flechas siempre sirven para moverte.</p>
  {actions.map(([key,label])=><div key={key}>
  {key==="l"&&<h3>Manejo de balón</h3>}
  {key==="z"&&<><h3>Pase / tiro</h3><p>Mantené la variante mientras pasás o soltás el tiro.</p></>}

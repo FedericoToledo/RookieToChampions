@@ -1,3 +1,4 @@
+import {Streak} from './Streak'
 import {useState,useMemo} from 'react'
 import {leagues,teams,leagueIds} from '../data/clubs'
 import {squad} from '../core/squads'
@@ -30,7 +31,7 @@ export function Clubs({start=0}:{start?:number}){
  <div className="bookBody">
  <section className="clubHero" style={{'--club':t.color} as React.CSSProperties}>
  <div className="clubTitle"><button aria-label="Club anterior" onClick={()=>jump(-1)}>‹</button><Crest id={id}/><button aria-label="Club siguiente" onClick={()=>jump(1)}>›</button></div>
- <h2>{t.name}</h2><small>{t.country} · MED {t.power}</small>
+ <h2 className="fxTitle"><Streak key={id+'-'+idx} art={idx===0?'tribuna':'munequeras'}/>{t.name}</h2><small>{t.country} · MED {t.power}</small>
  {t.l===3&&<div>{t.ref} · {t.wins} G / {t.losses} P</div>}
  <Wardrobe p={{team:id,last:p.name.replace(/ (?:Jr\.?|Sr\.?|II|III|IV)$/,'').split(' ').at(-1)!,number:p.number}}/>
  </section>

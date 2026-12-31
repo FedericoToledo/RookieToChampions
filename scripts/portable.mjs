@@ -27,6 +27,10 @@ for(const name of ['red','tribuna','murmullo','camara','corneta','grada','ovacio
  const path='audio/'+name+'.mp3'
  embedded[path]=asset(path,'audio/mpeg')
 }
+for(const file of fs.readdirSync('dist/motion')){
+ const path='motion/'+file
+ embedded[path]=asset(path,'image/png')
+}
 const effects=JSON.parse(fs.readFileSync('src/vfx/manifest.json','utf8'))
 for(const {file} of effects.atlases){
  const path='vfx/'+file.split('/').pop()

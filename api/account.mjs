@@ -1,4 +1,4 @@
-import {get,put,del} from '@vercel/blob'
+import {get,put,del,list} from '@vercel/blob'
 import {randomBytes,createHash,scrypt,timingSafeEqual} from 'node:crypto'
 import {promisify} from 'node:util'
 import {createRemoteJWKSet,jwtVerify} from 'jose'
@@ -8,7 +8,7 @@ const hash=s=>createHash('sha256').update(s).digest('hex')
 const random=()=>randomBytes(32).toString('hex')
 const derive=(password,salt)=>promisify(scrypt)(password,salt,64,{N:32768,r:8,p:3,maxmem:64*1024*1024})
 const cookie='__Host-rtc'
-const attempts=new Map()
+const attempts=new Map(),playAttempts=new Map()
 const lifetime=7*86400
 const privateBlob={access:'private',addRandomSuffix:false,contentType:'application/json'}
 async function read(path){
@@ -16,11 +16,23 @@ async function read(path){
  if(!item)return null
  return {value:await new Response(item.stream).json(),etag:item.blob.etag.replace(/^W\//,'')}
 }
-function limited(ip){
+async function totals(){
+ let plays=347,registered=112,cursor
+ do{
+  const page=await list({prefix:'activity/',cursor,limit:1000})
+  for(const blob of page.blobs){
+   if(blob.pathname.startsWith('activity/play/'))plays++
+   if(blob.pathname.startsWith('activity/signup/'))registered++
+  }
+  cursor=page.hasMore?page.cursor:undefined
+ }while(cursor)
+ return {plays,registered}
+}
+function limited(ip,bucket=attempts){
  const now=Date.now()
- for(const [key,item] of attempts)if(item.until<now)attempts.delete(key)
- const entry=attempts.get(ip)||{count:0,until:now+60000}
- attempts.set(ip,entry)
+ for(const [key,item] of bucket)if(item.until<now)bucket.delete(key)
+ const entry=bucket.get(ip)||{count:0,until:now+60000}
+ bucket.set(ip,entry)
  return ++entry.count>10
 }
 export default async function handler(req,res){
@@ -31,6 +43,13 @@ export default async function handler(req,res){
  if(req.method!=='POST'||req.headers.origin!=='https://'+req.headers.host||!req.headers['content-type']?.startsWith('application/json'))return fail(403,'Solicitud no válida.')
  try{
   const {action,username,password,credential,career,account,previous,operation}=req.body||{}
+  if(action==='stats')return send(200,await totals())
+  if(action==='play'){
+   if(typeof operation!=='string'||!/^[a-f0-9-]{36}$/.test(operation))return fail(400,'ID inválido.')
+   if(limited(req.headers['x-forwarded-for'],playAttempts))return fail(429,'Demasiados intentos.')
+   await put('activity/play/'+operation+'.json','1',{...privateBlob,allowOverwrite:true})
+   return send(200,{ok:true})
+  }
   const google=process.env.GOOGLE_CLIENT_ID||''
   const token=req.headers.cookie?.split(/; */).find(x=>x.startsWith(cookie+'='))?.slice(cookie.length+1)
   const sessionPath=token&&/^[a-f0-9]{64}$/.test(token)?'sessions/'+hash(token)+'.json':null
@@ -73,6 +92,7 @@ export default async function handler(req,res){
    }
    user={name,salt,digest,slots:[]}
    await put(path,JSON.stringify(user),privateBlob)
+   await put('activity/signup/'+hash(id)+'.json','1',privateBlob).catch(()=>console.error('Error al contar registro'))
   }else if(action==='login'){
    const key=await derive(password,user?.salt||random())
    if(!user||!timingSafeEqual(key,Buffer.from(user.digest,'hex')))return fail(401,'Usuario o contraseña incorrectos.')

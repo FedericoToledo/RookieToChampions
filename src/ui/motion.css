@@ -98,7 +98,26 @@
 /* Home navigation */
 .webUI .entry { animation-duration: .26s }
 .webUI .primary:hover { filter: none }
-.hub .infoButton { width:100%; min-height:54px; margin:14px 0; gap:14px; font-size:24px; letter-spacing:1.3px }
+.webUI .hub .infoButton {
+  width: 100%;
+  min-height: 40px;
+  margin: 10px 0;
+  padding: 7px 14px;
+  gap: 10px;
+  font-size: 19px;
+  letter-spacing: 1px;
+  background: #c77740;
+}
+.webUI .hub .infoButton svg { width: 17px; height: 17px }
+.webUI .hub .infoButton:enabled:is(:hover,:focus-visible) { background: #dc8244 }
+.webUI .hub .primary.infoButton:enabled::after { animation: infoGlint 7s linear 3s infinite both }
+@keyframes infoGlint {
+  0% { transform: translateX(-75%); opacity: 0 }
+  2% { transform: translateX(-42%); opacity: .56 }
+  7% { transform: translateX(42%); opacity: .56 }
+  9%,100% { transform: translateX(75%); opacity: 0 }
+}
+@media (pointer:coarse) { .webUI .hub .infoButton { min-height: 44px } }
 .modal .tools.infoGrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr)); gap:10px; margin:0; overflow:visible }
 .modal .infoGrid button { justify-content:flex-start; padding:15px; min-height:54px; font-size:17px; white-space:normal; text-align:left }
 .infoGrid svg,.infoBack { color:#ff984f }

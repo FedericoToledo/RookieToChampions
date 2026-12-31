@@ -27,14 +27,6 @@ export function broadcast(camera:T.PerspectiveCamera,mode:number,half=false){
  const y=focus?1.01:close?2.02:inFlight?Math.min(3.15,ball.y*.54):1.31
  target.set(focus?p.x:x,y,z)
  eye.set(target.x-(focus?-3.25:attack?1.85:.24)*dir+(replay?1.15:0),focus?1.62:3.73+boost*.45+(portrait?1:0)+Math.max(0,lateral-15)*.23,z+lateral)
- if(half&&!focus){
-  const left=Math.min(ball.x,p.x,6.8)
-  const center=(left+13.6)*.5
-  const width=13.6-left+2.3
-  const back=Math.max(11,width/(camera.aspect*(portrait?.95:.58))+Math.max(0,p.z)*.55)
-  target.set(center,inFlight?1.95:1.42,z*.48)
-  eye.set(center-2.6,5.3+Math.max(0,back-14)*.2,z*.48+back)
- }
  const ease=fresh||delta>=1?1:1-Math.exp(-delta*(close?9:6.8))
  look.lerp(target,ease);camera.position.lerp(eye,ease)
  camera.position.y+=Math.sin(f.elapsed*99)*f.flash*.11

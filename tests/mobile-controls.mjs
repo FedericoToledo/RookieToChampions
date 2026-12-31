@@ -38,7 +38,15 @@ try{
    })
    console.log(width,height,sizes)
    assert.deepEqual(sizes.clashes,[])
-   assert.ok(sizes.stick>=125&&sizes.button>=74)
+   if(width>height){
+    assert.equal(sizes.button,Math.round(Math.min(82,height*.2)))
+    assert.ok(sizes.stick>=109&&sizes.stick<=142)
+   }else{
+    assert.equal(sizes.button,Math.round((width-20-2*Math.max(8,width*.022))/3.72))
+    assert.ok(sizes.stick>=125)
+   }
+   const jump=await p.locator('.key-jump').boundingBox(),run=await p.locator('.key-shift').boundingBox()
+   assert.ok(jump.y+jump.height<run.y&&jump.x===run.x)
    await p.screenshot({path:'checks/pad-'+width+'.jpg'})
    const hidden=await buttons.evaluateAll(nodes=>nodes.filter(n=>{
     const r=n.getBoundingClientRect()

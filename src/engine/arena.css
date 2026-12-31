@@ -68,11 +68,13 @@ body[data-motion="Reducida"] .tipoff i{display:none}
   --room:calc(100vw - var(--lp) - var(--rp));
   /* Two action columns, a 1.72-wide stick and two gaps. */
   --height:100vh;
-  --pad:min(108px,var(--height) * .27,(var(--room) - 2 * var(--gap)) / 3.72,(var(--height) - var(--bp) - var(--gap) - max(101px,env(safe-area-inset-top) + 93px)) / 2);
+  --limit:108px;--ratio:.27;
+  --pad:min(var(--limit),var(--height) * var(--ratio),(var(--room) - 2 * var(--gap)) / 3.72,(var(--height) - var(--bp) - var(--gap) - max(101px,env(safe-area-inset-top) + 93px)) / 2);
   --stick:calc(1.72 * var(--pad));
   --actions:calc(2 * var(--pad) + var(--gap));
   --middle:calc(var(--room) - var(--stick) - var(--actions));
  }
+ @media(orientation:landscape){.arena{--limit:82px;--ratio:.20}}
  @supports(height:100dvh){.arena{--height:100dvh}}
  .touch{display:flex;inset:auto var(--rp) var(--bp) var(--lp);align-items:center;justify-content:space-between;pointer-events:none}
  .touch>*{pointer-events:auto;touch-action:none;flex:none}

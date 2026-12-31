@@ -921,11 +921,13 @@ export class World {
         if (![1, 4].includes(m)&&!(this.dunk&&this.shot===0))
         {
             let {x,z}=v
-            if(input.down.has('mark')&&this.current&&this.current.team!==p.team){
-                const target=this.current
+            const target=input.down.has('mark')?this.current:undefined
+            const marking=target&&target.team!==p.team
+            if(marking){
                 x=target.x+(this.halfCourt?1.08:-1.08)-p.x;z=target.z-p.z
             }
-            this.run(p,x,z,!fake&&input.turbo,!fake&&input.down.has('shift'))
+            const chase=marking&&Math.hypot(x,z)>.45
+            this.run(p,x,z,!fake&&input.turbo,!fake&&(input.down.has('shift')||chase))
             if(this.owner===0&&p.pace)this.runUntil=this.elapsed+.24
         }
         if(this.owner===0&&[0,3,7,10].includes(m)&&!p.y&&p.cool<=0&&!this.charge&&!p.pace&&!input.down.has("j")&&!tap.has("k")){

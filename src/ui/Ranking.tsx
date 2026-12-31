@@ -1,6 +1,6 @@
 import {Streak} from './Streak'
 import {useState} from 'react'
-import {leaders,type Period,type Role} from '../core/ranking'
+import {rankingRows,type Period,type Role} from '../core/ranking'
 import type {Career} from '../core/model'
 import {teams} from '../data/catalog'
 import {Icon,Modal} from './common'
@@ -10,12 +10,12 @@ export function Ranking({list,now}:{list:Career[],now:Date}){
  const [period,setPeriod]=useState<Period>('week')
  const [open,setOpen]=useState(false)
  function table(role:Role){
-  const rows=leaders(list,role,period,now)
+  const rows=rankingRows(list,role,period,now)
   return <section className="leaders">
    <h3>{role==='player'?'Jugadores':'Técnicos'}<span>{role==='player'?'Puntos':'Victorias'}</span></h3>
    <ol key={period}>{[0,1,2].map(i=>{
     const row=rows[i]
-    return <li key={i}><i>{i+1}</i>{row?<><div><b title={row.name}>{row.name}</b><span>{teams[row.team].name}</span></div>
+    return <li key={i}><i>{i+1}</i>{row?<><div><b title={row.name}>{row.name}</b><span>{row.demo&&<em title="Participante ficticio">Demo</em>}{teams[row.team].name}</span></div>
      <strong>{row.score.toLocaleString('es-AR')}</strong></>:<span>{i===0?'Sin resultados':'—'}</span>}</li>
    })}</ol>
   </section>

@@ -30,6 +30,27 @@ export function validRankings(r:Rankings,teamCount:number){
     !!row&&[row.score,row.tie,row.team].every(n=>Number.isSafeInteger(n)&&n>=0)&&row.team<teamCount)
  })
 }
+const weeklyExamples = {
+ player: [
+  {name:'Nico Luján',team:11,score:8},
+  {name:'Tomi Vera',team:3,score:5},
+  {name:'Lautaro Gil',team:5,score:2}
+ ],
+ coach: [
+  {name:'Bruno Valle',team:14,score:3},
+  {name:'Marina Ríos',team:8,score:2},
+  {name:'Leo Arce',team:16,score:1}
+ ]
+}
+
+// Only the display gets example rows. Real results keep all three places and win ties.
+export function rankingRows(list:Career[],role:Role,period:Period,date:Date){
+ const real=leaders(list,role,period,date).map(row=>({...row,demo:false}))
+ if(period==='month'||real.length===3)return real
+ const extra=weeklyExamples[role].slice(0,3-real.length).map(row=>({...row,demo:true}))
+ return [...real,...extra].sort((a,b)=>b.score-a.score)
+}
+
 export function leaders(list:Career[],role:Role,period:Period,date:Date){
  const start=periodStart(date,period)
  return list.flatMap(c=>{

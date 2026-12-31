@@ -4,7 +4,30 @@ import {create,advance} from '../src/core/career.ts'
 import {defaultProfile} from '../src/core/model.ts'
 import {readSave} from '../src/core/save.ts'
 import {game} from '../src/core/simulation.ts'
-import {recordRank,leaders} from '../src/core/ranking.ts'
+import {recordRank,leaders,rankingRows} from '../src/core/ranking.ts'
+test('solo el top semanal completa huecos y los resultados reales ganan los empates',()=>{
+ const now=new Date(2027,0,6)
+ for(const role of ['player','coach']){
+  const list=[]
+  const rows=()=>rankingRows(list,role,'week',now)
+  const scores=role==='player'?[8,5,2]:[3,2,1]
+  assert.deepEqual(rows().map(r=>r.score),scores)
+  assert.equal(rankingRows(list,role,'month',now).length,0)
+  for(const score of [1,scores[0],12]){
+   const c=create(defaultProfile,String(list.length),42)
+   recordRank(c,role,score,0,now)
+   list.push(c)
+   const board=rows()
+   assert.equal(board.length,3)
+   assert.equal(board.filter(r=>r.demo).length,3-list.length)
+   assert.equal(leaders(list,role,'week',now).length,list.length)
+   assert.equal(rankingRows(list,role,'month',now).length,list.length)
+   if(list.length===2)assert.equal(board[0].demo,false)
+  }
+  assert.deepEqual(rows().map(r=>r.score),[12,scores[0],1])
+  assert.ok(rankingRows(list,role,'week',new Date(2027,0,11)).every(r=>r.demo))
+ }
+})
 test('semana de lunes a domingo, cambio de año y desempates',()=>{
  const list=[1,2,3,4].map(i=>create(defaultProfile,String(i),i))
  list.forEach((c,i)=>recordRank(c,'player',10,i,new Date(2026,11,31)))
